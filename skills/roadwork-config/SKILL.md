@@ -77,6 +77,12 @@ Both print only `<key>: set, <n> characters`; an empty value is refused.
 
 Print the script's lines as they came; offer nothing but the empty-keys prompt.
 
+After the bare call's lines, and after a set that succeeded by any route — the set line, a list, an answered empty key, the terminal or file route — say this one line:
+
+The settings are explained in `docs/settings.md` of the roadwork folder.
+
+Never say it after an `unset`, after a refusal, or twice in one reply: once at most.
+
 ## Never
 
 Never open, read, parse or print `roadwork/config.json` but through the script; never ask for a secret's value in the chat; never print a secret; never delete a key but by `unset`, on the Operator's command.

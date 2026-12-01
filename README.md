@@ -22,7 +22,7 @@ cat <your-project>/roadwork/docs/teachme.md
 
 ## Updating
 
-Get a newer copy of the Roadwork repository and copy the newer rule, skills and agent files over the old, whole — each skill folder replaced, not mixed file by file, so a file a skill no longer has disappears — and the register's `docs/teachme.md` and `docs/facts.md` from the skeleton's. The register's items, its `CLAUDE.md` and its settings file are never touched; any other rule, skill or agent file in those folders is left alone. `docs/install-and-update.md` gives the details.
+Get a newer copy of the Roadwork repository and copy the newer rule, skills and agent files over the old, whole — each skill folder replaced, not mixed file by file, so a file a skill no longer has disappears — and the register's `docs/teachme.md`, `docs/facts.md` and `docs/settings.md` from the skeleton's. The register's items, its `CLAUDE.md` and its settings file are never touched; any other rule, skill or agent file in those folders is left alone. `docs/install-and-update.md` gives the details.
 
 ## Layout
 

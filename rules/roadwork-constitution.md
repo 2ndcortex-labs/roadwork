@@ -34,7 +34,7 @@ paths:
   - What the build leaves beside them — a checker, its records, logs, review material — is the item's: it stays in the folder, moves with it to the archive, and is never mistaken for a fifth file of record. Nothing else is written into an item folder.
   - No `specs/` folder anywhere; a spec lives only in its item.
 - **The five folders beside the work.**
-  - `docs/`: documents that outlast any one item. Fixed members: `docs/teachme.md`, `docs/facts.md`; `docs/context/`, the graduated specs, one `docs/context/<item-name>.md` per item archived shipped, written by `/roadwork-verify-and-archive` and by nothing else; `local/`, instance material (the audit's instance-strings list and `twins.txt`, its twin pairs), local to the project, never shipped; `docs/<name>.source.md`, a document a tasksplit was made from.
+  - `docs/`: documents that outlast any one item. Fixed members: `docs/teachme.md`, `docs/facts.md`, `docs/settings.md`; `docs/context/`, the graduated specs, one `docs/context/<item-name>.md` per item archived shipped, written by `/roadwork-verify-and-archive` and by nothing else; `local/`, instance material (the audit's instance-strings list and `twins.txt`, its twin pairs), local to the project, never shipped; `docs/<name>.source.md`, a document a tasksplit was made from.
   - The terms table lives in this constitution alone, its section "Terms — the plain word, the agent's word, the meaning": one row per glossary term. Every glossary term has a row; `/roadwork-audit` is the check, and `bin/check.mjs` in the Roadwork repository. The register keeps no copy.
   - `destinations/`: per destination `destinations/<destination-slug>.intent.md`, written first, and `destinations/<destination-slug>.prd.md`, written from it; `destinations/<destination-slug>.source.md` where a document was given. A destination is built when every item of it is archived; then all its files move together to `destinations/archive/`, as `destinations/archive/<destination-slug>.intent.md`, `destinations/archive/<destination-slug>.prd.md` and `destinations/archive/<destination-slug>.source.md`. Destinations made before the intent step have no intent file; the destination skill's update writes one.
   - `maps/`: one `maps/<destination-slug>.md` per destination, `maps/<map-slug>.source.md` where a document was given; `maps/archive/` for the retired, as `maps/archive/<destination-slug>.md` and `maps/archive/<map-slug>.source.md`.
@@ -42,7 +42,7 @@ paths:
   - `atlases/`: one `atlases/<atlas-slug>/` holding the Operator's `vision.md`, `intent.md`, `architecture.md` verbatim, their `charter.md` verbatim where given, and the skill's `atlas.md`; `atlases/archive/` for the retired, as `atlases/archive/<atlas-slug>/`.
 - **The register.**
   - One per project, a copy of the Roadwork repository's `skeleton/`, made once by hand.
-  - The Roadwork repository ships the skeleton with its anchors, the two docs and the settings file with every key empty; the rule, the skills and the agent files are copied into the project's `.claude/` folders by hand and refreshed by copying again.
+  - The Roadwork repository ships the skeleton with its anchors, the three docs — `docs/teachme.md`, `docs/facts.md` and `docs/settings.md` — and the settings file with every key empty; the rule, the skills and the agent files are copied into the project's `.claude/` folders by hand and refreshed by copying again.
   - It never ships a map or an item: maps and items are the project's own.
   - The project's law names the register's path; its reference prefix may be any, `main` among them.
   - A spec archived shipped graduates to the register's `docs/context/` as a decision record.
@@ -52,6 +52,7 @@ paths:
   - One key names a store of guidebook templates: `guidebook-templates`, a folder's full path or a repository's address (default empty, none); the guidebook skill's two scripts read it and nothing else does, and nothing writes to the store: a template made in the project waits in `guidebooks/outgoing/` until the Operator places it there.
   - **Every roadwork skill must read `config.json` before it acts** — a mandate, not a convenience: the register's `roadwork/config.json`, read once per run through the config skill's script with no argument, `node <config skill>/scripts/config.mjs`, and its lines held in the working context for the run — every key of the schema with its value, a secret as "set, <n> characters" or "empty", never its value. A skill that has not read it does not act, as a skill without the constitution in context does not act: the constitution read and `config.json` read are the two preconditions of every run. The file is read by the script and by nothing else — never opened, parsed or printed directly.
   - A key the run needs that reads empty takes the default the schema names for it; a key without a default is asked of the Operator by the config skill's empty-keys prompt, never by the running skill.
+  - `docs/settings.md`, shipped with the skeleton, explains every key of the schema for people: what it is for, when set, when empty, how to set it, an example; it is copied from Roadwork and never changed by the project.
 - **Frontmatter**
   - It opens every `todo.md` and `feature.md`: nine keys, always present, empty allowed; an item filed before the key existed reads an absent key as empty.
   - A `feature.md` carries ten: `onroad-cohort` ninth (see Cohorts) and `road-level` last.
@@ -329,7 +330,7 @@ paths:
   - `/roadwork-verify-and-archive` then offers the next item, group first.
   - Beside the chain, not a step, the eight tools: `/roadwork-map`, `/roadwork-guidebook`, `/roadwork-audit`, `/roadwork-config`, `/roadwork-inventory`, `/roadwork-help [<skill> | <ref> | <term>]`, which answers, `/roadwork-intent-insights`, which learns from the day's interviews, and `/roadwork-spark`.
   - `/roadwork-help` gives the overview with no argument, one thing with one.
-  - It reads live from `docs/teachme.md`, this constitution's terms table and glossary, and the register, and writes nothing.
+  - It reads live from `docs/teachme.md`, `docs/settings.md`, this constitution's terms table and glossary, and the register, and writes nothing.
   - Each stops and hands back; none starts the next.
   - An accepted spec is not a go: only `/roadwork-make` or the Operator's word is.
   - **Every skill in the chain ends by offering the next logical skill and item**: the next step for this item, or, after archiving, the next item from `ordering.md`.
