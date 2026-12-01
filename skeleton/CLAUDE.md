@@ -14,9 +14,9 @@ plan with gates → `/roadwork-make` is the Operator's go and builds under `/unl
 register per project, at the path the project's law names; no path under the
 project carries one of its own. This folder is a copy of
 the Roadwork repository's `skeleton/`, made once by hand, never updating that
-source and never updated from it except its two docs, `docs/teachme.md` and
-`docs/facts.md`, and any anchor it lacks; the Roadwork repository ships the skeleton with its anchors and
-those two docs, never a map and never an item; the rule and the skills live in
+source and never updated from it except its three docs, `docs/teachme.md`,
+`docs/facts.md` and `docs/settings.md`, and any anchor it lacks; the Roadwork repository ships the skeleton with its anchors and
+those three docs, never a map and never an item; the rule and the skills live in
 the project's `.claude/` folders, refreshed by copying the newer ones over the
 old. Roadwork register law: the constitution,
 `.claude/rules/roadwork-constitution.md`.

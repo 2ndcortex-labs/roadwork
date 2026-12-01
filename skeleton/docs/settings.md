@@ -1,0 +1,218 @@
+# Roadwork's settings
+
+The settings file, `config.json`, sits at the root of your roadwork folder and holds your project's settings, one value per key.
+This document covers that file alone: not a host's own settings, such as Claude Code's, not your project's law in its `CLAUDE.md`, not per-machine files.
+To list your project's own values, type `/roadwork-config`; this document shows none of them.
+
+## Where to start
+
+No setting is required: every setting may stay empty, and the config skill never asks you for one.
+
+- An empty setting takes the default its entry names, or the skills do without it.
+- Roadwork ships the file with every key empty; a key your file lacks also reads empty.
+
+The settings matter only when your project needs what they serve:
+
+- **Notices about outside waits:** when a work item waits on something out-of-band and a service should hear of it.
+- **Standards and guidebooks:** when your project keeps standards folders, or your organization keeps guidebook templates.
+  - A guidebook is a standardized knowledge base broad in application, one file in the roadwork folder.
+- **Helpers and their models:** when a helper should run on another model than its default.
+  - A helper is an agent that the agent in your session sends for one task.
+- **Where the roadwork folder sits:** when the roadwork folder is not directly under your project's root.
+
+## How a setting is set
+
+Type these lines in your session's conversation; the agent in your session runs the config skill for you.
+
+- To set one: `/roadwork-config <key> <value>`
+- To set a list of folders: `/roadwork-config standards-folders <path> [<path> …]`
+- To list every setting with its value: `/roadwork-config`
+- To remove one, so it reads empty again: `/roadwork-config unset <key>`
+
+To set a value without typing it in the conversation, run one of two lines in a terminal.
+
+- Run them in the folder that holds the roadwork folder.
+- If `.claude/` sits in another folder, replace `.claude/skills/roadwork-config/scripts/config.mjs` with that script's full path.
+- `standards-folders` takes its folders only in the conversation, not by these two lines.
+
+The two lines:
+
+- From the terminal, the value pasted unseen, in zsh:
+
+  ```
+  read -rs "V?Paste the value of <key>, then Enter: " && CONFIG_KEY=<key> CONFIG_VALUE="$V" node .claude/skills/roadwork-config/scripts/config.mjs set-from-env && unset V
+  ```
+
+- From a file you wrote, holding the value alone:
+
+  ```
+  node .claude/skills/roadwork-config/scripts/config.mjs set-from-file <key> <path>
+  ```
+
+In both lines:
+
+- Replace `<key>` with the setting's key and `<path>` with your file's path.
+- Both print only `<key>: set, <n> characters`; an empty value is refused.
+- The file route drops one final line break from the file's text.
+
+A secret setting (`notify-token`, `status-token`) takes only these last two ways: the config skill refuses it in the conversation.
+
+## Notices about outside waits
+
+These settings name a service told of each outside wait — something out-of-band we wait on, such as a key a third party issues.
+
+### `notify-url`
+
+- **What it is for:** the address a notice is posted to when an outside wait is opened or cleared.
+- **When set:** one notice, a JSON record, is posted to the address each time.
+  - When you accept the spec, `/roadwork-specplan`, which writes a work item's spec and plan, posts it.
+  - When you clear the wait, `/roadwork-make`, the go that builds the work item, posts it.
+  - Only the reply's status code is read; a failure is said in one line and blocks nothing.
+  - The address is public, not a secret: the config skill prints it in the clear.
+- **When empty:** no notice is sent, and that is said in one line.
+- **How to set it:** `/roadwork-config notify-url <value>`, one `https://` address; a value that is not an `https://` address is refused.
+- **Example:** `https://hooks.example.org/roadwork/notify`
+
+### `status-url`
+
+- **What it is for:** the address the state of a work item's outside waits is read from.
+- **When set:** one read of the address, with `item=<the work item's name-with-path>` added, answers each wait's state.
+  - At its start, `/roadwork-make` reads it.
+  - When it prints the inventory page, `/roadwork-inventory` reads it.
+  - In its evaluation, `/roadwork-verify-and-archive`, which checks and archives a built work item, reads it.
+  - The answer informs you; only you clear a wait.
+  - The address is public, not a secret: the config skill prints it in the clear.
+- **When empty:** nothing is read; the state is asked of you, and the inventory page shows `no status URL`.
+- **How to set it:** `/roadwork-config status-url <value>`, one `https://` address; a value that is not an `https://` address is refused.
+- **Example:** `https://hooks.example.org/roadwork/status`
+
+### `notify-token`
+
+- **What it is for:** the credential the `notify-url` address wants, so the address need carry none.
+- **When set:** each notice carries the header `Authorization: Bearer <token>`; the value is never printed.
+- **When empty:** each notice is sent without that header.
+- **How to set it:** never type it in the conversation; the config skill refuses it there.
+  - Use the terminal route, `set-from-env`, or the file route, `set-from-file`, of "How a setting is set".
+  - When set, and whenever the settings are listed, only `notify-token: set, <n> characters` is printed.
+- **Example:** `not-a-real-token`
+
+### `status-token`
+
+- **What it is for:** the credential the `status-url` address wants, so the address need carry none.
+- **When set:** each status read carries the header `Authorization: Bearer <token>`; the value is never printed.
+- **When empty:** each status read is sent without that header.
+- **How to set it:** never type it in the conversation; the config skill refuses it there.
+  - Use the terminal route, `set-from-env`, or the file route, `set-from-file`, of "How a setting is set".
+  - When set, and whenever the settings are listed, only `status-token: set, <n> characters` is printed.
+- **Example:** `not-a-real-token`
+
+### `3rdparty-notice-url`
+
+- **What it is for:** a third party's address, carried in each notice so the receiving service may pass it on.
+- **When set:** each notice carries a field of the same name holding the address.
+  - Roadwork posts nothing to this address itself.
+  - The address is public, not a secret: the config skill prints it in the clear.
+- **When empty:** each notice leaves the field out.
+- **How to set it:** `/roadwork-config 3rdparty-notice-url <value>`, one `https://` address, no comma or space.
+- **Example:** `https://partner.example.org/notices`
+
+## Standards and guidebooks
+
+These settings point the skills at guidance your project or your organization keeps outside the roadwork folder.
+
+### `standards-folders`
+
+- **What it is for:** your project's own standards folders, such as coding standards, brand or styling.
+- **When set:** the interview, `/roadwork-intentify`, and `/roadwork-specplan` read every file in every listed folder.
+  - Subfolders are read too; a file that is not text is named by its path, not read.
+  - Each file that bears on the work is named in the spec as a constraint.
+  - A listed folder that is empty or missing is said in one line.
+  - If a guidebook also holds coding standards, both are read, and a seeming difference is put to you.
+- **When empty:** no standards folder is read; the guidebooks that apply are still read.
+- **How to set it:** `/roadwork-config standards-folders <path> [<path> …]`, paths from your project's root.
+  - Each path must be an existing folder under the root; the order you give is kept.
+- **Example:** `standards/code`, `standards/brand`
+
+### `guidebook-templates`
+
+- **What it is for:** one store of guidebook templates your organization keeps for many projects.
+- **When set:** the guidebook skill, `/roadwork-guidebook`, lists the store's templates and copies one into your project.
+  - Nothing ever writes into the store.
+  - If the store cannot be read, the list says so in one line and goes on.
+- **When empty:** the guidebook skill lists no templates; copying one is refused, with the line that sets the store.
+- **How to set it:** `/roadwork-config guidebook-templates <value>`, one value.
+  - A folder's full path starting with `/`, or a repository's address: `https://…`, `ssh://…`, `git@<host>:<path>` or `file://…`.
+  - No password or token may stand before the host.
+- **Example:** `https://git.example.org/guidebook-templates.git`
+
+## Helpers and their models
+
+These settings name the helper's model for each kind of helper, by family, such as `sonnet`, never a release.
+
+### `subagent-reader`
+
+- **What it is for:** the helper's model for a reading helper, given a document and one question.
+- **When set:** every reading helper runs on the named family; the newest release the host offers is assumed.
+  - If the host cannot run that family, the skill says so in one line and sends no helper.
+- **When empty:** the reading helper runs on `sonnet`.
+- **How to set it:** `/roadwork-config subagent-reader <value>`, one word with no version number.
+- **Example:** `haiku`
+
+### `subagent-finder`
+
+- **What it is for:** the helper's model for a lookup helper, which looks up one fact inside the project.
+- **When set:** every lookup helper runs on the named family; the newest release the host offers is assumed.
+  - If the host cannot run that family, the skill says so in one line and sends no helper.
+- **When empty:** the lookup helper runs on `haiku`.
+- **How to set it:** `/roadwork-config subagent-finder <value>`, one word with no version number.
+- **Example:** `sonnet`
+
+### `subagent-explorer`
+
+- **What it is for:** the helper's model for a search helper, which finds where something lives in the project.
+- **When set:** every search helper runs on the named family; the newest release the host offers is assumed.
+  - If the host cannot run that family, the skill says so in one line and sends no helper.
+- **When empty:** the search helper runs on `sonnet`.
+- **How to set it:** `/roadwork-config subagent-explorer <value>`, one word with no version number.
+- **Example:** `haiku`
+
+### `subagent-researcher`
+
+- **What it is for:** the helper's model for an outside-sources helper, which reads documentation outside the project.
+- **When set:** every outside-sources helper runs on the named family; the newest release the host offers is assumed.
+  - If the host cannot run that family, the skill says so in one line and sends no helper.
+- **When empty:** the outside-sources helper runs on `sonnet`.
+  - If the file still holds the older key `subagent-research`, its value is used, with a note.
+- **How to set it:** `/roadwork-config subagent-researcher <value>`, one word with no version number.
+- **Example:** `opus`
+
+### `subagent-builder`
+
+- **What it is for:** the helper's model for a building helper, which builds one deliverable under the work item's pass-or-fail checks.
+- **When set:** every building helper runs on the named family; the newest release the host offers is assumed.
+  - If the host cannot run that family, the skill says so in one line and sends no helper.
+- **When empty:** the building helper runs on `opus`.
+- **How to set it:** `/roadwork-config subagent-builder <value>`, one word with no version number.
+- **Example:** `sonnet`
+
+### `subagent-reviewer`
+
+- **What it is for:** the helper's model for a checking helper, which checks a finished change against its brief.
+- **When set:** every checking helper runs on the named family; the newest release the host offers is assumed.
+  - If the host cannot run that family, the skill says so in one line and sends no helper.
+- **When empty:** the checking helper runs on `opus`.
+- **How to set it:** `/roadwork-config subagent-reviewer <value>`, one word with no version number.
+- **Example:** `sonnet`
+
+## Where the roadwork folder sits
+
+This setting tells the skills where your project's root is, seen from the roadwork folder.
+
+### `project-root`
+
+- **What it is for:** the path from the roadwork folder up to your project's root.
+- **When set:** every path the skills resolve from your project's root starts from it.
+  - Among them: the paths of `standards-folders`, and the paths `/roadwork-audit` checks in a document.
+- **When empty:** the root is `..`, the folder that holds the roadwork folder.
+- **How to set it:** `/roadwork-config project-root <value>`, one `..` per folder level: `..`, `../..` and so on.
+- **Example:** `../..`

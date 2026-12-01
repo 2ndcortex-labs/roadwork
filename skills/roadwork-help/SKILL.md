@@ -2,7 +2,7 @@
 name: roadwork-help
 description: Answers questions about the road plans without acting, from the teach-me doc, the skills and the register.
 when_to_use: Use when the user says /roadwork-help, "what does X do", "where is X", "what is a Y", "help me with the road plans".
-argument-hint: "[<skill> | <ref> | <term>]"
+argument-hint: "[<skill> | <ref> | <term> | <setting>]"
 ---
 
 ## Prerequisites
@@ -29,7 +29,8 @@ This skill is a tool beside the lifecycle: it runs on the Operator's invocation 
 Roadwork conventions: `roadwork-constitution.md`, its terms table and its glossary. This skill sits
 beside the lifecycle chain, not in it: it never files, interviews,
 writes or builds. It reads and answers. Its sources are the teach-me
-(`docs/teachme.md` in the register),
+(`docs/teachme.md` in the register), the settings document
+(`docs/settings.md` in the register),
 the constitution's terms table and glossary (`roadwork-constitution.md`), and the register itself —
 read at the call, never from memory.
 
@@ -40,15 +41,17 @@ A batch (`ref && ref`) is refused here: one thing at a time.
 Read the argument in this order, first match wins:
 
 - **none** — the map of §2.
-- **a reference** — it contains `/` (`todo/<item-name>`, `feature/<item-name>`,
+- **a reference** — it contains `/` and is not a question about a setting's key (`todo/<item-name>`, `feature/<item-name>`,
   `spark/<item-name>`, `main/<kind>/<item-name>`):
   the item of §3.
 - **a skill name** — a folder of that name among the skills, with or
   without the leading `/`: the skill of §3.
 - **a term** — a glossary entry or a terms-table row of that name (case-insensitive)
   in the constitution: the term of §3.
+- **a setting** — the argument is, or names, a key with a `### ` entry
+  in the register's `docs/settings.md`: the setting of §3.
 - **anything else** — one line: "not found: `<argument>` is not a
-  reference, a skill or a term", then what this skill takes,
+  reference, a skill, a term or a setting", then what this skill takes,
   then stop.
 
 ## 2. The map
@@ -70,17 +73,19 @@ or the skill's own description line, read at the call.
   `in-process`, the gates met per `GATES.md` when one exists, what blocks
   it — and the next skill it is ready for, by the states of
   `/roadwork-ingest` §5b; read from the item's files.
+- **A setting**: its entry in `docs/settings.md`, verbatim; a question
+  about a setting in other words is answered from the same entry.
 - **A term**: the glossary entry or the terms-table row, verbatim, and the teach-me's paragraph
   that explains it, when one does.
 
-Say "not found" as §1 when the item, skill or term does not exist; never
+Say "not found" as §1 when the item, skill, term or setting does not exist; never
 invent a state.
 
 ## 4. Sources — live, never memory
 
 Every answer names the file it was read from, in one trailing line
 ("read from: …"). The teach-me is read from the register's `docs/`
-(`docs/teachme.md`); a term from the constitution, `roadwork-constitution.md`; an item from
+(`docs/teachme.md`); a setting from the register's `docs/settings.md`; a term from the constitution, `roadwork-constitution.md`; an item from
 its folder; a skill from its `SKILL.md`. Nothing is answered from what
 the session agent remembers.
 
