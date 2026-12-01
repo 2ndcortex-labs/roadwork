@@ -41,7 +41,7 @@ A batch (`ref && ref`) is refused here: one thing at a time.
 Read the argument in this order, first match wins:
 
 - **none** — the map of §2.
-- **a reference** — it contains `/` (`todo/<item-name>`, `feature/<item-name>`,
+- **a reference** — it contains `/` and names no setting's key (`todo/<item-name>`, `feature/<item-name>`,
   `spark/<item-name>`, `main/<kind>/<item-name>`):
   the item of §3.
 - **a skill name** — a folder of that name among the skills, with or

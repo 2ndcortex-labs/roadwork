@@ -15,7 +15,7 @@ The settings matter only when your project needs what they serve:
 
 - **Notices about outside waits:** when a work item waits on something out-of-band and a service should hear of it.
 - **Standards and guidebooks:** when your project keeps standards folders, or your organization keeps guidebook templates.
-  - A guidebook is a knowledge base used across projects.
+  - A guidebook is a standardized knowledge base broad in application, one file in the roadwork folder.
 - **Helpers and their models:** when a helper should run on another model than its default.
   - A helper is an agent that the agent in your session sends for one task.
 - **Where the roadwork folder sits:** when the roadwork folder is not directly under your project's root.
@@ -78,7 +78,7 @@ These settings name a service told of each outside wait — something out-of-ban
 - **What it is for:** the address the state of a work item's outside waits is read from.
 - **When set:** one read of the address, with `item=<the work item's name-with-path>` added, answers each wait's state.
   - At its start, `/roadwork-make` reads it.
-  - When it prints the page, the inventory page, `/roadwork-inventory`, reads it.
+  - When it prints the inventory page, `/roadwork-inventory` reads it.
   - In its evaluation, `/roadwork-verify-and-archive`, which checks and archives a built work item, reads it.
   - The answer informs you; only you clear a wait.
   - The address is public, not a secret: the config skill prints it in the clear.
@@ -137,7 +137,6 @@ These settings point the skills at guidance your project or your organization ke
 
 - **What it is for:** one store of guidebook templates your organization keeps for many projects.
 - **When set:** the guidebook skill, `/roadwork-guidebook`, lists the store's templates and copies one into your project.
-  - A guidebook is a standardized knowledge base broad in application, one file in the roadwork folder.
   - Nothing ever writes into the store.
   - If the store cannot be read, the list says so in one line and goes on.
 - **When empty:** the guidebook skill lists no templates; copying one is refused, with the line that sets the store.
