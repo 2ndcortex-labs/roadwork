@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // check — the Roadwork repository's own checks, the ones CI runs. Node only, no dependencies.
-// Usage: node bin/check.mjs [anchors | skills | terms | selftests | words | agents | all]   (default: all)
+// Usage: node bin/check.mjs [anchors | skills | terms | selftests | words | agents | settings | all]   (default: all)
 // Prints "OK <mode>" for each passing mode and one "FAIL <mode> <what>" line per failure; exit 0 only when all pass,
 // 1 when any fails, 2 on a usage error. Reads the Roadwork repository's files wherever it is run from; writes only into folders it
-// makes under the system's temporary folder (the self-tests' working folder and the compiled Python files), never
+// makes under the system's temporary folder (the self-tests' working folder and the compiled Python files; the settings mode's file holding {}), never
 // into the Roadwork repository.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -35,7 +35,7 @@ const CONSTITUTION = at('rules', 'roadwork-constitution.md');
 // constitution's Folders bullet lists below the top, and spark/archive/CLAUDE.md, which its rule "every archive/
 // under one carries an anchor" requires though the list omits it.
 function anchors(fail) {
-  const own = ['CLAUDE.md', 'ordering.md', 'working.md', 'docs/teachme.md', 'docs/facts.md'];
+  const own = ['CLAUDE.md', 'ordering.md', 'working.md', 'docs/teachme.md', 'docs/facts.md', 'docs/settings.md'];
   const c = read(CONSTITUTION);
   if (c === null) { fail('rules/roadwork-constitution.md missing, so its anchor list cannot be read'); return; }
   const line = c.split('\n').find((l) => l.includes('The anchors below the top are'));
@@ -158,7 +158,46 @@ function agents(fail) {
   }
 }
 
-const MODES = { anchors, skills, terms, selftests, words, agents };
+// (7) settings — skeleton/docs/settings.md holds one entry per setting and no other: an entry is a "### `<key>`" heading,
+// holding each of the five labels once. The settings are learnt from the config script alone — its bare call on a settings
+// file holding {}, in a folder made under the system's temporary folder, prints "<key>: empty" per setting — never from a
+// second list kept here.
+const LABELS = ['**What it is for:**', '**When set:**', '**When empty:**', '**How to set it:**', '**Example:**'];
+function settings(fail) {
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'roadwork-check-'));
+  const file = path.join(work, 'config.json');
+  fs.writeFileSync(file, '{}\n');
+  const r = spawnSync(process.execPath, [at('skills', 'roadwork-config', 'scripts', 'config.mjs'), '--config-file', file], { cwd: work, encoding: 'utf8', timeout: 120000 });
+  const keys = String(r.stdout || '').split('\n').map((l) => l.match(/^(\S+): empty$/)).filter(Boolean).map((m) => m[1]);
+  if (r.status !== 0 || !keys.length) { fail(`the config script's bare call on {} printed no "<key>: empty" lines (exit ${r.status}): ${lastLine(r.stderr)}`); return; }
+  const doc = read(at('skeleton', 'docs', 'settings.md'));
+  if (doc === null) { fail('skeleton/docs/settings.md missing'); return; }
+  const entries = new Map(); // key -> the lines of each of its entries
+  let fence = false, cur = null;
+  for (const line of doc.split('\n')) {
+    if (/^\s*(```|~~~)/.test(line)) fence = !fence;
+    const h = !fence && line.match(/^(#{1,6}) (.*)$/);
+    if (h) {
+      cur = null;
+      if (h[1].length !== 3) continue;
+      const key = (h[2].trim().match(/^`([^`]+)`$/) || [])[1];
+      if (!key) { fail(`the heading "${line}" is not a setting's key alone in backticks`); continue; }
+      cur = [];
+      entries.set(key, [...(entries.get(key) || []), cur]);
+    } else if (cur) cur.push(line);
+  }
+  for (const k of keys) if (!entries.has(k)) fail(`the setting ${k} has no entry in skeleton/docs/settings.md`);
+  for (const [k, list] of entries) {
+    if (!keys.includes(k)) fail(`the entry ${k} names no setting of the config script`);
+    if (list.length > 1) fail(`the setting ${k} has ${list.length} entries, more than one`);
+    for (const lab of LABELS) for (const body of list) {
+      const n = body.filter((l) => l.replace(/^\s*(?:[-*] )?/, '').startsWith(lab)).length;
+      if (n !== 1) fail(`the entry ${k} holds the label ${lab.replace(/\*/g, '')} ${n} times, not once`);
+    }
+  }
+}
+
+const MODES = { anchors, skills, terms, selftests, words, agents, settings };
 const arg = process.argv.slice(2);
 if (arg.includes('--help') || arg.includes('-h')) {
   process.stdout.write(`Usage: node bin/check.mjs [${Object.keys(MODES).join(' | ')} | all]   (default: all)\n`);
