@@ -2,7 +2,7 @@
 name: roadwork-help
 description: Answers questions about the road plans without acting, from the teach-me doc, the skills and the register.
 when_to_use: Use when the user says /roadwork-help, "what does X do", "where is X", "what is a Y", "help me with the road plans".
-argument-hint: "[<skill> | <ref> | <term>]"
+argument-hint: "[<skill> | <ref> | <term> | <setting>]"
 ---
 
 ## Prerequisites
@@ -48,10 +48,10 @@ Read the argument in this order, first match wins:
   without the leading `/`: the skill of §3.
 - **a term** — a glossary entry or a terms-table row of that name (case-insensitive)
   in the constitution: the term of §3.
-- **a setting** — a key with a `### ` entry in the register's
-  `docs/settings.md`: the setting of §3.
+- **a setting** — the argument is, or names, a key with a `### ` entry
+  in the register's `docs/settings.md`: the setting of §3.
 - **anything else** — one line: "not found: `<argument>` is not a
-  reference, a skill or a term", then what this skill takes,
+  reference, a skill, a term or a setting", then what this skill takes,
   then stop.
 
 ## 2. The map
@@ -78,7 +78,7 @@ or the skill's own description line, read at the call.
 - **A term**: the glossary entry or the terms-table row, verbatim, and the teach-me's paragraph
   that explains it, when one does.
 
-Say "not found" as §1 when the item, skill or term does not exist; never
+Say "not found" as §1 when the item, skill, term or setting does not exist; never
 invent a state.
 
 ## 4. Sources — live, never memory

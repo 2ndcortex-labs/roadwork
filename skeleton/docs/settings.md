@@ -9,12 +9,16 @@ To list your project's own values, type `/roadwork-config`; this document shows 
 No setting is required: every setting may stay empty, and the config skill never asks you for one.
 
 - An empty setting takes the default its entry names, or the skills do without it.
-- The roadwork folder ships the file with every key present and empty.
-- The settings matter only when your project needs what they serve:
-  - **Notices about outside waits:** when a work item waits on something out-of-band and a service should hear of it.
-  - **Standards and guidebooks:** when your project keeps standards folders, or your organization keeps guidebook templates.
-  - **Helpers and their models:** when a helper should run on another model family than its default.
-  - **Where the roadwork folder sits:** when the roadwork folder is not directly under your project's root.
+- Roadwork ships the file with every key empty; a key your file lacks also reads empty.
+
+The settings matter only when your project needs what they serve:
+
+- **Notices about outside waits:** when a work item waits on something out-of-band and a service should hear of it.
+- **Standards and guidebooks:** when your project keeps standards folders, or your organization keeps guidebook templates.
+  - A guidebook is a knowledge base used across projects.
+- **Helpers and their models:** when a helper should run on another model than its default.
+  - A helper is an agent that the agent in your session sends for one task.
+- **Where the roadwork folder sits:** when the roadwork folder is not directly under your project's root.
 
 ## How a setting is set
 
@@ -25,20 +29,25 @@ Type these lines in your session's conversation; the agent in your session runs 
 - To list every setting with its value: `/roadwork-config`
 - To remove one, so it reads empty again: `/roadwork-config unset <key>`
 
-To set a value without typing it in the conversation, run one of two lines in a terminal at your project's root.
-Your project's root is the folder that holds the roadwork folder.
+To set a value without typing it in the conversation, run one of two lines in a terminal.
 
-1. From the terminal, the value pasted unseen, in zsh:
+- Run them in the folder that holds the roadwork folder.
+- If `.claude/` sits in another folder, replace `.claude/skills/roadwork-config/scripts/config.mjs` with that script's full path.
+- `standards-folders` takes its folders only in the conversation, not by these two lines.
 
-   ```
-   read -rs "V?Paste the value of <key>, then Enter: " && CONFIG_KEY=<key> CONFIG_VALUE="$V" node .claude/skills/roadwork-config/scripts/config.mjs set-from-env && unset V
-   ```
+The two lines:
 
-2. From a file you wrote, holding the value alone:
+- From the terminal, the value pasted unseen, in zsh:
 
-   ```
-   node .claude/skills/roadwork-config/scripts/config.mjs set-from-file <key> <path>
-   ```
+  ```
+  read -rs "V?Paste the value of <key>, then Enter: " && CONFIG_KEY=<key> CONFIG_VALUE="$V" node .claude/skills/roadwork-config/scripts/config.mjs set-from-env && unset V
+  ```
+
+- From a file you wrote, holding the value alone:
+
+  ```
+  node .claude/skills/roadwork-config/scripts/config.mjs set-from-file <key> <path>
+  ```
 
 In both lines:
 
@@ -46,7 +55,7 @@ In both lines:
 - Both print only `<key>: set, <n> characters`; an empty value is refused.
 - The file route drops one final line break from the file's text.
 
-A secret setting takes only these last two ways: the config skill refuses it in the conversation.
+A secret setting (`notify-token`, `status-token`) takes only these last two ways: the config skill refuses it in the conversation.
 
 ## Notices about outside waits
 
@@ -56,25 +65,25 @@ These settings name a service told of each outside wait — something out-of-ban
 
 - **What it is for:** the address a notice is posted to when an outside wait is opened or cleared.
 - **When set:** one notice, a JSON record, is posted to the address each time.
-  - `/roadwork-specplan`, which writes a work item's spec and plan, posts it when you accept the spec.
-  - `/roadwork-make`, the go that builds the work item, posts it when you clear the wait.
+  - When you accept the spec, `/roadwork-specplan`, which writes a work item's spec and plan, posts it.
+  - When you clear the wait, `/roadwork-make`, the go that builds the work item, posts it.
   - Only the reply's status code is read; a failure is said in one line and blocks nothing.
   - The address is public, not a secret: the config skill prints it in the clear.
 - **When empty:** no notice is sent, and that is said in one line.
-- **How to set it:** `/roadwork-config notify-url <value>`, one `https://` address; any other shape is refused.
+- **How to set it:** `/roadwork-config notify-url <value>`, one `https://` address; a value that is not an `https://` address is refused.
 - **Example:** `https://hooks.example.org/roadwork/notify`
 
 ### `status-url`
 
 - **What it is for:** the address the state of a work item's outside waits is read from.
 - **When set:** one read of the address, with `item=<the work item's name-with-path>` added, answers each wait's state.
-  - `/roadwork-make` reads it at its start.
-  - The inventory page, `/roadwork-inventory`, reads it when it prints the page.
-  - `/roadwork-verify-and-archive`, which checks and archives a built work item, reads it in its evaluation.
+  - At its start, `/roadwork-make` reads it.
+  - When it prints the page, the inventory page, `/roadwork-inventory`, reads it.
+  - In its evaluation, `/roadwork-verify-and-archive`, which checks and archives a built work item, reads it.
   - The answer informs you; only you clear a wait.
   - The address is public, not a secret: the config skill prints it in the clear.
 - **When empty:** nothing is read; the state is asked of you, and the inventory page shows `no status URL`.
-- **How to set it:** `/roadwork-config status-url <value>`, one `https://` address; any other shape is refused.
+- **How to set it:** `/roadwork-config status-url <value>`, one `https://` address; a value that is not an `https://` address is refused.
 - **Example:** `https://hooks.example.org/roadwork/status`
 
 ### `notify-token`
@@ -139,11 +148,11 @@ These settings point the skills at guidance your project or your organization ke
 
 ## Helpers and their models
 
-These settings name the model family each kind of helper the skills send runs on.
+These settings name the helper's model for each kind of helper, by family, such as `sonnet`, never a release.
 
 ### `subagent-reader`
 
-- **What it is for:** the model family of a reading helper, given a document and one question.
+- **What it is for:** the helper's model for a reading helper, given a document and one question.
 - **When set:** every reading helper runs on the named family; the newest release the host offers is assumed.
   - If the host cannot run that family, the skill says so in one line and sends no helper.
 - **When empty:** the reading helper runs on `sonnet`.
@@ -152,7 +161,7 @@ These settings name the model family each kind of helper the skills send runs on
 
 ### `subagent-finder`
 
-- **What it is for:** the model family of a lookup helper, which looks up one fact inside the project.
+- **What it is for:** the helper's model for a lookup helper, which looks up one fact inside the project.
 - **When set:** every lookup helper runs on the named family; the newest release the host offers is assumed.
   - If the host cannot run that family, the skill says so in one line and sends no helper.
 - **When empty:** the lookup helper runs on `haiku`.
@@ -161,7 +170,7 @@ These settings name the model family each kind of helper the skills send runs on
 
 ### `subagent-explorer`
 
-- **What it is for:** the model family of a search helper, which finds where something lives in the project.
+- **What it is for:** the helper's model for a search helper, which finds where something lives in the project.
 - **When set:** every search helper runs on the named family; the newest release the host offers is assumed.
   - If the host cannot run that family, the skill says so in one line and sends no helper.
 - **When empty:** the search helper runs on `sonnet`.
@@ -170,7 +179,7 @@ These settings name the model family each kind of helper the skills send runs on
 
 ### `subagent-researcher`
 
-- **What it is for:** the model family of an outside-sources helper, which reads documentation outside the project.
+- **What it is for:** the helper's model for an outside-sources helper, which reads documentation outside the project.
 - **When set:** every outside-sources helper runs on the named family; the newest release the host offers is assumed.
   - If the host cannot run that family, the skill says so in one line and sends no helper.
 - **When empty:** the outside-sources helper runs on `sonnet`.
@@ -180,7 +189,7 @@ These settings name the model family each kind of helper the skills send runs on
 
 ### `subagent-builder`
 
-- **What it is for:** the model family of a building helper, which builds one deliverable under the item's gates.
+- **What it is for:** the helper's model for a building helper, which builds one deliverable under the work item's pass-or-fail checks.
 - **When set:** every building helper runs on the named family; the newest release the host offers is assumed.
   - If the host cannot run that family, the skill says so in one line and sends no helper.
 - **When empty:** the building helper runs on `opus`.
@@ -189,7 +198,7 @@ These settings name the model family each kind of helper the skills send runs on
 
 ### `subagent-reviewer`
 
-- **What it is for:** the model family of a checking helper, which checks a finished change against its brief.
+- **What it is for:** the helper's model for a checking helper, which checks a finished change against its brief.
 - **When set:** every checking helper runs on the named family; the newest release the host offers is assumed.
   - If the host cannot run that family, the skill says so in one line and sends no helper.
 - **When empty:** the checking helper runs on `opus`.
