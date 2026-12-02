@@ -52,6 +52,24 @@ A batch (`ref && ref`) is refused here: one destination at a time.
 - **a document with no slug**, or a path alone: propose a slug in the
   Operator's words and ask once; on their word proceed as above.
 
+**At an update, the atlas's status.** Before anything is read back, read
+the status of the atlas the destination's `atlas` key names, as the
+constitution's bullet "Atlases" says. Under a suspended atlas no setup is
+done: the update is refused, nothing is written, and the reply reads:
+
+```
+Refused: the atlas <atlas-slug> is suspended; the destination <destination-slug> is not made or updated.
+```
+
+**O1** — Typing this shows the atlas's checklist, then activates it on your word:
+
+```
+/roadwork-atlas <atlas-slug> status active
+```
+
+Under a pending or an active atlas, or under no atlas, the update proceeds;
+a new destination's atlas is tested at its **Atlas** answer (§3).
+
 ## 2. The bare call — the destinations
 
 Read the register's `destinations/` — `archive/` excluded — and print a count
@@ -97,13 +115,31 @@ interview, one frontier per round; one confirm writes both files. The root
 nodes for a destination, in that order:
 
 - **Atlas** — which atlas does this destination serve, if any? The open
-  atlases listed by slug with their description (as the bare
-  `/roadwork-atlas` lists them); 'none' always an answer; no atlas yet, the
+  atlases listed by slug with their description and their status (as the bare
+  `/roadwork-atlas` lists them); 'none' always an answer; a suspended atlas
+  answered is refused by status, as below; no atlas yet, the
   question is not asked and the key is written empty; a slug that is no
   open atlas is refused and the question asked again. Asked at creation
   always, §5's entrance included; one atlas per destination — a
   destination serving two is two destinations. The answer is the `atlas`
   key of §4; no atlas is made here. Where an atlas is named, its `architecture.md` is read after its intent — the path, the read date and one line in the session agent's words naming what it describes are the Stack section's Architecture line; no atlas, or the file absent or empty, "none read" with the reason. Where its folder holds `charter.md`, the charter is read after its intent too, and the reading is recorded on the intent's Atlas line (§4).
+
+  **At the Atlas answer, the atlas's status.** The answer's atlas has its
+  status read as the constitution's bullet "Atlases" says. Under a suspended
+  atlas no setup is done: the destination is refused there, the interview
+  stops, nothing is written, and the reply reads:
+
+  ```
+  Refused: the atlas <atlas-slug> is suspended; the destination <destination-slug> is not made or updated.
+  ```
+
+  **O1** — Typing this shows the atlas's checklist, then activates it on your word:
+
+  ```
+  /roadwork-atlas <atlas-slug> status active
+  ```
+
+  Under a pending or an active atlas the interview goes on.
 - **Problem** — what is wrong or missing, for whom, how often, at what
   cost; evidenced.
 - **Proposed outcome** — the state of the world when the destination is

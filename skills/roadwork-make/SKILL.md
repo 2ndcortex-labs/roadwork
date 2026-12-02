@@ -30,7 +30,7 @@ not a go; this skill is. The acceptance may arrive on the invocation's line — 
 acts in the register. Never a group ("not accept a
 group" — Operator, 2026-09-10); never a spark. A **batch** (`<ref> && <ref>`, Roadwork conventions)
 is built one after another, item by item, each under its own ledger, with one handoff:
-an item §0 refuses is skipped with its reason and the others are still built;
+an item §0 refuses is skipped with its reason and the others are still built — an item whose atlas is not active is skipped so, its atlas and status named;
 the handoff lists every item with its result — ALL MET, a handoff of unmet
 gates, or refused with the reason.
 
@@ -45,7 +45,8 @@ and `GATES.md` through `gate-check --status` where one exists.
 **Make-eligible** means §0 would not refuse it: accepted spec and plan
 with gates; `in-process` empty; `external` empty; `blocked-by` empty or
 naming only built items (all gates met); not a member of an open cohort
-(one whose cohortmeister's `disposition` is empty). A cohortmeister is
+(one whose cohortmeister's `disposition` is empty); its atlas active, or no
+atlas. A cohortmeister is
 eligible when it passes that test itself and every member's spec is
 accepted; its members are listed under it, never offered alone.
 
@@ -74,7 +75,9 @@ the blocker's state; an item in process names its first unmet gate; a
 built item (in process, every gate met) reads "to be verified and
 archived" with `/roadwork-verify-and-archive <ref>`; a feature without an
 accepted spec names `/roadwork-intentify <ref>` or `/roadwork-specplan
-<ref>` as §0 does; an item with `external` set names what it waits on.
+<ref>` as §0 does; an item with `external` set names what it waits on; an
+item whose atlas is not active names the atlas and its status, with
+`/roadwork-atlas <atlas-slug> status active`.
 
 The empty case — no eligible item in any home — prints the counts and
 the ineligible lines and nothing else, so the Operator sees why nothing
@@ -101,6 +104,23 @@ Refuse, naming the reason, and stop when:
   chain; offer `/roadwork-intentify` or `/roadwork-specplan` as the next step instead.
 - `in-process` is already set — the item is on the road; say since when
   and offer `/roadwork-verify-and-archive <ref>` or to continue the existing ledger.
+- the item's atlas is not active — pending or suspended, its status read as
+  the constitution's bullet "Atlases" says, from the item's Destination line
+  through that destination's `atlas` key. An item under no atlas is touched by
+  no status, and its reply names none. The test stands after the in-process
+  test: a work item in process is never refused by its atlas's status, and the
+  make continues its ledger under every status. Not active, no go is given;
+  the reply reads:
+
+  ```
+  Refused: the atlas <atlas-slug> is <status>; no go is given to <ref>.
+  ```
+
+  **O1** — Typing this shows the atlas's checklist, then activates it on your word:
+
+  ```
+  /roadwork-atlas <atlas-slug> status active
+  ```
 - `blocked-by` names a **cohortmeister** (`feature/cm-…`) — the item is a
   cohort member: refuse and offer `/roadwork-make <CM>`; proceed alone
   only when the Operator says so in words (the proceed word — a low-impact

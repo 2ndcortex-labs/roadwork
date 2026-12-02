@@ -96,6 +96,27 @@ call included — that is in `guidebooks/` or `guidebooks/archive/`, or
 that `guidebooks/outgoing/` holds as `<slug>.md`, is refused in one line;
 nothing is written.
 
+**At an update, the atlas's status.** Before an update reads anything back,
+read the status of the atlas its header block reaches — the atlas its kind
+`atlas` names, or the atlas of the destination its kind `destination` names —
+as the constitution's bullet "Atlases" says. Under a suspended atlas no setup
+is done, for a guidebook of a destination under that atlas as for one of the
+atlas itself: the update is refused, nothing is written, and the reply reads:
+
+```
+Refused: the atlas <atlas-slug> is suspended; the guidebook <guidebook-slug> is not made or updated.
+```
+
+**O1** — Typing this shows the atlas's checklist, then activates it on your word:
+
+```
+/roadwork-atlas <atlas-slug> status active
+```
+
+An unscoped guidebook, a template, and a guidebook under a pending or an
+active atlas, or under no atlas, are updated as below; a new guidebook is tested at its scope
+answer (§3a).
+
 Where a name for an outgoing file is left out, propose one in the
 Operator's words and ask once. A name that is not kebab-case, that is a
 guidebook's slug in `guidebooks/` or `guidebooks/archive/`, or that
@@ -170,6 +191,25 @@ written. If they name a kind `atlas` with no open atlas of that slug,
 refuse it the same way, `no open atlas <slug>`. The question stays open
 until they name an open one. No new guidebook is written without a kind
 and, for kind `atlas` or `destination`, its scope.
+
+**At the scope answer, the atlas's status.** The scope's atlas — the atlas
+named, or the atlas of the destination named — has its status read as the
+constitution's bullet "Atlases" says. Under a suspended atlas no setup is
+done, for a guidebook of a destination under that atlas as for one of the
+atlas itself: the guidebook is refused there, the interview stops, nothing
+is written, and the reply reads:
+
+```
+Refused: the atlas <atlas-slug> is suspended; the guidebook <guidebook-slug> is not made or updated.
+```
+
+**O1** — Typing this shows the atlas's checklist, then activates it on your word:
+
+```
+/roadwork-atlas <atlas-slug> status active
+```
+
+Under a pending or an active atlas, or under no atlas, the interview goes on.
 
 ### 3b. Then, which items
 
