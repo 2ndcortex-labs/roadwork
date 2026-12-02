@@ -56,3 +56,6 @@ One fact per numbered line, in plain words, ending with the term `/roadwork-help
 53. Eight skills are tools beside the lifecycle — map, guidebook, audit, config, inventory, help, intent-insights and spark — each run when you invoke it or as a step of a work item's plan, never picked by the agent as the way to do work you asked for. — Tool
 54. An atlas may hold a charter, optional: your words verbatim, stating the atlas's terms; the atlas skill, the destination skill and the spec skill read it, and the navigation where it reads further up. — Charter
 55. An atlas spans its own goals and its own architecture of the work, so that context stays discrete: website builds and SEO on those websites are two atlases. — Atlas
+56. An atlas carries a status — active, pending or suspended — set only on your word; work under an atlas is filed and given the go only while it is active, and an atlas made before the status reads as active. — Atlas
+57. A new atlas starts pending; typing /roadwork-atlas <atlas-slug> status active shows its checklist — core documents present, kind recorded, scoping answers recorded — and activates it on your word, whatever is unmet. — Atlas
+58. Under a suspended atlas nothing new starts, setup included; a work item already in process still runs on to its archive. — Atlas

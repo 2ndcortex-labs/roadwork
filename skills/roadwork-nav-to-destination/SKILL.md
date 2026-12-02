@@ -41,6 +41,25 @@ creates a sanity todo … to allow operater to validate prd group"
 A batch (`ref && ref`) is refused here: one destination at a time; a
 non-slug argument refused as above.
 
+**The atlas's status, before any decomposing.** Read the status of the
+atlas the destination's `atlas` key names, as the constitution's bullet
+"Atlases" says. A destination under no atlas, or under an atlas that is not
+open, is touched by no status. Where the atlas is not active — pending or
+suspended — no work item is filed: the navigation is refused, nothing is
+written, and the reply reads:
+
+```
+Refused: the atlas <atlas-slug> is <status>; no work item is filed for <destination-slug>.
+```
+
+**O1** — Typing this shows the atlas's checklist, then activates it on your word:
+
+```
+/roadwork-atlas <atlas-slug> status active
+```
+
+Under an active atlas the navigation proceeds as below.
+
 **The intent above.** The destination is the level above every item this
 skill files, and its intent, `destinations/<destination-slug>.intent.md`, is read
 first — before the PRD, before anything is written — because the group is cut

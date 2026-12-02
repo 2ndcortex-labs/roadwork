@@ -55,6 +55,23 @@ A batch (`ref && ref`) is refused here: one map at a time.
 - **a document with no slug**, or a path alone: propose a slug in the
   Operator's words and ask once; on their word proceed as above.
 
+**The atlas's status.** Before a map is made or updated, read the status of
+the atlas the map's destination names by its `atlas` key, as the
+constitution's bullet "Atlases" says. Under a suspended atlas no setup is
+done: the call is refused, nothing is written, and the reply reads:
+
+```
+Refused: the atlas <atlas-slug> is suspended; the map of <destination-slug> is not made or updated.
+```
+
+**O1** — Typing this shows the atlas's checklist, then activates it on your word:
+
+```
+/roadwork-atlas <atlas-slug> status active
+```
+
+Under a pending or an active atlas, or under no atlas, the call proceeds.
+
 ## 2. The bare call — the maps
 
 Read the register's `maps/` — `archive/` excluded — and print a count line

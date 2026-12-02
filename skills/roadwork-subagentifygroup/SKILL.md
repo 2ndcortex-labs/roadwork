@@ -40,6 +40,23 @@ Every **feature** member of the group in the register by the `group` key;
 todos are left out. Read each member's `feature.md`, `intent.md`,
 `spec.md`, `plan.md`, and the group's block in `ordering.md`.
 
+**The atlas's status.** Read the status of the atlas the group's members
+serve — their Destination line, then that destination's `atlas` key — as
+the constitution's bullet "Atlases" says. A group under no atlas is touched
+by no status. Where the atlas is not active — pending or suspended — no
+stand-in is filed: the call is refused, nothing is written, and the reply
+reads:
+
+```
+Refused: the atlas <atlas-slug> is <status>; no stand-in is filed for <group>.
+```
+
+**O1** — Typing this shows the atlas's checklist, then activates it on your word:
+
+```
+/roadwork-atlas <atlas-slug> status active
+```
+
 ## 1. The rubric — score every candidate subgroup
 
 A subgroup is a cohort only if **every** criterion passes; score each
