@@ -78,7 +78,16 @@ Whether the charter bears on the group is the session agent's reading by
 meaning, with no threshold and no script; in doubt, the skill says so in one
 line and the Operator decides; no requirement is dropped and nothing is refused
 on the charter's account. This skill never rewrites, edits, moves or interviews
-the charter.
+a charter, the folder's or the atlas's.
+Where it reads further up than the destination, it reads the folder's charter
+first — `charter.md` at the roadwork folder's root, its presence deciding —
+before the atlas's charter, as it reads an atlas's. The rules on both charters
+are the constitution's bullet "Charters". Where the two differ, the atlas's
+holds for work under that atlas; following it is no departure. A departure from
+the folder's charter is said in one line of the reply, with its reason. Where
+the folder holds none, the sanity todo records `; folder charter: none`;
+nothing is asked or refused over the missing charter, and the hand-back offers
+the charter skill once (§7).
 Then the PRD, `destinations/<destination-slug>.prd.md`, whole.
 
 Read it whole. Its requirements are its numbered list (the fixed form
@@ -167,9 +176,11 @@ notes = the group list; its `todo.md` carries, after the notes:
 
 - **Destination intent read:** `destinations/<destination-slug>.intent.md`, <date> — the
   reading of §1, recorded; or `none — the destination has no intent file`.
-  Where §1 read the atlas's intent, the line adds `; charter: atlases/<atlas-slug>/charter.md`,
+  Where §1 read the atlas's intent, the line adds `; folder charter: charter.md, <date>`
+  or `; folder charter: none`, then `; charter: atlases/<atlas-slug>/charter.md`,
   <date>, or `; charter: none`; where it read no further up than the destination,
-  the line carries no charter part.
+  the line carries no charter part. A sanity todo with no folder part stays in
+  form; no skill rewrites it.
 - **Guidebooks read:** the guidebooks read at §1, slugs in
   backticks, comma-separated, or `none`.
 - **Group:** every reference with kind and home.
@@ -195,7 +206,16 @@ block's place in `ordering.md`; the sanity todo's reference. End with the
 offer, one invocation in its own code block, preceded by its sentence (offer form), never invoked: `/roadwork-navsanity <group>` (until that
 skill exists: the Operator reads the sanity todo and archives it by
 `/roadwork-verify-and-archive`), and the top-most unblocked item in `ordering.md` with its
-skill as the next logical item now. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
+skill as the next logical item now. Then, where §1 recorded
+`; folder charter: none`, one line with one box: nothing waits on a charter,
+and the offer runs nothing — "The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:":
+
+```
+/roadwork-charter folder
+```
+
+Where the folder holds a charter, or §1 read no further up than the
+destination, this offer is not printed. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
 
 The specs this skill writes follow `/roadwork-specplan` §0a — the
 Operator's spec-writing guidelines — and get its verification rounds.

@@ -35,7 +35,7 @@ Get a newer copy of the Roadwork repository and copy the newer rule, skills and 
 - `bin/` — `bin/check.mjs`, the checks CI runs.
 - `docs/` — the Roadwork repository's own documents: `docs/install-and-update.md`, the install and the update by hand; `docs/how-the-pieces-fit.md`, the rule, the skills, the skeleton, the register and the settings file.
 - `rules/roadwork-constitution.md` — the rule, called the constitution: the register's layout, how each skill acts, and the terms table and glossary every skill's words come from.
-- `skills/` — the skills, one folder each, `skills/<skill>/` with its `SKILL.md`: the nineteen whose names begin `roadwork-`, and `unlazy`, a completion-discipline skill the build runs under, shipped as its own project publishes it.
+- `skills/` — the skills, one folder each, `skills/<skill>/` with its `SKILL.md`: the twenty whose names begin `roadwork-`, and `unlazy`, a completion-discipline skill the build runs under, shipped as its own project publishes it.
 - `skeleton/` — the skeleton you copy into a project as its register: `CLAUDE.md`, `config.json` (the settings file, every key empty), `ordering.md` (what comes next), `working.md` (what is in process), and the folders `todo/`, `feature/`, `spark/`, `docs/`, `destinations/`, `maps/`, `guidebooks/` and `atlases/`, each with a `CLAUDE.md` saying what it holds.
 
 ## Migrating an old register

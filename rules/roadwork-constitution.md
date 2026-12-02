@@ -8,7 +8,7 @@ paths:
   - Its top level is eight folders and two files, and nothing else:
     - `todo/`, `feature/`, `spark/` — the three sub-registers, where the work is.
     - `docs/`, `destinations/`, `maps/`, `guidebooks/`, `atlases/` — what outlasts any one item.
-    - `ordering.md` and `working.md` — the order and the in-process list (their own bullet below); beside them the register's own files: `CLAUDE.md`, its anchor; and `config.json`, the settings file.
+    - `ordering.md` and `working.md` — the order and the in-process list (their own bullet below); beside them the register's own files: `CLAUDE.md`, its anchor; `config.json`, the settings file; and the folder's `charter.md`, where one is made (the bullet "Charters").
   - Every folder named here, and every `archive/` under one, carries an anchor `CLAUDE.md` saying what it holds and which bullet of this rule governs it.
   - The anchors below the top are `todo/CLAUDE.md`, `todo/unnavigated/CLAUDE.md`, `feature/CLAUDE.md`, `feature/unnavigated/CLAUDE.md`, `spark/CLAUDE.md`, `spark/archive/CLAUDE.md`, `docs/CLAUDE.md`, `docs/context/CLAUDE.md`, `destinations/CLAUDE.md`, `destinations/archive/CLAUDE.md`, `maps/CLAUDE.md`, `maps/archive/CLAUDE.md`, `guidebooks/CLAUDE.md`, `guidebooks/outgoing/CLAUDE.md`, `guidebooks/archive/CLAUDE.md`, `atlases/CLAUDE.md` and `atlases/archive/CLAUDE.md`.
 - **The three sub-registers.**
@@ -39,7 +39,7 @@ paths:
   - `destinations/`: per destination `destinations/<destination-slug>.intent.md`, written first, and `destinations/<destination-slug>.prd.md`, written from it; `destinations/<destination-slug>.source.md` where a document was given. A destination is built when every item of it is archived; then all its files move together to `destinations/archive/`, as `destinations/archive/<destination-slug>.intent.md`, `destinations/archive/<destination-slug>.prd.md` and `destinations/archive/<destination-slug>.source.md`. Destinations made before the intent step have no intent file; the destination skill's update writes one.
   - `maps/`: one `maps/<destination-slug>.md` per destination, `maps/<map-slug>.source.md` where a document was given; `maps/archive/` for the retired, as `maps/archive/<destination-slug>.md` and `maps/archive/<map-slug>.source.md`.
   - `guidebooks/`: one `guidebooks/<guidebook-slug>.md`, `guidebooks/<guidebook-slug>.source.md` where a document was given or a template was copied; `guidebooks/outgoing/` for what leaves the project — a template made in the project and every converted guidebook — as `guidebooks/outgoing/<name>.md`, drawn on by nothing (the Guidebooks bullet); `guidebooks/archive/` for the retired, as `guidebooks/archive/<guidebook-slug>.md` and `guidebooks/archive/<guidebook-slug>.source.md`.
-  - `atlases/`: one `atlases/<atlas-slug>/` holding the Operator's `vision.md`, `intent.md`, `architecture.md` verbatim, their `charter.md` verbatim where given, and the skill's `atlas.md`; `atlases/archive/` for the retired, as `atlases/archive/<atlas-slug>/`.
+  - `atlases/`: one `atlases/<atlas-slug>/` holding the Operator's `vision.md`, `intent.md`, `architecture.md` verbatim, their `charter.md` where one is given or made, and the skill's `atlas.md`; `atlases/archive/` for the retired, as `atlases/archive/<atlas-slug>/`.
 - **The register.**
   - One per project, a copy of the Roadwork repository's `skeleton/`, made once by hand.
   - The Roadwork repository ships the skeleton with its anchors, the three docs — `docs/teachme.md`, `docs/facts.md` and `docs/settings.md` — and the settings file with every key empty; the rule, the skills and the agent files are copied into the project's `.claude/` folders by hand and refreshed by copying again.
@@ -149,14 +149,14 @@ paths:
     - Work a project's law exempts is done as that law says; the agent names the law in one line of its reply.
 
 - **How register items arrive**
-  - Everything in the register is filed by a skill and by nothing else — never by hand, never by a sub-agent; each skill saves the source it was given verbatim beside what it writes, under a dated heading or as a `.source.md`.
+  - Everything in the register is filed by a skill and by nothing else — never by hand, apart from what this rule lets the Operator place, replace or move by hand, a charter among them, never by a sub-agent; each skill saves the source it was given verbatim beside what it writes, under a dated heading or as a `.source.md`.
   - Work items (a todo, a feature) are filed by four skills:
     - `/roadwork-ingest` — one item from the Operator's notes, or from a spark or a spark batch, the spark moved to its archive in the same act;
     - `/roadwork-nav-to-destination` — a destination's group of items from its requirements, its sanity todo last;
     - `/roadwork-tasksplit` — one todo per unit of a document or list;
     - `/roadwork-subagentifygroup` — a cohortmeister for a cohort it found.
   - A spark is filed by `/roadwork-spark` and becomes a work item only through `/roadwork-ingest`.
-  - A destination by `/roadwork-destination`; an atlas by `/roadwork-atlas` from the three documents given and a charter where given; a map by `/roadwork-map`; a guidebook by `/roadwork-guidebook`, from a description, a document or a template of the store the settings name; by the same skill, a template made in the project and a guidebook converted, each under `guidebooks/outgoing/`.
+  - A destination by `/roadwork-destination`; an atlas by `/roadwork-atlas` from the three documents given and a charter where given; a charter, at either level, by `/roadwork-charter`; a map by `/roadwork-map`; a guidebook by `/roadwork-guidebook`, from a description, a document or a template of the store the settings name; by the same skill, a template made in the project and a guidebook converted, each under `guidebooks/outgoing/`.
   - Whichever skill files it, the item takes its fixed form: a work item its four files, frontmatter and ordering line; the rest the form its skill writes.
   
 - **General Register Items Arrival Rules*
@@ -182,6 +182,7 @@ paths:
     - `/roadwork-nav-to-destination` receives a destination and writes its items, the sanity todo last, and the `group` and `road-level` keys on each.
     - `/roadwork-navsanity` receives a group and writes a dated run section in the group's sanity todo.
     - `/roadwork-atlas` receives three documents, a charter where given and the Operator's answers to its round, and writes `atlases/<atlas-slug>/atlas.md` beside them, with the destinations it proposes; on the Operator's status call it writes the record's status line alone.
+    - `/roadwork-charter` receives the Operator's answers or a document and writes `charter.md`, at the roadwork folder's root or in `atlases/<atlas-slug>/`; a document given is saved as the charter, as given.
     - `/roadwork-map` receives a description or a document and writes `maps/<destination-slug>.md`; a document given is saved as `maps/<map-slug>.source.md`.
     - `/roadwork-guidebook` receives a description, a document or a template's name and writes `guidebooks/<guidebook-slug>.md`; a document given, or a template copied, is saved as `guidebooks/<guidebook-slug>.source.md`; a template made from scratch, or a guidebook converted to a template or for another project, is written as `guidebooks/outgoing/<name>.md`, the guidebook converted from left unchanged.
     - `/roadwork-intent-insights` receives the day's interviews and writes a dated section in `docs/intent-insights.md` when first run and on every run after; the file exists once it has.
@@ -196,7 +197,7 @@ paths:
   - Website builds and SEO on those websites are two atlases.
   - It is one folder, `atlases/<atlas-slug>/`.
   - It holds the Operator's `vision.md`, `intent.md` and `architecture.md`, verbatim.
-  - It may hold the Operator's `charter.md`, verbatim: the atlas's terms.
+  - It may hold the Operator's `charter.md`: the atlas's terms, verbatim where given.
   - It holds the skill's `atlas.md`: title, its dated making line, each document's source, the kind, the status line, a description derived from the vision and marked so, and the Operator's answers to the scoping questions.
   - It is made by `/roadwork-atlas <atlas-slug> vision: … intent: … architecture: … [charter: …]` from documents by path, paste or URL.
   - All three are required; the charter is optional; nothing is written on a refusal.
@@ -209,21 +210,12 @@ paths:
   - `/roadwork-atlas <atlas-slug> scope` asks the round again on an open atlas; each change adds a dated line to the record's `Changes:` list.
   - An earlier atlas, made without a kind, reads unchanged until a scope call names it.
   - The round and the kind change no document of the Operator's.
-  - An existing atlas gains a charter by hand: the file placed in its folder is read from then on.
-  - A changed charter is replaced by hand, as the other documents are; there is no update step.
-  - The charter's readers: the atlas skill, the destination skill, the spec skill, and the navigation where it reads further up.
-  - A reader knows an atlas has a charter by the file's presence in its folder, never by `atlas.md`.
-  - Each reading of the charter is recorded; no charter is recorded as "none"; nothing is asked or refused.
-  - The charter is enforced by nothing: a departure from it is said in one line, with its reason.
-  - Whether the charter rules work out, or a destination or a spec departs from it, is judged by meaning.
-  - That judgement is the session agent's reading; in doubt, the skill says so in one line and the Operator decides.
-  - No skill rewrites, edits, moves or interviews the charter.
   - Bare, `/roadwork-atlas` lists the atlases with their kind, where one is recorded, their status, and the destinations naming each.
   - A destination names its atlas by the frontmatter key `atlas`: one atlas per destination, or empty.
   - The key is asked by `/roadwork-destination`.
   - The atlas skill suggests the atlas's destinations in `atlas.md`; a slug call derives them for an existing atlas.
   - The atlas skill never writes a destination.
-  - No interview, no update, except the round, the scope call and the status call: a changed document is replaced by hand.
+  - No interview, no update, except the round, the scope call and the status call: a changed document is replaced by hand, a charter also through `/roadwork-charter`.
   - A retired atlas moves to `atlases/archive/` by hand.
   - The status:
     - An atlas carries one status: active, pending or suspended, held on the record's status line.
@@ -248,7 +240,7 @@ paths:
     - The call is taken under every status, suspended included; a call for pending or suspended writes the line at once.
     - A call for the current status writes nothing; an unreadable line is none, so a call for pending rewrites it.
     - A call for active shows the checklist before anything is written, from pending and from suspended alike.
-    - The checklist's lines: core documents present, kind recorded, scoping answers recorded; each reads met or unmet; the set may gain more.
+    - The checklist's four lines: core documents present, kind recorded, scoping answers recorded, folder charter read; each reads met or unmet; the set may gain more.
     - Then two boxes: `activate` writes active, whatever lines are unmet; `stop` writes nothing.
     - The checklist never blocks and never refuses: the Operator decides, knowing what is missing.
   - What a status allows:
@@ -272,6 +264,77 @@ paths:
     - A refusal by status writes nothing and names the atlas, its status and the call that would change it.
     - Its first line: `Refused: the atlas <atlas-slug> is <status>; <what is not started>.`, the clause each refusing skill's own.
     - Then the sentence `Typing this shows the atlas's checklist, then activates it on your word:` and the box `/roadwork-atlas <atlas-slug> status active`.
+  
+- **Charters.**
+  - A charter is the terms work is held to, at two levels: the roadwork folder's and an atlas's.
+  - The folder's charter:
+    - The roadwork folder may hold one charter of its own, `charter.md` at its root.
+    - It is optional; a roadwork folder without one is complete.
+    - It covers the eight parts the terms row "a charter" lists, in that order, for every atlas.
+    - No form is fixed; any part may be left out.
+    - It is the only terms for work under no atlas.
+    - No status touches the folder's charter: it is made, changed and read under every status.
+  - An atlas's charter:
+    - An atlas's charter, `atlases/<atlas-slug>/charter.md`, stays optional and states only what differs from the folder's.
+    - An earlier atlas's charter stays valid as it stands; its file is not changed, moved or read differently.
+  - Both levels:
+    - A charter placed by hand stays valid at either level, as does one replaced by hand.
+    - Every charter's words are the Operator's, at either level.
+    - A reader knows a charter by its file's presence, never by `atlas.md`.
+    - Each charter is enforced by nothing: a departure from it is said in one line, with its reason.
+    - Whether a charter rules work out, or a destination or a spec departs from one, is judged by meaning.
+    - That judgement is the session agent's reading; in doubt, the skill says so in one line and the Operator decides.
+  - The charter skill, `/roadwork-charter`:
+    - It makes, receives and changes a charter at either level; it is a tool and a maker skill.
+    - Its calls: bare; `folder`; `atlas <atlas-slug>`; either of the two with a document after it.
+    - The word `folder` or `atlas` comes first and is never read as a slug.
+    - Bare, it lists the folder's charter and each open atlas's as present or none, and writes nothing.
+    - A batch is refused: one charter per call.
+    - It ends with its next-step offer, the back offers and the fact suffix.
+  - Creating a charter, where none is there and no document is given:
+    - The skill interviews in `/roadwork-destination`'s pattern: rounds, one recommendation per question, the Operator's word deciding.
+    - It asks the eight parts; "nothing" is an answer and leaves the part out.
+    - For an atlas, it reads the folder's charter first and asks only what differs.
+    - The draft is written from the Operator's answers, printed whole, and saved only on their confirm.
+    - The file holds the charter's words alone: no line of the skill's, no date, no changelog.
+  - Receiving and changing a charter:
+    - A document given — a path, a paste or an address — is received as the charter, with no interview.
+    - It is saved as given: bytes unchanged, or an address's text as fetched.
+    - Where a charter is there already, the document replaces it on the Operator's confirm, both shown first.
+    - A document that cannot be read refuses the call, for the causes the atlas skill names.
+    - With a charter there and no document, the skill reads it back whole and changes only what the Operator names.
+    - A change runs on the Operator's invocation only.
+    - A plain instruction to change a charter is filed as work, as any other.
+    - That work's step for the change is the Operator's own call of `/roadwork-charter`, offered and never run by the build.
+  - Status and refusals:
+    - An atlas's charter is made or changed while the atlas is pending or active.
+    - Under a suspended atlas the atlas call is refused, in the form "A refusal by status" states.
+    - An atlas call naming no open atlas is refused in one line.
+    - Nothing is written on a refusal.
+  - The atlas skill and a charter:
+    - It still takes a charter given with the three documents at an atlas's making.
+    - It never interviews, rewrites, edits or moves a charter.
+    - Its checklist's fourth line, `folder charter read`, reads met where the folder's charter was read at the call, or the folder holds none.
+  - Reading:
+    - The readers: the atlas skill, the destination skill, the spec skill, and the navigation where it reads further up.
+    - Each reads the folder's charter wherever it reads an atlas's; no other skill reads a charter.
+    - The charter skill's read of the charter it makes is apart.
+    - The folder's charter is read first, then the atlas's.
+    - Where the two differ, the atlas's holds for work under that atlas; following it is no departure.
+    - The destination skill reads the folder's charter for a destination under no atlas.
+    - The spec skill reads it for every work item; one under no destination is under no atlas.
+  - Recording:
+    - Each reading of the folder's charter is recorded where the reader records an atlas's; an atlas with none is recorded as "none".
+    - Where the folder holds no charter, the reader records none in one line, in its form below.
+    - Where the folder holds none, the reader's hand-back offers the charter skill once, after its own next-step offer.
+    - The offer: the sentence `The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:` and the box `/roadwork-charter folder`.
+    - Over a missing charter, nothing is asked or refused.
+    - A record with no folder part stays in form until the skill that owns it writes it whole again — the atlas skill's next derivation, the destination skill's update, the spec skill's reconsideration — which then writes the part; no skill rewrites a record for the folder part alone.
+  - The records' forms:
+    - The atlas skill, above its `charter:` line: `folder charter: charter.md read <date>` or `folder charter: none`.
+    - The destination's intent, ending its line beginning `Destination:`: `Folder charter: charter.md read <date>.` or `Folder charter: none.`
+    - The spec's header, after the atlas's part: `Folder charter: <charter.md read <date> — what it bound> | none.`
+    - The sanity todo's line `**Destination intent read:**` adds `; folder charter: charter.md, <date>` or `; folder charter: none`.
   
 - **Destinations.**
   - A programme of work is a destination: two files in the register.
@@ -379,7 +442,7 @@ paths:
     - A retired guidebook moves to `guidebooks/archive/` by hand.
   
 - **Naming.**
-  - Every roadwork register skill's name begins with `roadwork`: `roadwork-ingest`, `roadwork-spark`, `roadwork-destination`, `roadwork-nav-to-destination`, `roadwork-help`, `roadwork-map`, `roadwork-navsanity`, `roadwork-intentify`, `roadwork-specplan`, `roadwork-verify-and-archive`, `roadwork-tasksplit`, `roadwork-subagentifygroup`, `roadwork-atlas`, `roadwork-intent-insights`, `roadwork-audit`, `roadwork-config`, `roadwork-guidebook`, `roadwork-inventory`.
+  - Every roadwork register skill's name begins with `roadwork`: `roadwork-ingest`, `roadwork-spark`, `roadwork-destination`, `roadwork-nav-to-destination`, `roadwork-help`, `roadwork-map`, `roadwork-navsanity`, `roadwork-intentify`, `roadwork-specplan`, `roadwork-verify-and-archive`, `roadwork-tasksplit`, `roadwork-subagentifygroup`, `roadwork-atlas`, `roadwork-intent-insights`, `roadwork-audit`, `roadwork-config`, `roadwork-guidebook`, `roadwork-charter`, `roadwork-inventory`.
   - Every lifecycle skill begins with `roadwork-`, the go included: `/roadwork-make`.
   - `unlazy` is not one.
 - **Cohorts.**
@@ -412,7 +475,7 @@ paths:
   - `/roadwork-verify-and-archive <ref>` (archiving: evaluates concerns and unmet gates, then interviews the Operator).
   - On their word, the six-place act: resolution and `disposition`, move to `archive/`, strike from `ordering.md`, `working.md` and `in-process` cleared, dependents' `blocked-by` cleared.
   - `/roadwork-verify-and-archive` then offers the next item, group first.
-  - Beside the chain, not a step, the eight tools: `/roadwork-map`, `/roadwork-guidebook`, `/roadwork-audit`, `/roadwork-config`, `/roadwork-inventory`, `/roadwork-help [<skill> | <ref> | <term>]`, which answers, `/roadwork-intent-insights`, which learns from the day's interviews, and `/roadwork-spark`.
+  - Beside the chain, not a step, the nine tools: `/roadwork-map`, `/roadwork-guidebook`, `/roadwork-charter`, `/roadwork-audit`, `/roadwork-config`, `/roadwork-inventory`, `/roadwork-help [<skill> | <ref> | <term>]`, which answers, `/roadwork-intent-insights`, which learns from the day's interviews, and `/roadwork-spark`.
   - `/roadwork-help` gives the overview with no argument, one thing with one.
   - It reads live from `docs/teachme.md`, `docs/settings.md`, this constitution's terms table and glossary, and the register, and writes nothing.
   - Each stops and hands back; none starts the next.
@@ -424,7 +487,7 @@ paths:
   - The state is folded into the sentence, never a heading.
   - One sentence for a batch, every item named.
   - Related offers combine into one invocation with the separator ` && `; the skill still never invokes it.
-  - The interrupting skills — `/roadwork-ingest`, `/roadwork-spark`, `/roadwork-verify-and-archive`, `/roadwork-specplan` — also end with the **back offers**, as do `/roadwork-atlas`, `/roadwork-destination`, `/roadwork-map`, `/roadwork-guidebook`, `/roadwork-tasksplit`, `/roadwork-audit` and `/roadwork-intent-insights`.
+  - The interrupting skills — `/roadwork-ingest`, `/roadwork-spark`, `/roadwork-verify-and-archive`, `/roadwork-specplan` — also end with the **back offers**, as do `/roadwork-atlas`, `/roadwork-destination`, `/roadwork-map`, `/roadwork-guidebook`, `/roadwork-charter`, `/roadwork-tasksplit`, `/roadwork-audit` and `/roadwork-intent-insights`.
   - The back offers: up to five open lifecycle steps in flight, most recent first, read from the road plans at that moment, never from memory.
   - A spark's exit is conversion only, on the Operator's word.
 
@@ -432,7 +495,7 @@ paths:
   - Steps of the lifecycle: `/roadwork-atlas`, `/roadwork-destination`, `/roadwork-nav-to-destination`, `/roadwork-ingest`, `/roadwork-tasksplit`, `/roadwork-intentify`, `/roadwork-specplan`, `/roadwork-make`, `/roadwork-verify-and-archive`.
   - Steps of a group: `/roadwork-navsanity`, `/roadwork-subagentifygroup`; they act on a group between its navigation and its builds.
   - Of the two, `/roadwork-navsanity` acts before any item of the group is built; `/roadwork-subagentifygroup` once its features' specs are accepted.
-  - Tools beside the lifecycle: `/roadwork-map`, `/roadwork-guidebook`, `/roadwork-audit`, `/roadwork-config`, `/roadwork-inventory`, `/roadwork-help`, `/roadwork-intent-insights`, `/roadwork-spark`.
+  - Tools beside the lifecycle: `/roadwork-map`, `/roadwork-guidebook`, `/roadwork-charter`, `/roadwork-audit`, `/roadwork-config`, `/roadwork-inventory`, `/roadwork-help`, `/roadwork-intent-insights`, `/roadwork-spark`.
   - `unlazy` is neither a step nor a tool: it is the build's discipline, shipped as its own project publishes it.
   - Invoking a skill:
     - The Operator invokes a skill by typing its command.
@@ -444,11 +507,11 @@ paths:
     - A tool may be run alone when the Operator invokes it; their invocation is an override in itself.
     - An agent never picks a tool as the way to do work it was asked for.
     - On a plain instruction an agent starts the filing alone; every other skill is offered.
-    - An offered skill runs on the Operator's invocation, or as a step of an accepted plan.
+    - An offered skill runs on the Operator's invocation, or as a step of an accepted plan, except a charter's change, which runs on the Operator's invocation only (the bullet "Charters").
   - Makers and their things:
-    - The maker skills are `/roadwork-atlas`, `/roadwork-destination`, `/roadwork-map` and `/roadwork-guidebook`: each makes a standing thing.
+    - The maker skills are `/roadwork-atlas`, `/roadwork-destination`, `/roadwork-map`, `/roadwork-guidebook` and `/roadwork-charter`: each makes a standing thing.
     - A change to a thing a maker skill made is work by default.
-    - A work item's plan may call a maker skill or a tool as a step.
+    - A work item's plan may call a maker skill or a tool as a step, except a charter's change, which runs on the Operator's invocation only (the bullet "Charters").
 
 - **Externalities and their notices**
   - An externality is a dependency of a work item that will not be met without something specific happening outside the project — e.g. an account opened, a key issued, a third party acting. A pause in the project's own course (a deployment, a reboot, a wait on another party's answer) is never one.
@@ -684,14 +747,14 @@ To archive the item:
 | the chain of steps | Lifecycle | Destination, then group, then filing, then interview, then spec and plan, then the go, then verify and archive; the group's steps act between a group's navigation and its builds; the tool skills stand beside it. |
 | work | Work | Making or changing something that is kept: a file, a setting, a record, a thing outside the project; by default it is filed as a work item first and follows the chain of steps, whatever its size; answering, looking up, explaining and reporting are not work. |
 | your override | Override | Your explicit words setting the default aside, never guessed from a short, urgent or small-looking instruction; it holds for the one piece of work you name, unless you say otherwise. |
-| a tool skill | Tool | A skill beside the chain of steps, not a step of it; it runs when you invoke it or as a step of a work item's plan, never picked by the agent as the way to do work you asked for. |
+| a tool skill | Tool | A skill beside the chain of steps, not a step of it; it runs when you invoke it or as a step of a work item's plan, except a charter's change, which runs only when you invoke it (the bullet "Charters"), never picked by the agent as the way to do work you asked for. |
 | product requirements document | PRD | A document that says what a destination is, written from the destination's intent: a header with its priority and its atlas, the destination, numbered requirements, what is out, how success is seen. |
 | a destination | Destination | Two files per destination, made with you: its intent, written first, and its product requirements document, written from it, carrying the stack it builds on, and later broken into a group of items; both archived together. |
 | a way to a destination | Map | The way to one destination, one map per destination: the process, the stack, the judgements, the inputs, and how it was done before agents. |
-| an atlas | Atlas | The highest-order thing in the plans, above a destination, spanning its own goals and its own architecture of the work so that context stays discrete: a folder holding three documents of yours — the vision, the intent and the architecture — verbatim, your charter verbatim where given (it is optional), and the skill's `atlas.md`; several destinations serve it, each naming it by its atlas key or leaving the key empty; the skill proposes the destinations that would serve it, in its file, for you to make or strike. Its status — active, pending or suspended, set only on your word — says whether work may start under it; an atlas made before the status reads as active. |
+| an atlas | Atlas | The highest-order thing in the plans, above a destination, spanning its own goals and its own architecture of the work so that context stays discrete: a folder holding three documents of yours — the vision, the intent and the architecture — verbatim, your charter verbatim where given, or made with you (it is optional), and the skill's `atlas.md`; several destinations serve it, each naming it by its atlas key or leaving the key empty; the skill proposes the destinations that would serve it, in its file, for you to make or strike. Its status — active, pending or suspended, set only on your word — says whether work may start under it; an atlas made before the status reads as active. |
 | a vision | `vision.md` | One of the atlas's three required documents, yours verbatim; the atlas's description is derived from it and marked so. |
 | an architecture | `architecture.md` | One of the atlas's three required documents, yours verbatim; the skill reads it as given. |
-| a charter | `charter.md` | The atlas's terms, yours verbatim, optional; what it usually covers: what is out, when it ends, how success is seen, who decides, how its destinations rank, standing constraints, the parties, the change rule. Read by the atlas skill, the destination skill and the spec skill, and by the navigation where it reads further up; added to an existing atlas by hand; enforced by nothing. |
+| a charter | `charter.md` | Terms in your words, optional, at two levels: the roadwork folder's, for every atlas and the only terms for work under no atlas; and an atlas's, saying only what differs, which holds for work under that atlas. What it usually covers: what is out, when it ends, how success is seen, who decides, how its destinations rank, standing constraints, the parties, the change rule. Made, received or changed with you by `/roadwork-charter`, given at an atlas's making, or placed by hand; read by the atlas skill, the destination skill and the spec skill, and by the navigation where it reads further up, the folder's first; enforced by nothing. |
 | a guidebook | Guidebook | A building block for architecture: a standardized knowledge base broad in application, one file in `guidebooks/`, a template's in `guidebooks/outgoing/`. It belongs to the roadwork folder, and any destination may draw on any. Its header states its kind — atlas, destination, template or empty — and the atlas or destination it was written for, which limits nothing; one with an empty kind, or made earlier without the header, names nothing. Its parts: standards, stack, vendors, judgements, sources, an Architectures line saying which architectures its stack fits, or none, and the item parts you chose — hosts, MCPs, coding standards per language, SOPs, best practices, or your own. The later steps read the guidebooks their destination draws on; a map copies the parts it needs. |
 | a guidebook template | Guidebook template | A guidebook kept in an organization's store for many projects to start from, one `.md` file in the guidebook's form, with or without a header; the settings key `guidebook-templates` names the store; the guidebook skill copies one into your project and adapts it with you, and the copy is then yours, never tied to its template. A template may also be made in your project, from scratch or converted from a guidebook; it waits in `guidebooks/outgoing/`, drawn on by nothing, until you place it in the store. |
 | a stack | Stack | What a destination is built on: environment, framework, tooling, assets and services; chosen per destination from the guidebooks, carried by the requirements file, the map, the spec and the plan. |
@@ -751,10 +814,10 @@ To archive the item:
 - **Operator** — the human owner; every decision is theirs. **Session agent** — the agent running the session that invokes the skill.
 - **Project scope** — everything at and under the root the project's law names; the paths an item touches are its **Paths:** line.
 - **Batch** — the coherent bundle a project's changes ship in as one, in the project's own terms; Roadwork's own records stay in the register.
-- **Lifecycle** — `/roadwork-atlas` (three documents and a charter where given into an atlas, above a destination) → `/roadwork-destination` → `/roadwork-nav-to-destination` (a destination into a group; the group's steps, `/roadwork-navsanity` before any of its items is built and `/roadwork-subagentifygroup` once its features' specs are accepted) → `/roadwork-ingest` (or `/roadwork-tasksplit`, many at once) → `/roadwork-intentify` → `/roadwork-specplan` → `/roadwork-make` (the go — the skill or the Operator's word; builds under `/unlazy`) → `/roadwork-verify-and-archive`. Every skill ends by offering the next. Beside the chain, the tools: `/roadwork-map`, `/roadwork-guidebook`, `/roadwork-audit`, `/roadwork-config`, `/roadwork-inventory`, `/roadwork-help`, which answers, `/roadwork-intent-insights`, which learns from the day's interviews, and `/roadwork-spark`.
+- **Lifecycle** — `/roadwork-atlas` (three documents and a charter where given into an atlas, above a destination) → `/roadwork-destination` → `/roadwork-nav-to-destination` (a destination into a group; the group's steps, `/roadwork-navsanity` before any of its items is built and `/roadwork-subagentifygroup` once its features' specs are accepted) → `/roadwork-ingest` (or `/roadwork-tasksplit`, many at once) → `/roadwork-intentify` → `/roadwork-specplan` → `/roadwork-make` (the go — the skill or the Operator's word; builds under `/unlazy`) → `/roadwork-verify-and-archive`. Every skill ends by offering the next. Beside the chain, the tools: `/roadwork-map`, `/roadwork-guidebook`, `/roadwork-charter`, `/roadwork-audit`, `/roadwork-config`, `/roadwork-inventory`, `/roadwork-help`, which answers, `/roadwork-intent-insights`, which learns from the day's interviews, and `/roadwork-spark`.
 - **Work** — making or changing something that is kept: a file, a setting, a record, a thing outside the project; answering, looking up, explaining and reporting are not work; where Roadwork is in use, work is accomplished by following its lifecycle by default, whatever its size, filed as a work item first, unless a project's law, the Operator's standing word, narrows the default; a step of the lifecycle acting on its own work item is not new work — the bullet "How work enters".
 - **Override** — the Operator's explicit words setting the default aside, never inferred; a short, urgent or small-looking instruction is not one; it holds for the one piece of work named unless their words say otherwise; the agent says so in one line, except for the Operator's own invocation of a tool; where work is wholly not done in Roadwork, nothing about the work is recorded in the register — no work item, no line, no record of the override; an override may reach a file of the register, the change then made as the Operator says; a step skipped on an existing work item is recorded by the item file's dated `**Step skipped**` line; the Operator's own invocation of a tool is an override in itself.
-- **Tool** — a skill beside the lifecycle, not a step: `/roadwork-map`, `/roadwork-guidebook`, `/roadwork-audit`, `/roadwork-config`, `/roadwork-inventory`, `/roadwork-help`, `/roadwork-intent-insights`, `/roadwork-spark`; it runs on the Operator's invocation or as a step of a work item's plan; an agent never picks one as the way to do work it was asked for — the bullet "Steps and tools".
+- **Tool** — a skill beside the lifecycle, not a step: `/roadwork-map`, `/roadwork-guidebook`, `/roadwork-charter`, `/roadwork-audit`, `/roadwork-config`, `/roadwork-inventory`, `/roadwork-help`, `/roadwork-intent-insights`, `/roadwork-spark`; it runs on the Operator's invocation or as a step of a work item's plan, except a charter's change, which runs on the Operator's invocation only (the bullet "Charters"); an agent never picks one as the way to do work it was asked for — the bullet "Steps and tools".
 - **PRD** — a product requirements document, `destinations/<destination-slug>.prd.md`, made by `/roadwork-destination` and the source of a group of items made by `/roadwork-nav-to-destination`; cited by path in every derived item.
 - **Destination** — two files beside each other in `destinations/`: `<destination-slug>.intent.md`, what is wanted and why in the Operator's words, in the item intent's form, interviewed and written first; and `<destination-slug>.prd.md`, written from it, in a fixed form (a frontmatter block with `bucket-list-priority`, 1–10, 10 the highest, and `atlas`; the destination, a Stack section — the architecture read, the guidebooks read, the guidebooks drawn on, the changes to their stacks — numbered requirements, Out, Success); its slug categorises the register's items — one destination per item, the group's, written on the item by `/roadwork-nav-to-destination`; both files archived to `destinations/archive/` by hand when built.
 - **Map** — one `maps/<map-slug>.md`: a primitive of the way to a destination — before agents, process, tools, judgements, inputs — in a fixed form, made by `/roadwork-map`; named on an item by its **Map:** line, one per item, read by `/roadwork-intentify` and `/roadwork-specplan`; a pattern to follow or improve, enforced by nothing; retired to `maps/archive/` by hand.
