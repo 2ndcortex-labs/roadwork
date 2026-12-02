@@ -270,7 +270,7 @@ paths:
   - The folder's charter:
     - The roadwork folder may hold one charter of its own, `charter.md` at its root.
     - It is optional; a roadwork folder without one is complete.
-    - It covers the eight parts the terms row "a charter" lists, in that order, for every atlas.
+    - It covers the nine parts the terms row "a charter" lists, in that order, for every atlas.
     - No form is fixed; any part may be left out.
     - It is the only terms for work under no atlas.
     - No status touches the folder's charter: it is made, changed and read under every status.
@@ -284,6 +284,24 @@ paths:
     - Each charter is enforced by nothing: a departure from it is said in one line, with its reason.
     - Whether a charter rules work out, or a destination or a spec departs from one, is judged by meaning.
     - That judgement is the session agent's reading; in doubt, the skill says so in one line and the Operator decides.
+  - Scope:
+    - Either half of scope, what is in or what is out, may be left out.
+    - A charter without a scope, or without a purpose, is complete.
+    - Of a charter's scope, only what it states as out rules work out.
+    - Work a charter does not name as in is not out by that.
+    - A reader reads what is in as information for its reading.
+  - A purpose beside a vision and an intent:
+    - A charter's purpose replaces neither a vision nor an intent.
+    - Where a charter's purpose differs from a vision or an intent, the vision and the intent hold.
+    - The difference is said in one line, naming the document, the difference and which holds.
+    - The Operator decides, and nothing is refused.
+    - The charter skill says that line before its draft.
+    - A reader that sees such a difference says it in one line of its reply, as it says a departure.
+  - Charters made before:
+    - A charter made before stays valid and is read as before.
+    - No skill rewrites a charter for the new parts.
+    - A charter made before gains a scope or a purpose only by the Operator: their own call of `/roadwork-charter`, or their edit by hand.
+    - In such a charter, a "What is out" heading is read as the out half of scope.
   - The charter skill, `/roadwork-charter`:
     - It makes, receives and changes a charter at either level; it is a tool and a maker skill.
     - Its calls: bare; `folder`; `atlas <atlas-slug>`; either of the two with a document after it.
@@ -293,7 +311,8 @@ paths:
     - It ends with its next-step offer, the back offers and the fact suffix.
   - Creating a charter, where none is there and no document is given:
     - The skill interviews in `/roadwork-destination`'s pattern: rounds, one recommendation per question, the Operator's word deciding.
-    - It asks the eight parts; "nothing" is an answer and leaves the part out.
+    - It asks the nine parts; "nothing" is an answer and leaves the part out.
+    - Scope is asked as two questions, what is in and then what is out; the purpose is asked last.
     - For an atlas, it reads the folder's charter first and asks only what differs.
     - The draft is written from the Operator's answers, printed whole, and saved only on their confirm.
     - The file holds the charter's words alone: no line of the skill's, no date, no changelog.
@@ -754,7 +773,7 @@ To archive the item:
 | an atlas | Atlas | The highest-order thing in the plans, above a destination, spanning its own goals and its own architecture of the work so that context stays discrete: a folder holding three documents of yours — the vision, the intent and the architecture — verbatim, your charter verbatim where given, or made with you (it is optional), and the skill's `atlas.md`; several destinations serve it, each naming it by its atlas key or leaving the key empty; the skill proposes the destinations that would serve it, in its file, for you to make or strike. Its status — active, pending or suspended, set only on your word — says whether work may start under it; an atlas made before the status reads as active. |
 | a vision | `vision.md` | One of the atlas's three required documents, yours verbatim; the atlas's description is derived from it and marked so. |
 | an architecture | `architecture.md` | One of the atlas's three required documents, yours verbatim; the skill reads it as given. |
-| a charter | `charter.md` | Terms in your words, optional, at two levels: the roadwork folder's, for every atlas and the only terms for work under no atlas; and an atlas's, saying only what differs, which holds for work under that atlas. What it usually covers: what is out, when it ends, how success is seen, who decides, how its destinations rank, standing constraints, the parties, the change rule. Made, received or changed with you by `/roadwork-charter`, given at an atlas's making, or placed by hand; read by the atlas skill, the destination skill and the spec skill, and by the navigation where it reads further up, the folder's first; enforced by nothing. |
+| a charter | `charter.md` | Terms in your words, optional, at two levels: the roadwork folder's, for every atlas and the only terms for work under no atlas; and an atlas's, saying only what differs, which holds for work under that atlas. What it usually covers: its scope, what is in and what is out; when it ends, how success is seen, who decides, how its destinations rank, standing constraints, the parties, the change rule; and last a purpose, where you want one. Made, received or changed with you by `/roadwork-charter`, given at an atlas's making, or placed by hand; read by the atlas skill, the destination skill and the spec skill, and by the navigation where it reads further up, the folder's first; enforced by nothing. |
 | a guidebook | Guidebook | A building block for architecture: a standardized knowledge base broad in application, one file in `guidebooks/`, a template's in `guidebooks/outgoing/`. It belongs to the roadwork folder, and any destination may draw on any. Its header states its kind — atlas, destination, template or empty — and the atlas or destination it was written for, which limits nothing; one with an empty kind, or made earlier without the header, names nothing. Its parts: standards, stack, vendors, judgements, sources, an Architectures line saying which architectures its stack fits, or none, and the item parts you chose — hosts, MCPs, coding standards per language, SOPs, best practices, or your own. The later steps read the guidebooks their destination draws on; a map copies the parts it needs. |
 | a guidebook template | Guidebook template | A guidebook kept in an organization's store for many projects to start from, one `.md` file in the guidebook's form, with or without a header; the settings key `guidebook-templates` names the store; the guidebook skill copies one into your project and adapts it with you, and the copy is then yours, never tied to its template. A template may also be made in your project, from scratch or converted from a guidebook; it waits in `guidebooks/outgoing/`, drawn on by nothing, until you place it in the store. |
 | a stack | Stack | What a destination is built on: environment, framework, tooling, assets and services; chosen per destination from the guidebooks, carried by the requirements file, the map, the spec and the plan. |
