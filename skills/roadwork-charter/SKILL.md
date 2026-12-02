@@ -99,6 +99,7 @@ The interview runs in `/roadwork-destination`'s pattern: a read-back, then round
    The purpose differs from `<the document's path>`: `<the difference, in a clause>`; the `<vision | intent>` holds.
    ```
 
+   - One such line per document it differs from.
    - Nothing is refused: the Operator decides, and the draft carries the purpose as answered.
 
    Write the draft from the Operator's answers:

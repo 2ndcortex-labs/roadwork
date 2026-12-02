@@ -284,20 +284,23 @@ paths:
     - Each charter is enforced by nothing: a departure from it is said in one line, with its reason.
     - Whether a charter rules work out, or a destination or a spec departs from one, is judged by meaning.
     - That judgement is the session agent's reading; in doubt, the skill says so in one line and the Operator decides.
+  - Scope:
     - Either half of scope, what is in or what is out, may be left out.
     - A charter without a scope, or without a purpose, is complete.
+    - Of a charter's scope, only what it states as out rules work out.
+    - Work a charter does not name as in is not out by that.
+    - A reader reads what is in as information for its reading.
+  - A purpose beside a vision and an intent:
     - A charter's purpose replaces neither a vision nor an intent.
     - Where a charter's purpose differs from a vision or an intent, the vision and the intent hold.
     - The difference is said in one line, naming the document, the difference and which holds.
     - The Operator decides, and nothing is refused.
     - The charter skill says that line before its draft.
     - A reader that sees such a difference says it in one line of its reply, as it says a departure.
-    - Only what a charter states as out rules work out.
-    - Work a charter does not name as in is not out by that.
-    - A reader reads what is in as information for its reading.
+  - Charters made before:
     - A charter made before stays valid and is read as before.
     - No skill rewrites a charter for the new parts.
-    - A charter made before gains a scope or a purpose only on the Operator's own call of `/roadwork-charter`.
+    - A charter made before gains a scope or a purpose only by the Operator: their own call of `/roadwork-charter`, or their edit by hand.
     - In such a charter, a "What is out" heading is read as the out half of scope.
   - The charter skill, `/roadwork-charter`:
     - It makes, receives and changes a charter at either level; it is a tool and a maker skill.
