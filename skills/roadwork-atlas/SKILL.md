@@ -2,7 +2,7 @@
 name: roadwork-atlas
 description: Makes one atlas from the Operator's vision, intent and architecture, and their charter where given, the highest-order thing above a destination.
 when_to_use: Use when the user says /roadwork-atlas, "new atlas", "here are the vision, the intent and the architecture".
-argument-hint: "[<atlas-slug> <vision> <intent> <architecture> [<charter>] | <atlas-slug> scope]"
+argument-hint: "[<atlas-slug> <vision> <intent> <architecture> [<charter>] | <atlas-slug> scope | <atlas-slug> status <active | pending | suspended>]"
 ---
 ## Prerequisites
 
@@ -23,7 +23,7 @@ Before any sub-agent is dispatched, every `subagent-<type>` value this run may u
 
 # roadwork-atlas — an atlas, ingested from the Operator's three documents and their charter where given
 
-Roadwork conventions: `roadwork-constitution.md`, its terms table and its glossary (the Atlases bullet). An atlas is one folder, `atlases/<atlas-slug>/`, in the register's `atlases/`: the highest-order thing in the register, above the destination — what several destinations serve. An atlas spans its own goals and its own architecture of the work, so that context stays discrete. Neither a repository nor a type of work decides where an atlas ends: its goals and its architecture of the work do. Website builds and SEO on those websites are two atlases. It holds the Operator's three documents — `vision.md`, `intent.md`, `architecture.md` — verbatim, their `charter.md` verbatim where given (the atlas's terms, optional), and one file this skill writes, `atlas.md`. A destination names the atlas it serves by its frontmatter key `atlas`, one atlas per destination, asked by `/roadwork-destination`; this skill never writes a destination. Ingest only: no interview and no update, except the round of scoping questions and the kind asked when an atlas is made (§3) and the scope call that asks it again (§4c) — a changed document is replaced by hand; a retired atlas moves whole to `atlases/archive/` by hand; there is no archive skill. The pages do not yet group destinations by atlas; that is a later item's. It suggests the atlas's destinations in `atlas.md` (§3b, §4b) and offers each as a destination interview; it never makes one.
+Roadwork conventions: `roadwork-constitution.md`, its terms table and its glossary (the Atlases bullet). An atlas is one folder, `atlases/<atlas-slug>/`, in the register's `atlases/`: the highest-order thing in the register, above the destination — what several destinations serve. An atlas spans its own goals and its own architecture of the work, so that context stays discrete. Neither a repository nor a type of work decides where an atlas ends: its goals and its architecture of the work do. Website builds and SEO on those websites are two atlases. It holds the Operator's three documents — `vision.md`, `intent.md`, `architecture.md` — verbatim, their `charter.md` verbatim where given (the atlas's terms, optional), and one file this skill writes, `atlas.md`. A destination names the atlas it serves by its frontmatter key `atlas`, one atlas per destination, asked by `/roadwork-destination`; this skill never writes a destination. Ingest only: no interview and no update, except the round of scoping questions and the kind asked when an atlas is made (§3), the scope call that asks it again (§4c), and the status call that writes the record's status line alone (§4d) — a changed document is replaced by hand; a retired atlas moves whole to `atlases/archive/` by hand; there is no archive skill. The pages do not yet group destinations by atlas; that is a later item's. It suggests the atlas's destinations in `atlas.md` (§3b, §4b) and offers each as a destination interview; it never makes one.
 
 ## 1. Resolve the invocation
 
@@ -31,19 +31,34 @@ A batch (`ref && ref`) is refused here: one atlas at a time.
 
 - **bare** (no argument): the list of §2. Writes nothing.
 - **`<atlas-slug>` with three named parts, or four**: a kebab-case slug of the Operator's, then the three parts, each named for what it is. On the invocation line: `vision: <path or URL>`, `intent: <path or URL>`, `architecture: <path or URL>`, in any order. Pasted in the message: each part introduced by a line at column zero reading `## vision`, `## intent` or `## architecture`, running to the next such line or the message's end, saved without that introducing line. An optional fourth part, the charter, is named the same way: `charter: <path or URL>` on the line, or a pasted part introduced by `## charter`. Path, URL and paste mix freely across the parts; one way per part. A call with the required three and no charter makes the atlas without one. The ingest of §3.
-- **`<atlas-slug>` alone**: the slug of an open atlas — the derivation of §3b and the section of §4b written into its `atlas.md`, nothing else touched; a slug of no open atlas refused with one line.
-- **`<atlas-slug> scope`**: the slug of an open atlas, then the word `scope` (never read as a second slug) — the round asked on that atlas and its answers written into its `atlas.md` (§4c), nothing else touched; a scope call on a slug of no open atlas is refused with one line, as the slug call refuses, nothing written.
+- **`<atlas-slug>` alone**: the slug of an open atlas — the derivation of §3b and the section of §4b written into its `atlas.md`, nothing else touched; a slug of no open atlas refused with one line; under a suspended atlas refused by status, below.
+- **`<atlas-slug> scope`**: the slug of an open atlas, then the word `scope` (never read as a second slug) — the round asked on that atlas and its answers written into its `atlas.md` (§4c), nothing else touched; a scope call on a slug of no open atlas is refused with one line, as the slug call refuses, nothing written; under a suspended atlas refused by status, below.
+- **`<atlas-slug> status <active | pending | suspended>`**: the slug of an open atlas, then the word `status` and one of the three statuses — the word `status` is never read as a second slug; the status call of §4d.
 - **anything else** — a part without its name, a second slug, a part named twice: refused with one line saying what this skill takes; nothing written.
+
+**Under a suspended atlas.** The slug call and the scope call read the atlas's status as the constitution's bullet "Atlases" says (its part "How a status is read"). Under a suspended atlas each is refused, and nothing is written; the reply reads:
+
+```
+Refused: the atlas <atlas-slug> is suspended; the atlas's record is not changed.
+```
+
+**O1** — Typing this shows the atlas's checklist, then activates it on your word:
+
+```
+/roadwork-atlas <atlas-slug> status active
+```
+
+Under a pending or an active atlas both calls act as written. The bare call and the status call are never refused by status, and a making has no status to read.
 
 ## 2. The bare call — the atlases
 
-Read the register's `atlases/` — `archive/` excluded — and print a count line (`open atlases: <n>`) and then one line per atlas: its slug; `kind: <kind>` where its `atlas.md` carries a kind line, the kind the text after `**Kind:** ` up to the line's last ` (the Operator,`, a kind line without ` (the Operator,` read whole; its description as its `atlas.md` carries it; and the open destinations (`destinations/`, `archive/` excluded) whose `atlas` key names it, read at the call — "no destination" when none names it. An atlas without a kind line prints its line with no `kind:` clause. With no atlas — the empty case — the count line alone. A bare call writes nothing.
+Read the register's `atlases/` — `archive/` excluded — and print a count line (`open atlases: <n>`) and then one line per atlas: its slug; `kind: <kind>` where its `atlas.md` carries a kind line, the kind the text after `**Kind:** ` up to the line's last ` (the Operator,`, a kind line without ` (the Operator,` read whole; `status: <status>`, the status its record's status line holds, read as the constitution's bullet "Atlases" says; its description as its `atlas.md` carries it; and the open destinations (`destinations/`, `archive/` excluded) whose `atlas` key names it, read at the call — "no destination" when none names it. An atlas without a kind line prints its line with no `kind:` clause. An earlier atlas, one with no status line, prints `status: active`; a status line whose value is none of the three prints `status: pending (status line unreadable)`. With no atlas — the empty case — the count line alone. A bare call writes nothing.
 
 ## 3. Ingest — every part held before anything is written
 
 Read every part before writing anything: a path by the host's file read, its bytes as given; a URL by the host's `WebFetch` tool, asked for the page's text whole and verbatim, nothing summarised — what it returns is the text as fetched; a pasted part from the message, its lines as given. Hold every part given, three or four, before anything is written, then test the slug: kebab-case, and in none of `atlases/`, `atlases/archive/`, `destinations/`, `destinations/archive/` (a slug is never reused, and a destination's slug is never an atlas's).
 
-**The intent it serves.** Nothing sits above an atlas, so the intent read before anything is written is the atlas's own `intent.md`: the part given as `atlases/<atlas-slug>/intent.md` is read as the intent it serves — this atlas's own — as given, before `atlas.md` is written, and `atlas.md`'s status line records the reading. The Operator's word — whatever the invocation carries beyond the slug and the named parts (the charter one of them) — is read as intent where it adds to the document and recorded verbatim in that status line, `none` where no word was given; it is never replacing or editing `intent.md`, which is saved as given, and where the word contradicts the document the reply says so and the document stands. Every part given is still held before anything is written; one level up is the minimum, not a limitation, and an atlas, having no level above, reads its own intent and stops — the destinations under it read that intent as the level above them.
+**The intent it serves.** Nothing sits above an atlas, so the intent read before anything is written is the atlas's own `intent.md`: the part given as `atlases/<atlas-slug>/intent.md` is read as the intent it serves — this atlas's own — as given, before `atlas.md` is written, and `atlas.md`'s dated making line records the reading. The Operator's word — whatever the invocation carries beyond the slug and the named parts (the charter one of them) — is read as intent where it adds to the document and recorded verbatim in that making line, `none` where no word was given; it is never replacing or editing `intent.md`, which is saved as given, and where the word contradicts the document the reply says so and the document stands. Every part given is still held before anything is written; one level up is the minimum, not a limitation, and an atlas, having no level above, reads its own intent and stops — the destinations under it read that intent as the level above them.
 
 The skill refuses the whole call — one line naming the cause, nothing written: no folder, no file, nothing saved — when:
 - a required part is missing, or a part is given twice (on the line and pasted, or twice either way);
@@ -153,6 +168,7 @@ _Atlas, made <date> by /roadwork-atlas; its intent.md read as the intent it serv
 **architecture.md:** <the same, for its own source>
 **charter.md:** <the same, for its own source> | none given at creation
 **Kind:** <kind> (the Operator, <date>)
+**Status:** pending (set at making, <date>)
 
 _Description derived from vision.md by /roadwork-atlas, <date>; the Operator may rewrite it._
 <the description: at most two sentences>
@@ -177,6 +193,15 @@ The kind and the scope section, as the round of §3 answered them:
 - The list headed `Changes:` is absent until the first change (§4c); at a making the section ends after the four bullets.
 - The round and the kind change no document of the Operator's: the three documents and the charter are saved as given and never touched by the round.
 - An earlier atlas, made before the kind, has no kind line and no scope section; it reads unchanged until a scope call names it (§4c).
+
+The status line, as the constitution's bullet "Atlases" states it:
+- A making writes `**Status:** pending (set at making, <date>)`: the atlas is pending until the Operator's status call activates it (§4d).
+- A status call writes `**Status:** <status> (the Operator, <date>: "<their words>")`, in §4d's terms.
+- The status line stands directly after the kind line.
+- A record without a kind line takes the status line after its last source line; a kind line added later stands before it.
+- The record holds one status line; it holds the current status, and no history of earlier ones.
+- The record's first line, its dated making line ending "open until retired", dates the making and is no status; no call rewrites it.
+- An earlier atlas, made before the status, has no status line and reads as active; only a status call that changes its status writes one.
 
 One atlas per call; the three documents, the charter where given or placed by hand, and `atlas.md`, and nothing else in the folder. A charter placed by hand later leaves the `**charter.md:**` line reading `none given at creation`; no call rewrites it, and the Operator may edit it by hand.
 
@@ -203,7 +228,7 @@ taken: `<destination-slug>`[ (archived)] — covers: <heading>, <heading>
 ## 4c. The scope call — the round on an open atlas
 
 `/roadwork-atlas <atlas-slug> scope` asks the round of §3 on an open atlas, an earlier atlas among them, and writes its answers into that atlas's `atlas.md`; nothing is written before the answer. Step by step:
-1. Resolve the slug: an atlas in `atlases/`, `archive/` excluded; any other slug is refused with one line (§1), nothing written.
+1. Resolve the slug: an atlas in `atlases/`, `archive/` excluded; any other slug is refused with one line (§1), nothing written. Under a suspended atlas the call is refused by status, in the form §1 gives, with its sentence and its box; nothing is written.
 2. Read its `atlas.md`, its three documents, its charter where the folder holds one, and the `atlas.md` of every other atlas in `atlases/` and `atlases/archive/`.
 3. Ask the round of §3, in its form, closed by `go with recos` and `go with recos except:`.
 4. Where the record holds a kind or an answer, that current value, as the record holds it, is the recommendation, marked `(the agent's reading: the current answer)`.
@@ -211,7 +236,7 @@ taken: `<destination-slug>`[ (archived)] — covers: <heading>, <heading>
 6. "Already housed?" leaves the atlas itself out of the atlases it reads.
 7. Take the answers as §3 takes them: a question left out is asked again, nothing written meanwhile.
 8. Say the lines on two atlases and on an atlas that covers the work as at a making, with two differences, since the atlas exists: the already-housed line reads `Already housed: <atlas-slug> covers this work — <the reading, one clause>.`, with no recommendation against a new atlas; the two-atlases line reads `Two atlases: <the reading, one clause>. The split is yours to make — the new atlas by its own `/roadwork-atlas` call, a changed document replaced by hand: <the two atlases, one clause>.`; each ends `In doubt: <why>.` where the agent is in doubt. Print no `make the atlas` and no `stop` boxes, and ask no second word: step 9 follows the round's answers.
-9. On the answer, write the kind line and the scope section of §4 into the record, and nothing else: no other line changes, no suggestion is derived, no document is touched.
+9. On the answer, write the kind line and the scope section of §4 into the record, and nothing else: no other line changes, the status line included, no suggestion is derived, no document is touched. An earlier atlas gains no status line by a scope call.
 
 How a change is kept:
 - A current value taken again — by `go with recos`, or left out of a `go with recos except:` list — is unchanged and stays as the record holds it.
@@ -221,6 +246,55 @@ How a change is kept:
 - An unchanged kind or answer gains no line.
 - An earlier atlas's first scope call has no earlier value, so it writes no `Changes:` line.
 - The scope section's first line keeps the date of the first round; the kind line takes the date of the kind's latest change.
+
+## 4d. The status call — active, pending or suspended
+
+`/roadwork-atlas <atlas-slug> status <active | pending | suspended>` sets an open atlas's status, on the Operator's word alone; what each status allows is the constitution's bullet "Atlases". Any change between the three is allowed at any time. The call is taken under every status, suspended included. It writes the record's status line and nothing else: no other line changes, no suggestion is derived, no document is touched. Step by step:
+1. Resolve the call: a slug of no open atlas (`atlases/`, `archive/` excluded), or another word than the three after `status`, is refused in one line, nothing written.
+2. Read the current status as the constitution's bullet "Atlases" says: no status line reads active.
+3. A status line whose value is none of the three reads as pending, and the skill says so in one line: `The atlas <atlas-slug> has an unreadable status line; it reads as pending.`
+4. A call naming the status the atlas already has writes nothing and says so in one line: `The atlas <atlas-slug> is already <status>; nothing is written.`
+5. An earlier atlas already reads as active, so a call for active on it writes nothing and says so in that same line.
+6. A call for pending or suspended writes the status line in that call; no checklist and no second word are asked.
+7. A call for active shows the checklist below before anything is written, then asks one word by two boxes.
+
+**The status line it writes.** Its form and place are §4's:
+- The form: `**Status:** <status> (the Operator, <date>: "<their words>")`, the date the day of the write.
+- "Their words" is the Operator's whole message, as typed, the call included.
+- An offer's id typed alone records the offer's box, then `typed as O<n>`: `"<the box's text>, typed as O<n>"`.
+- After the checklist, the line holds the call and the word, joined by ` — `: `"/roadwork-atlas <atlas-slug> status active — activate"`.
+- A record holding a status line has it rewritten in place, the first where it holds two; a record without one gains it where §4 places it.
+
+**The checklist.** A call for active shows the checklist before anything is written, from pending and from suspended alike. Each line reads met or unmet:
+- `core documents present` — met when the folder holds `vision.md`, `intent.md` and `architecture.md`, none of them empty.
+- `kind recorded` — met when the record holds a kind line.
+- `scoping answers recorded` — met when the record's `## Scope` section holds an answer under each of its questions.
+
+The questions are those §4 writes into the scope section, four today; "not known yet" is an answer there and counts as one. The checklist's lines are open to more; this skill shows these three. It prints:
+
+```
+Checklist for the atlas <atlas-slug>, now <status>:
+- core documents present: <met | unmet>
+- kind recorded: <met | unmet>
+- scoping answers recorded: <met | unmet>
+```
+
+Then two boxes, each after one sentence: typing the first activates the atlas as it stands; typing the second writes nothing and ends the call.
+
+```
+activate
+```
+
+```
+stop
+```
+
+The answer:
+- `activate` writes the status active, whatever lines are unmet; `stop` writes nothing.
+- The checklist never blocks and never refuses: the Operator decides, knowing what is missing.
+- The record is unchanged until the word; a session that ends before it leaves nothing written.
+
+The status call replies with the status line as written, or the one line saying why nothing was written, then the offers of §5 that apply to it: the back offers and the fact suffix.
 
 ## 5. Save and hand back
 
@@ -240,8 +314,14 @@ Then one line with one box, **O<n+2>**: guidebooks for this atlas may be made be
 /roadwork-guidebook <guidebook-slug> <description>
 ```
 
+Then, at a making, one line with one box, **O<n+3>**: the atlas is pending, and only the Operator's status call activates it — "The atlas `<atlas-slug>` is pending; nothing is filed or built under it until it is active. Typing this shows the atlas's checklist, then activates it on your word:":
+
+```
+/roadwork-atlas <atlas-slug> status active
+```
+
 Then the back offers as `/roadwork-ingest` §5b computes them — up to five, most recent first, as offers only. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
 
 ## Never
 
-Never interview (the three documents and the charter are the Operator's, taken as given; the round of scoping questions and the kind, at a making and at a scope call, is the one exception, and it changes no document); never update an atlas, except the scope call's kind line and scope section (a changed document, the charter among them, is replaced by hand; the scope call writes those two and nothing else); never rewrite, edit or move the charter; never archive or move an atlas (retirement to `atlases/archive/` is by hand); never write a destination or its `atlas` key (that is `/roadwork-destination`'s); never a second atlas in one call; never write anything on a refusal.
+Never interview (the three documents and the charter are the Operator's, taken as given; the round of scoping questions and the kind, at a making and at a scope call, is the one exception, and it changes no document); never update an atlas, except the scope call's kind line and scope section and the status call's status line (a changed document, the charter among them, is replaced by hand; the scope call writes those two and nothing else); never write the status line but at a making, which writes it pending, or on the Operator's status call (§4d), and never into an earlier atlas but by a status call that changes its status; never rewrite, edit or move the charter; never archive or move an atlas (retirement to `atlases/archive/` is by hand); never write a destination or its `atlas` key (that is `/roadwork-destination`'s); never a second atlas in one call; never write anything on a refusal.
