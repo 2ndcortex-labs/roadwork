@@ -136,21 +136,23 @@ Before any sub-agent is dispatched, every `subagent-<type>` value this run may u
   - Add a third read-back question: “which map, if any?”
   - Use the Operator’s answer as the item’s Map line.
 
-### Read the guidebooks in reach before the read-back
+### Read the guidebooks the destination draws on before the read-back
 
-- Before the read-back, run `node <guidebook skill>/scripts/guidebooks.mjs reach --item <item folder>` and read every file it prints, whole:
+- Before the read-back, run `node <guidebook skill>/scripts/guidebooks.mjs drawn --item <item folder>` and read every file it prints, whole:
+  - These are the guidebooks the item's destination's requirements file names on its `Guidebooks drawn on:` line.
   - Give the item's folder as an absolute path, a path from the working directory, or a path from the roadwork folder.
+  - If it prints `<slug> — archived` or `<slug> — no such guidebook`, say it in one line, do not read that guidebook, and go on.
   - If it prints a refusal, say it in one line and proceed as with `none`; nothing is blocked.
   - Follow what the files say during the interview rounds, as guidance.
 - If the item file already carries a **Guidebooks:** line, read the files it names too.
-- If the item is under a destination and reach prints `none`, nothing reaches it: its line reads `**Guidebooks:** none`, and Q5 is not asked.
+- If the item is under a destination and `drawn` prints `none`, no guidebook is read: its line reads `**Guidebooks:** none`, and Q5 is not asked.
 - If the item is under no destination (its file carries no **Destination:** line):
   - Run `node <guidebook skill>/scripts/guidebooks.mjs list`.
   - If it lists no guidebook, say in one line that the project holds no guidebook; Q5 is not asked.
   - Otherwise, add Q5 to the read-back: “which guidebook, if any?”
   - Read each guidebook the Operator names, whole, before round 1.
 - If a recommendation or a fact departs from a guidebook read, say so in one line, with its reason.
-- A guidebook is enforced by nothing: no step blocks, refuses or warns because no guidebook exists or none reaches the item.
+- A guidebook is enforced by nothing: no step blocks, refuses or warns because no guidebook exists or none is drawn on.
 
 ### Read back the notes and interpretation
 
@@ -691,7 +693,7 @@ intent accepted <date>
   - Do not use a frontmatter key in the item file.
 - Write a `**Guidebooks:**` line in the item file, on every interview:
   - Place it after the `**Map:**` line; with no Map line, where the Map line would stand.
-  - Name the guidebooks read: those reach printed, or, under no destination, those the Operator named at Q5.
+  - Name the guidebooks read: those `drawn` printed and read, or, under no destination, those the Operator named at Q5.
   - Write the guidebooks' slugs in backticks, comma-separated, or `none` where none was read.
   - Do not use a frontmatter key in the item file.
 - If the Operator named a referent:

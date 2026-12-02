@@ -86,14 +86,18 @@ Read it whole. Its requirements are its numbered list (the fixed form
 number them yourself and say so. A
 requirement is one thing the programme must deliver or must not do.
 
-**The guidebooks in reach.** Then, before anything is decomposed, run
-`node <guidebook skill>/scripts/guidebooks.mjs reach --destination <destination-slug>`
-and read every file it prints, whole. The sanity todo records them on its
-**Guidebooks read:** line. An item cut in a way that departs from a
+**The guidebooks the destination draws on.** Then, before anything is
+decomposed, run
+`node <guidebook skill>/scripts/guidebooks.mjs drawn --destination <destination-slug>`
+and read every file it prints, whole: the guidebooks the requirements
+file's `Guidebooks drawn on:` line names. The sanity todo records them on
+its **Guidebooks read:** line. A line `<slug> — archived` or
+`<slug> — no such guidebook` is said in one line, that guidebook is not
+read, and the navigation goes on. An item cut in a way that departs from a
 guidebook read is said in one line, with its reason, in the read-back of §3.
 A guidebook is enforced by nothing: no step blocks, refuses or warns
-because no guidebook exists or none reaches the destination; reach printing
-`none`, the line reads `none` and the navigation proceeds.
+because no guidebook exists or none is drawn on; `drawn` printing `none`,
+no guidebook is read, the line reads `none` and the navigation proceeds.
 
 ## 2. Decompose
 
@@ -166,7 +170,7 @@ notes = the group list; its `todo.md` carries, after the notes:
   Where §1 read the atlas's intent, the line adds `; charter: atlases/<atlas-slug>/charter.md`,
   <date>, or `; charter: none`; where it read no further up than the destination,
   the line carries no charter part.
-- **Guidebooks read:** the guidebooks reach printed at §1, slugs in
+- **Guidebooks read:** the guidebooks read at §1, slugs in
   backticks, comma-separated, or `none`.
 - **Group:** every reference with kind and home.
 - **Requirement → item:** each numbered requirement and the item(s)
