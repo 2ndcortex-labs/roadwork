@@ -135,9 +135,10 @@ function list() {
 }
 
 // The guidebooks one open destination draws on: the first line starting `Guidebooks drawn on:` in its requirements file's
-// `## Stack` section, every `(...)` note removed, split on commas; a part's first word, backticks removed, is the slug. In
-// the line's order. The line means none when, backticks and a trailing `.` or `;` removed, it is empty or opens with the
-// word `none` (`none`, none., none — nothing fits).
+// `## Stack` section, every `(...)` note removed, innermost first until none is left, so a nested note goes whole; split on
+// commas; a part's first word, backticks removed, is the slug. In the line's order. The line means none when, backticks and
+// a trailing `.` or `;` removed, it is empty or opens with the word `none` in any letter case (`none`, None, none., none —
+// nothing fits).
 function drawnDestination(reg, slug) {
   if (!openDestination(reg, slug)) refuse(`drawn refused: no open destination ${slug}`);
   const lines = readText(join(reg, 'destinations', `${slug}.prd.md`), 'drawn').split(/\r?\n/);
@@ -149,8 +150,10 @@ function drawnDestination(reg, slug) {
     if (!fence && /^#{1,2} /.test(lines[i])) break;
     if (!fence && lines[i].startsWith('Guidebooks drawn on:')) { line = lines[i]; break; }
   }
-  const text = line === undefined ? '' : line.slice('Guidebooks drawn on:'.length).replace(/\([^()]*\)/g, '').trim();
-  const none = /^none(?![\w-])/.test(text.replace(/`/g, '').replace(/[.;]\s*$/, '').trim());
+  let text = line === undefined ? '' : line.slice('Guidebooks drawn on:'.length);
+  for (let prev; prev !== text;) { prev = text; text = text.replace(/\([^()]*\)/g, ''); }
+  text = text.trim();
+  const none = /^none(?![\w-])/i.test(text.replace(/`/g, '').replace(/[.;]\s*$/, '').trim());
   const slugs = none ? [] : text.split(',').map((p) => (p.trim().split(/\s+/)[0] || '').replace(/`/g, '')).filter(Boolean);
   // A slug that is not kebab-case names no file: never joined into a path.
   const out = slugs.map((s) => (KEBAB.test(s) && isFile(join(reg, 'guidebooks', `${s}.md`)) ? `${s} — guidebooks/${s}.md`
@@ -313,6 +316,8 @@ function selftest() {
   w('destinations/route-dot.prd.md', prd('', '\n## Stack\nGuidebooks drawn on: none.\n'));
   w('destinations/route-dash.prd.md', prd('', '\n## Stack\nGuidebooks drawn on: none — nothing fits\n'));
   w('destinations/route-note.prd.md', prd('', '\n## Stack\nGuidebooks drawn on: g-north (written for x, an archived atlas), g-early\n'));
+  w('destinations/route-nest.prd.md', prd('', '\n## Stack\nGuidebooks drawn on: g-north (note (inner, x) more, y), g-early\n'));
+  w('destinations/route-cap.prd.md', prd('', '\n## Stack\nGuidebooks drawn on: None\n'));
   w('destinations/route-absent.prd.md', prd('', '\n## Stack\nGuidebooks read: none\n\n## Out\nGuidebooks drawn on: `g-north`\n'));
   w('maps/route-one.md', '# Map\n');
   w('guidebooks/CLAUDE.md', 'anchor\n');
@@ -377,6 +382,8 @@ function selftest() {
   is(run('drawn', '--destination', 'route-dot'), 0, 'none\n', 'drawn, the line reading none.');
   is(run('drawn', '--destination', 'route-dash'), 0, 'none\n', 'drawn, the line opening with the word none');
   is(run('drawn', '--destination', 'route-note'), 0, 'g-north — guidebooks/g-north.md\ng-early — guidebooks/g-early.md\n', 'drawn, a comma inside a note splits nothing');
+  is(run('drawn', '--destination', 'route-nest'), 0, 'g-north — guidebooks/g-north.md\ng-early — guidebooks/g-early.md\n', 'drawn, a nested note removed whole');
+  is(run('drawn', '--destination', 'route-cap'), 0, 'none\n', 'drawn, the line reading None');
   is(run('drawn', '--destination', 'route-nine'), 1, 'drawn refused: no open destination route-nine\n', 'drawn, an unknown destination');
   is(run('drawn', '--destination', 'route-old'), 1, 'drawn refused: no open destination route-old\n', 'drawn, an archived destination');
   is(run('drawn', '--destination', '../x'), 1, 'drawn refused: no open destination ../x\n', 'drawn, a slug with a path');
