@@ -203,7 +203,7 @@ The status line, as the constitution's bullet "Atlases" states it:
 - The record's first line, its dated making line ending "open until retired", dates the making and is no status; no call rewrites it.
 - An earlier atlas, made before the status, has no status line and reads as active; only a status call that changes its status writes one.
 
-One atlas per call; the three documents, the charter where given or placed by hand, and `atlas.md`, and nothing else in the folder. A charter placed by hand later leaves the `**charter.md:**` line reading `none given at creation`; no call rewrites it, and the Operator may edit it by hand.
+One atlas per call; the three documents, the charter where given, made by `/roadwork-charter` or placed by hand, and `atlas.md`, and nothing else in the folder. A charter made by `/roadwork-charter` or placed by hand later leaves the `**charter.md:**` line reading `none given at creation`; no call rewrites it, and the Operator may edit it by hand.
 
 ## 4b. The suggested destinations section
 
@@ -224,7 +224,7 @@ taken: `<destination-slug>`[ (archived)] — covers: <heading>, <heading>
   waits on: none
 ```
 
-(The `folder charter:` line always, directly above the `charter:` line, reading `folder charter: none` where the roadwork folder's root holds no `charter.md`; a section derived before that line existed stays in form, and only its next derivation, replacing it whole, writes the line. The `charter:` line always, reading `charter: none` where the atlas's folder holds no charter; the `ruled out by the charter:` line only where either charter rules out a heading no taken destination covers, and the covering line then reads "every section of the architecture assigned once or ruled out by the charter"; the `taken:` lines zero or more, before the bullets; the bullets one or more, or the one line `- no suggestion: the taken destinations cover every section` in their place, reading `- no suggestion: the taken destinations and the charter cover every section` where the `ruled out by the charter:` line stands; the headings' text as in `architecture.md`; the section is written whole and replaced whole, so `atlas.md` carries it once; the folder keeps its files, no file per suggestion.)
+(The `folder charter:` line always, directly above the `charter:` line, reading `folder charter: none` where the roadwork folder's root holds no `charter.md`; a section with no `folder charter:` line stays in form until its next derivation writes it whole again, which then writes the line; no call rewrites the section for that line alone. The `charter:` line always, reading `charter: none` where the atlas's folder holds no charter; the `ruled out by the charter:` line only where either charter rules out a heading no taken destination covers, and the covering line then reads "every section of the architecture assigned once or ruled out by the charter"; the `taken:` lines zero or more, before the bullets; the bullets one or more, or the one line `- no suggestion: the taken destinations cover every section` in their place, reading `- no suggestion: the taken destinations and the charter cover every section` where the `ruled out by the charter:` line stands; the headings' text as in `architecture.md`; the section is written whole and replaced whole, so `atlas.md` carries it once; the folder keeps its files, no file per suggestion.)
 
 ## 4c. The scope call — the round on an open atlas
 

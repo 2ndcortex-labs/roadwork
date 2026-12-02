@@ -47,7 +47,6 @@ A batch (`ref && ref`) is refused here: one charter per call.
 The refusals, each one line naming the cause:
 - an atlas call with no slug, or naming no open atlas;
 - a first word other than `folder` or `atlas`, or anything else this skill does not take;
-- a document given twice (on the line and pasted, or twice either way);
 - a document that cannot be read, for the causes the atlas skill names: a path that does not exist or is not a text file; an address that does not answer, answers with an error, or returns an empty body or a body with no text.
 
 Nothing is written on a refusal, and nothing is asked.
@@ -114,7 +113,7 @@ It is saved as given: bytes unchanged, or an address's text as fetched.
 
 ## 5. Change — a charter there, no document
 
-A change runs on the Operator's invocation only. Words that say what should change, and name no skill and no trigger phrase, are an instruction to do work: they are filed as a work item, never answered by running this skill on the agent's own initiative (the constitution's bullets "How work enters" and "Steps and tools").
+A change runs on the Operator's invocation only. Words that say what should change, and name no skill and no trigger phrase, never run this skill on the agent's own initiative, and no work item's plan calls it as a step: the change itself is made by the Operator's own call of `/roadwork-charter` (the constitution's bullets "Charters" and "Steps and tools").
 
 1. Read the charter back whole and verbatim, as it stands, before any question.
 2. Then ask one question: what changes?

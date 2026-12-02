@@ -179,8 +179,9 @@ notes = the group list; its `todo.md` carries, after the notes:
   Where §1 read the atlas's intent, the line adds `; folder charter: charter.md, <date>`
   or `; folder charter: none`, then `; charter: atlases/<atlas-slug>/charter.md`,
   <date>, or `; charter: none`; where it read no further up than the destination,
-  the line carries no charter part. A sanity todo written before the folder's
-  part existed stays in form; no skill rewrites it.
+  the line carries no charter part. A sanity todo with no folder part stays in
+  form until the navigation writes it whole again, which then writes the part;
+  no skill rewrites one for the folder part alone.
 - **Guidebooks read:** the guidebooks read at §1, slugs in
   backticks, comma-separated, or `none`.
 - **Group:** every reference with kind and home.
