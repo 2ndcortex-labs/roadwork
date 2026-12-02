@@ -106,7 +106,8 @@ Refuse, naming the reason, and stop when:
   and offer `/roadwork-verify-and-archive <ref>` or to continue the existing ledger.
 - the item's atlas is not active — pending or suspended, its status read as
   the constitution's bullet "Atlases" says, from the item's Destination line
-  through that destination's `atlas` key. An item under no atlas is touched by
+  through that destination's `atlas` key; a cohortmeister's through its
+  members' Destination line. An item under no atlas is touched by
   no status, and its reply names none. The test stands after the in-process
   test: a work item in process is never refused by its atlas's status, and the
   make continues its ledger under every status. Not active, no go is given;

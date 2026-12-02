@@ -253,7 +253,7 @@ How a change is kept:
 1. Resolve the call: a slug of no open atlas (`atlases/`, `archive/` excluded), or another word than the three after `status`, is refused in one line, nothing written.
 2. Read the current status as the constitution's bullet "Atlases" says: no status line reads active.
 3. A status line whose value is none of the three reads as pending, and the skill says so in one line: `The atlas <atlas-slug> has an unreadable status line; it reads as pending.`
-4. A call naming the status the atlas already has writes nothing and says so in one line: `The atlas <atlas-slug> is already <status>; nothing is written.`
+4. A call naming the status the atlas already has writes nothing and says so in one line: `The atlas <atlas-slug> is already <status>; nothing is written.` An unreadable status line is not a status the atlas has: a call for pending on it writes the line.
 5. An earlier atlas already reads as active, so a call for active on it writes nothing and says so in that same line.
 6. A call for pending or suspended writes the status line in that call; no checklist and no second word are asked.
 7. A call for active shows the checklist below before anything is written, then asks one word by two boxes.
