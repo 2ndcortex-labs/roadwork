@@ -135,7 +135,9 @@ function list() {
 }
 
 // The guidebooks one open destination draws on: the first line starting `Guidebooks drawn on:` in its requirements file's
-// `## Stack` section, split on commas; a part's first word, backticks removed, is the slug. In the line's order.
+// `## Stack` section, every `(...)` note removed, split on commas; a part's first word, backticks removed, is the slug. In
+// the line's order. The line means none when, backticks and a trailing `.` or `;` removed, it is empty or opens with the
+// word `none` (`none`, none., none — nothing fits).
 function drawnDestination(reg, slug) {
   if (!openDestination(reg, slug)) refuse(`drawn refused: no open destination ${slug}`);
   const lines = readText(join(reg, 'destinations', `${slug}.prd.md`), 'drawn').split(/\r?\n/);
@@ -147,8 +149,9 @@ function drawnDestination(reg, slug) {
     if (!fence && /^#{1,2} /.test(lines[i])) break;
     if (!fence && lines[i].startsWith('Guidebooks drawn on:')) { line = lines[i]; break; }
   }
-  const text = line === undefined ? '' : line.slice('Guidebooks drawn on:'.length).trim();
-  const slugs = text === 'none' ? [] : text.split(',').map((p) => (p.trim().split(/\s+/)[0] || '').replace(/`/g, '')).filter(Boolean);
+  const text = line === undefined ? '' : line.slice('Guidebooks drawn on:'.length).replace(/\([^()]*\)/g, '').trim();
+  const none = /^none(?![\w-])/.test(text.replace(/`/g, '').replace(/[.;]\s*$/, '').trim());
+  const slugs = none ? [] : text.split(',').map((p) => (p.trim().split(/\s+/)[0] || '').replace(/`/g, '')).filter(Boolean);
   // A slug that is not kebab-case names no file: never joined into a path.
   const out = slugs.map((s) => (KEBAB.test(s) && isFile(join(reg, 'guidebooks', `${s}.md`)) ? `${s} — guidebooks/${s}.md`
     : KEBAB.test(s) && isFile(join(reg, 'guidebooks', 'archive', `${s}.md`)) ? `${s} — archived` : `${s} — no such guidebook`));
@@ -306,6 +309,10 @@ function selftest() {
   w('destinations/route-bare.prd.md', prd('', ''));
   w('destinations/route-none.prd.md', prd('north', '\n## Stack\nGuidebooks read: none\nGuidebooks drawn on: none\n'));
   w('destinations/route-empty.prd.md', prd('', '\n## Stack\nGuidebooks drawn on:\n'));
+  w('destinations/route-tick.prd.md', prd('', '\n## Stack\nGuidebooks drawn on: `none`\n'));
+  w('destinations/route-dot.prd.md', prd('', '\n## Stack\nGuidebooks drawn on: none.\n'));
+  w('destinations/route-dash.prd.md', prd('', '\n## Stack\nGuidebooks drawn on: none — nothing fits\n'));
+  w('destinations/route-note.prd.md', prd('', '\n## Stack\nGuidebooks drawn on: g-north (written for x, an archived atlas), g-early\n'));
   w('destinations/route-absent.prd.md', prd('', '\n## Stack\nGuidebooks read: none\n\n## Out\nGuidebooks drawn on: `g-north`\n'));
   w('maps/route-one.md', '# Map\n');
   w('guidebooks/CLAUDE.md', 'anchor\n');
@@ -366,6 +373,10 @@ function selftest() {
   is(run('drawn', '--destination', 'route-none'), 0, 'none\n', 'drawn, the line reading none');
   is(run('drawn', '--destination', 'route-empty'), 0, 'none\n', 'drawn, the line empty');
   is(run('drawn', '--destination', 'route-absent'), 0, 'none\n', 'drawn, no line in the Stack section, one after it');
+  is(run('drawn', '--destination', 'route-tick'), 0, 'none\n', 'drawn, the line reading `none` in backticks');
+  is(run('drawn', '--destination', 'route-dot'), 0, 'none\n', 'drawn, the line reading none.');
+  is(run('drawn', '--destination', 'route-dash'), 0, 'none\n', 'drawn, the line opening with the word none');
+  is(run('drawn', '--destination', 'route-note'), 0, 'g-north — guidebooks/g-north.md\ng-early — guidebooks/g-early.md\n', 'drawn, a comma inside a note splits nothing');
   is(run('drawn', '--destination', 'route-nine'), 1, 'drawn refused: no open destination route-nine\n', 'drawn, an unknown destination');
   is(run('drawn', '--destination', 'route-old'), 1, 'drawn refused: no open destination route-old\n', 'drawn, an archived destination');
   is(run('drawn', '--destination', '../x'), 1, 'drawn refused: no open destination ../x\n', 'drawn, a slug with a path');
