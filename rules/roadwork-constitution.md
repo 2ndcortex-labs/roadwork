@@ -264,7 +264,7 @@ paths:
     - Under a pending atlas, setup goes on: the four maker skills act as they do under an active one.
     - Under a suspended atlas no setup is done, by hand included.
     - Under a suspended atlas the atlas skill refuses its slug call and its scope call.
-    - Under it the destination, map and guidebook skills refuse to make or update anything under it, its destinations' guidebooks included.
+    - Under it no skill makes or updates a destination, a map, or a guidebook of the atlas or its destinations.
     - No skill can refuse a file placed by hand; for a document or a charter, the sentence on setup by hand is all.
     - The bare calls list and write nothing; no status refuses one.
   - A refusal by status:
