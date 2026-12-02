@@ -23,7 +23,7 @@ Before any sub-agent is dispatched, every `subagent-<type>` value this run may u
 
 # roadwork-atlas — an atlas, ingested from the Operator's three documents and their charter where given
 
-Roadwork conventions: `roadwork-constitution.md`, its terms table and its glossary (the Atlases bullet). An atlas is one folder, `atlases/<atlas-slug>/`, in the register's `atlases/`: the highest-order thing in the register, above the destination — what several destinations serve. An atlas spans its own goals and its own architecture of the work, so that context stays discrete. Neither a repository nor a type of work decides where an atlas ends: its goals and its architecture of the work do. Website builds and SEO on those websites are two atlases. It holds the Operator's three documents — `vision.md`, `intent.md`, `architecture.md` — verbatim, their `charter.md` verbatim where given (the atlas's terms, optional), and one file this skill writes, `atlas.md`. A destination names the atlas it serves by its frontmatter key `atlas`, one atlas per destination, asked by `/roadwork-destination`; this skill never writes a destination. Ingest only: no interview and no update, except the round of scoping questions and the kind asked when an atlas is made (§3), the scope call that asks it again (§4c), and the status call that writes the record's status line alone (§4d) — a changed document is replaced by hand; a retired atlas moves whole to `atlases/archive/` by hand; there is no archive skill. The pages do not yet group destinations by atlas; that is a later item's. It suggests the atlas's destinations in `atlas.md` (§3b, §4b) and offers each as a destination interview; it never makes one.
+Roadwork conventions: `roadwork-constitution.md`, its terms table and its glossary (the Atlases bullet). An atlas is one folder, `atlases/<atlas-slug>/`, in the register's `atlases/`: the highest-order thing in the register, above the destination — what several destinations serve. An atlas spans its own goals and its own architecture of the work, so that context stays discrete. Neither a repository nor a type of work decides where an atlas ends: its goals and its architecture of the work do. Website builds and SEO on those websites are two atlases. It holds the Operator's three documents — `vision.md`, `intent.md`, `architecture.md` — verbatim, their `charter.md` verbatim where given (the atlas's terms, optional), and one file this skill writes, `atlas.md`. A destination names the atlas it serves by its frontmatter key `atlas`, one atlas per destination, asked by `/roadwork-destination`; this skill never writes a destination. Ingest only: no interview and no update, except the round of scoping questions and the kind asked when an atlas is made (§3), the scope call that asks it again (§4c), and the status call that writes the record's status line alone (§4d) — a changed document is replaced by hand, a charter also through `/roadwork-charter`; a retired atlas moves whole to `atlases/archive/` by hand; there is no archive skill. The pages do not yet group destinations by atlas; that is a later item's. It suggests the atlas's destinations in `atlas.md` (§3b, §4b) and offers each as a destination interview; it never makes one.
 
 ## 1. Resolve the invocation
 
@@ -151,7 +151,7 @@ Then derive the description: at most two sentences, in the session agent's words
 
 ## 3b. Derive the suggested destinations
 
-**The charter first.** Where the folder holds `charter.md`, the skill reads it first, before any suggestion is derived: at a creation, the charter given; at a slug call, the charter given then or placed by hand since. Whether an atlas has a charter is the file's presence in its folder, never `atlas.md`'s source line. The skill suggests no destination the charter rules out: an architecture heading whose work the charter rules out is left out of the suggestions and named on the section's `ruled out by the charter:` line (§4b). A destination the Operator makes anyway is theirs to make, and no skill refuses it. Whether the charter rules a heading's work out is the session agent's reading by meaning, with no threshold and no script; in doubt, the skill says so in one line and the Operator decides. The skill never rewrites, edits, moves or interviews the charter. With no charter in the folder, the section records `charter: none` and the derivation runs as below.
+**The charters first, the folder's charter first.** At a making and at a slug call, before any suggestion is derived, the skill reads the folder's charter first — `charter.md` at the roadwork folder's root, its presence deciding — and then the atlas's own. Where the atlas's folder holds `charter.md`, the skill reads it next: at a creation, the charter given; at a slug call, the charter given then or placed by hand since. Whether an atlas has a charter is the file's presence in its folder, never `atlas.md`'s source line. The rules on both charters are the constitution's bullet "Charters". The skill suggests no destination either charter rules out: an architecture heading whose work the folder's charter or the atlas's rules out is left out of the suggestions and named on the section's `ruled out by the charter:` line (§4b); in §3b and §4b, "the charter" is either charter. Where the two charters differ, the atlas's holds for work under that atlas; following it is no departure. A departure from the folder's charter is said in one line of the reply, with its reason, as one from the atlas's is. A destination the Operator makes anyway is theirs to make, and no skill refuses it. Whether a charter rules a heading's work out is the session agent's reading by meaning, with no threshold and no script; in doubt, the skill says so in one line and the Operator decides. The skill never interviews, rewrites, edits or moves a charter; making one, receiving one later and changing one are `/roadwork-charter`'s. With no charter in the atlas's folder, the section records `charter: none`; with none at the roadwork folder's root, it records `folder charter: none`, nothing is asked or refused over the missing charter, and the hand-back offers the charter skill once (§5). The derivation then runs as below.
 
 Derived after `atlas.md` is written (a creation) or read (a slug call); nothing is interviewed, and the Operator rewrites the section by hand or at a destination's interview. First the taken: every destination, open or archived, whose `atlas` key names this atlas, each with the architecture's `## ` headings the session agent reads its requirements file as covering. Then the suggestions: the remaining headings, less those the charter rules out, grouped into broad categories of the vision's work, each a destination one could pursue start to finish — never an item, never a section split between two; for each, a kebab-case slug (`^[a-z0-9]+(-[a-z0-9]+)*$`) in the documents' words that is no open, archived or taken destination's; one paragraph opening `serves the atlas `<atlas-slug>``, written from the vision's and the architecture's words; the headings it covers; what it needs from no other suggestion. Then the independence test, pairwise: for each suggestion, which others it would wait on; any is a failed set — the shared prerequisite becomes its own suggestion, or is named as out of band in the `stands alone:` line, and the set is re-derived until every `waits on:` reads none. Then the covering test: every heading of `architecture.md` cited exactly once across the taken, the suggestions and the `ruled out by the charter:` line; a heading a taken destination covers is listed with it, even where the charter rules it out; a heading no suggestion and no taken destination cites, and the charter does not rule out, or two suggestions cite, is a failed set, re-derived; a heading two taken destinations cite is listed under both and named in the covering line, nothing re-derived for it; the taken, with the headings the charter rules out, covering every heading leaves no suggestion, and the section says so in its one bullet's place, naming the charter where its `ruled out by the charter:` line stands. No count is fixed.
 
@@ -212,6 +212,7 @@ Written into `atlas.md` after the description, whole, and replaced whole on a re
 ```
 ## Suggested destinations
 _Derived by /roadwork-atlas, <date>; proposals, not destinations — the Operator may rewrite or strike any; a destination is made only by /roadwork-destination._
+folder charter: charter.md read <date>
 charter: atlases/<atlas-slug>/charter.md read <date>
 covering: every section of the architecture assigned once[; covered twice by taken destinations: <heading>]
 ruled out by the charter: <heading>, <heading>
@@ -223,7 +224,7 @@ taken: `<destination-slug>`[ (archived)] — covers: <heading>, <heading>
   waits on: none
 ```
 
-(The `charter:` line always, reading `charter: none` where the folder holds no charter; the `ruled out by the charter:` line only where the charter rules out a heading no taken destination covers, and the covering line then reads "every section of the architecture assigned once or ruled out by the charter"; the `taken:` lines zero or more, before the bullets; the bullets one or more, or the one line `- no suggestion: the taken destinations cover every section` in their place, reading `- no suggestion: the taken destinations and the charter cover every section` where the `ruled out by the charter:` line stands; the headings' text as in `architecture.md`; the section is written whole and replaced whole, so `atlas.md` carries it once; the folder keeps its files, no file per suggestion.)
+(The `folder charter:` line always, directly above the `charter:` line, reading `folder charter: none` where the roadwork folder's root holds no `charter.md`; a section derived before that line existed stays in form, and only its next derivation, replacing it whole, writes the line. The `charter:` line always, reading `charter: none` where the atlas's folder holds no charter; the `ruled out by the charter:` line only where either charter rules out a heading no taken destination covers, and the covering line then reads "every section of the architecture assigned once or ruled out by the charter"; the `taken:` lines zero or more, before the bullets; the bullets one or more, or the one line `- no suggestion: the taken destinations cover every section` in their place, reading `- no suggestion: the taken destinations and the charter cover every section` where the `ruled out by the charter:` line stands; the headings' text as in `architecture.md`; the section is written whole and replaced whole, so `atlas.md` carries it once; the folder keeps its files, no file per suggestion.)
 
 ## 4c. The scope call — the round on an open atlas
 
@@ -269,14 +270,16 @@ How a change is kept:
 - `core documents present` — met when the folder holds `vision.md`, `intent.md` and `architecture.md`, none of them empty.
 - `kind recorded` — met when the record holds a kind line.
 - `scoping answers recorded` — met when the record's `## Scope` section holds an answer under each of its questions.
+- `folder charter read` — met where the folder's charter was read at the call, or the folder holds none; the call reads `charter.md` at the roadwork folder's root for this line, its presence deciding.
 
-The questions are those §4 writes into the scope section, four today; "not known yet" is an answer there and counts as one. The checklist's lines are open to more; this skill shows these three. It prints:
+The questions are those §4 writes into the scope section, four today; "not known yet" is an answer there and counts as one. The checklist's lines are open to more; this skill shows these four. It prints:
 
 ```
 Checklist for the atlas <atlas-slug>, now <status>:
 - core documents present: <met | unmet>
 - kind recorded: <met | unmet>
 - scoping answers recorded: <met | unmet>
+- folder charter read: <met | unmet>
 ```
 
 Then two boxes, each after one sentence: typing the first activates the atlas as it stands; typing the second writes nothing and ends the call.
@@ -294,7 +297,7 @@ The answer:
 - The checklist never blocks and never refuses: the Operator decides, knowing what is missing.
 - The record is unchanged until the word; a session that ends before it leaves nothing written.
 
-The status call replies with the status line as written, or the one line saying why nothing was written, then the offers of §5 that apply to it: the back offers and the fact suffix.
+The status call replies with the status line as written, or the one line saying why nothing was written, then the offers of §5 that apply to it: the folder's charter offer where the folder holds none, the back offers and the fact suffix.
 
 ## 5. Save and hand back
 
@@ -320,8 +323,16 @@ Then, at a making, one line with one box, **O<n+3>**: the atlas is pending, and 
 /roadwork-atlas <atlas-slug> status active
 ```
 
+Then, where the roadwork folder holds no charter — no `charter.md` at its root — one line with one box, the next id: nothing waits on a charter, and the offer runs nothing — "The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:":
+
+```
+/roadwork-charter folder
+```
+
+Where the folder holds a charter, this offer is not printed. Over a missing charter nothing is asked or refused: the call goes on as written.
+
 Then the back offers as `/roadwork-ingest` §5b computes them — up to five, most recent first, as offers only. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
 
 ## Never
 
-Never interview (the three documents and the charter are the Operator's, taken as given; the round of scoping questions and the kind, at a making and at a scope call, is the one exception, and it changes no document); never update an atlas, except the scope call's kind line and scope section and the status call's status line (a changed document, the charter among them, is replaced by hand; the scope call writes those two and nothing else); never write the status line but at a making, which writes it pending, or on the Operator's status call (§4d), and never into an earlier atlas but by a status call that changes its status; never rewrite, edit or move the charter; never archive or move an atlas (retirement to `atlases/archive/` is by hand); never write a destination or its `atlas` key (that is `/roadwork-destination`'s); never a second atlas in one call; never write anything on a refusal.
+Never interview (the three documents and the charter are the Operator's, taken as given; the round of scoping questions and the kind, at a making and at a scope call, is the one exception, and it changes no document); never update an atlas, except the scope call's kind line and scope section and the status call's status line (a changed document is replaced by hand, a charter also through `/roadwork-charter`; the scope call writes those two and nothing else); never write the status line but at a making, which writes it pending, or on the Operator's status call (§4d), and never into an earlier atlas but by a status call that changes its status; never interview, rewrite, edit or move a charter, the folder's or the atlas's; never archive or move an atlas (retirement to `atlases/archive/` is by hand); never write a destination or its `atlas` key (that is `/roadwork-destination`'s); never a second atlas in one call; never write anything on a refusal.
