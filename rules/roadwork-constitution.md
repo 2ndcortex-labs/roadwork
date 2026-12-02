@@ -181,7 +181,7 @@ paths:
     - `/roadwork-destination` receives a description or a document and writes `destinations/<destination-slug>.intent.md` first, then `destinations/<destination-slug>.prd.md`; a document given is saved as `destinations/<destination-slug>.source.md`.
     - `/roadwork-nav-to-destination` receives a destination and writes its items, the sanity todo last, and the `group` and `road-level` keys on each.
     - `/roadwork-navsanity` receives a group and writes a dated run section in the group's sanity todo.
-    - `/roadwork-atlas` receives three documents, a charter where given and the Operator's answers to its round, and writes `atlases/<atlas-slug>/atlas.md` beside them, with the destinations it proposes.
+    - `/roadwork-atlas` receives three documents, a charter where given and the Operator's answers to its round, and writes `atlases/<atlas-slug>/atlas.md` beside them, with the destinations it proposes; on the Operator's status call it writes the record's status line alone.
     - `/roadwork-map` receives a description or a document and writes `maps/<destination-slug>.md`; a document given is saved as `maps/<map-slug>.source.md`.
     - `/roadwork-guidebook` receives a description, a document or a template's name and writes `guidebooks/<guidebook-slug>.md`; a document given, or a template copied, is saved as `guidebooks/<guidebook-slug>.source.md`; a template made from scratch, or a guidebook converted to a template or for another project, is written as `guidebooks/outgoing/<name>.md`, the guidebook converted from left unchanged.
     - `/roadwork-intent-insights` receives the day's interviews and writes a dated section in `docs/intent-insights.md` when first run and on every run after; the file exists once it has.
@@ -197,7 +197,7 @@ paths:
   - It is one folder, `atlases/<atlas-slug>/`.
   - It holds the Operator's `vision.md`, `intent.md` and `architecture.md`, verbatim.
   - It may hold the Operator's `charter.md`, verbatim: the atlas's terms.
-  - It holds the skill's `atlas.md`: title, dated status, each document's source, the kind, a description derived from the vision and marked so, and the Operator's answers to the scoping questions.
+  - It holds the skill's `atlas.md`: title, its dated making line, each document's source, the kind, the status line, a description derived from the vision and marked so, and the Operator's answers to the scoping questions.
   - It is made by `/roadwork-atlas <atlas-slug> vision: … intent: … architecture: … [charter: …]` from documents by path, paste or URL.
   - All three are required; the charter is optional; nothing is written on a refusal.
   - Then one round asks four scoping questions, each with its why above it, and the kind, before anything is written.
@@ -218,13 +218,58 @@ paths:
   - Whether the charter rules work out, or a destination or a spec departs from it, is judged by meaning.
   - That judgement is the session agent's reading; in doubt, the skill says so in one line and the Operator decides.
   - No skill rewrites, edits, moves or interviews the charter.
-  - Bare, `/roadwork-atlas` lists the atlases with their kind, where one is recorded, and the destinations naming each.
+  - Bare, `/roadwork-atlas` lists the atlases with their kind, where one is recorded, their status, and the destinations naming each.
   - A destination names its atlas by the frontmatter key `atlas`: one atlas per destination, or empty.
   - The key is asked by `/roadwork-destination`.
   - The atlas skill suggests the atlas's destinations in `atlas.md`; a slug call derives them for an existing atlas.
   - The atlas skill never writes a destination.
-  - No interview, no update, except the round and the scope call: a changed document is replaced by hand.
+  - No interview, no update, except the round, the scope call and the status call: a changed document is replaced by hand.
   - A retired atlas moves to `atlases/archive/` by hand.
+  - The status:
+    - An atlas carries one status: active, pending or suspended, held on the record's status line.
+    - The status line reads `**Status:** <status> (the Operator, <date>: "<their words>")`, directly after the kind line.
+    - It holds the current status alone, its date and the Operator's whole message that set it; no history is kept.
+    - Only the atlas skill writes the status line, and only on the Operator's word.
+    - A new atlas is written pending at its making, `**Status:** pending (set at making, <date>)`; the making never activates it.
+    - An earlier atlas, one with no status line, reads as active wherever a status is read.
+    - No skill writes a status line into an earlier atlas, except a status call that changes its status.
+  - How a status is read:
+    - From a work item: its Destination line, then that destination's `atlas` key, then the open atlas's record.
+    - From a destination, a map or a guidebook: the `atlas` key it carries, or its destination's.
+    - The value is the text after `**Status:** ` up to the first ` (`, trimmed; the whole rest where no ` (` stands.
+    - It matches `active`, `pending` or `suspended` in lower case only; of two status lines, the first counts.
+    - A status line whose value is none of the three reads as pending; a skill reading it says so in one line.
+    - A status is read for an open atlas only; a key naming no open atlas counts as under no atlas.
+    - A retired atlas keeps its status line in `atlases/archive/`; retiring it ends what its status refuses.
+  - The status call and the checklist:
+    - `/roadwork-atlas <atlas-slug> status <active | pending | suspended>` changes the status; any change between the three is allowed, any time.
+    - The call is taken under every status, suspended included; a call for the current status writes nothing.
+    - A call for pending or suspended writes the status line in that call.
+    - A call for active shows the checklist before anything is written, from pending and from suspended alike.
+    - The checklist's lines: core documents present, kind recorded, scoping answers recorded; each reads met or unmet; the set may gain more.
+    - Then two boxes: `activate` writes active, whatever lines are unmet; `stop` writes nothing.
+    - The checklist never blocks and never refuses: the Operator decides, knowing what is missing.
+  - What a status allows:
+    - Work under an atlas is a work item whose destination names that atlas by its `atlas` key.
+    - Work under no atlas is touched by no status.
+    - While an atlas is not active, nothing is filed under it: the navigation files no work item, the cohort search no stand-in.
+    - While an atlas is not active, the make gives no go to a work item under it.
+    - While an atlas is not active, the Operator's word to build is no go either.
+    - A work item in process runs on to its archive under every status: the make continues it, the archive skill archives it.
+    - The interview, the spec skill and the sanity check act on filed work items under every status.
+  - Setup:
+    - Setup is the atlas's core documents, its charter, its guidebooks, and its destinations and their maps.
+    - Under a pending atlas, setup goes on: the four maker skills act as they do under an active one.
+    - Under a suspended atlas no setup is done, by hand included.
+    - Under a suspended atlas the atlas skill refuses its slug call and its scope call.
+    - Under it the destination and map skills refuse to make or update a destination or a map under it.
+    - Under it the guidebook skill refuses to make or update a guidebook of that atlas, or of a destination under it.
+    - No skill can refuse a file placed by hand; for a document or a charter, the sentence on setup by hand is all.
+    - The bare calls list and write nothing; no status refuses one.
+  - A refusal by status:
+    - A refusal by status writes nothing and names the atlas, its status and the call that would change it.
+    - Its first line: `Refused: the atlas <atlas-slug> is <status>; <what is not started>.`, the clause each refusing skill's own.
+    - Then the sentence `Typing this shows the atlas's checklist, then activates it on your word:` and the box `/roadwork-atlas <atlas-slug> status active`.
   
 - **Destinations.**
   - A programme of work is a destination: two files in the register.
@@ -604,7 +649,7 @@ To archive the item:
 | product requirements document | PRD | A document that says what a destination is, written from the destination's intent: a header with its priority and its atlas, the destination, numbered requirements, what is out, how success is seen. |
 | a destination | Destination | Two files per destination, made with you: its intent, written first, and its product requirements document, written from it, carrying the stack it builds on, and later broken into a group of items; both archived together. |
 | a way to a destination | Map | The way to one destination, one map per destination: the process, the stack, the judgements, the inputs, and how it was done before agents. |
-| an atlas | Atlas | The highest-order thing in the plans, above a destination, spanning its own goals and its own architecture of the work so that context stays discrete: a folder holding three documents of yours — the vision, the intent and the architecture — verbatim, your charter verbatim where given (it is optional), and the skill's `atlas.md`; several destinations serve it, each naming it by its atlas key or leaving the key empty; the skill proposes the destinations that would serve it, in its file, for you to make or strike. |
+| an atlas | Atlas | The highest-order thing in the plans, above a destination, spanning its own goals and its own architecture of the work so that context stays discrete: a folder holding three documents of yours — the vision, the intent and the architecture — verbatim, your charter verbatim where given (it is optional), and the skill's `atlas.md`; several destinations serve it, each naming it by its atlas key or leaving the key empty; the skill proposes the destinations that would serve it, in its file, for you to make or strike. Its status — active, pending or suspended, set only on your word — says whether work may start under it; an atlas made before the status reads as active. |
 | a vision | `vision.md` | One of the atlas's three required documents, yours verbatim; the atlas's description is derived from it and marked so. |
 | an architecture | `architecture.md` | One of the atlas's three required documents, yours verbatim; the skill reads it as given. |
 | a charter | `charter.md` | The atlas's terms, yours verbatim, optional; what it usually covers: what is out, when it ends, how success is seen, who decides, how its destinations rank, standing constraints, the parties, the change rule. Read by the atlas skill, the destination skill and the spec skill, and by the navigation where it reads further up; added to an existing atlas by hand; enforced by nothing. |
@@ -643,7 +688,7 @@ To archive the item:
 | a gate's name | Gate id | `G<n>`, a gate's name in its ledger; printed outside the ledger with a few words in parentheses saying what the gate is. |
 | the go | The go | Your authorisation to build: the make command or your word; accepting a spec is not it. |
 | the ledger | Ledger / `GATES.md` | The item's gates in the checker's form, the file `GATES.md` in the item folder; a handoff is the hand-back when any gate is unmet or abandoned, or waits on your decision. |
-| the inventory page | Inventory | The one page the inventory skill prints, computed by its script: a dated title and a counts line, then each atlas as a heading with its description, its kind where it has one, and counts, its destinations as headings each with its navigation state and counts (open, ready), their work items two lines each — the reference, level and state, then the title — each state read from the item's own files (awaiting interview, intent drafted, intent accepted, awaiting the go, in process, blocked with its blocker's state in parentheses, external), a destination shown built when every item of it is archived; then the destinations under no atlas, the items not yet navigated, the ideas; each work item's next step offered under its lines, nothing offered after the page; read live, nothing written. |
+| the inventory page | Inventory | The one page the inventory skill prints, computed by its script: a dated title and a counts line, then each atlas as a heading with its description, its kind where it has one, its status, and counts, its destinations as headings each with its navigation state and counts (open, ready), their work items two lines each — the reference, level and state, then the title — each state read from the item's own files (awaiting interview, intent drafted, intent accepted, awaiting the go, in process, blocked with its blocker's state in parentheses, external), a destination shown built when every item of it is archived; then the destinations under no atlas, the items not yet navigated, the ideas; each work item's next step offered under its lines, nothing offered after the page; read live, nothing written. |
 | one evaluated fact | Finding | One fact found at archiving (a concern, an unmet gate, a dependent) put to you as a question. |
 | how it was closed | Disposition | How an item was archived: shipped, withdrawn, superseded by another item, decided, or abandoned. |
 | an idea parked for later | Spark | One folder holding one idea file, never worked; nothing waits on it; its only exit is conversion on your word. |
