@@ -149,7 +149,7 @@ paths:
     - Work a project's law exempts is done as that law says; the agent names the law in one line of its reply.
 
 - **How register items arrive**
-  - Everything in the register is filed by a skill and by nothing else — never by hand, apart from a charter placed by hand (the bullet "Charters"), never by a sub-agent; each skill saves the source it was given verbatim beside what it writes, under a dated heading or as a `.source.md`.
+  - Everything in the register is filed by a skill and by nothing else — never by hand, apart from what this rule lets the Operator place, replace or move by hand, a charter among them, never by a sub-agent; each skill saves the source it was given verbatim beside what it writes, under a dated heading or as a `.source.md`.
   - Work items (a todo, a feature) are filed by four skills:
     - `/roadwork-ingest` — one item from the Operator's notes, or from a spark or a spark batch, the spark moved to its archive in the same act;
     - `/roadwork-nav-to-destination` — a destination's group of items from its requirements, its sanity todo last;
@@ -304,6 +304,8 @@ paths:
     - A document that cannot be read refuses the call, for the causes the atlas skill names.
     - With a charter there and no document, the skill reads it back whole and changes only what the Operator names.
     - A change runs on the Operator's invocation only.
+    - A plain instruction to change a charter is filed as work, as any other.
+    - That work's step for the change is the Operator's own call of `/roadwork-charter`, offered and never run by the build.
   - Status and refusals:
     - An atlas's charter is made or changed while the atlas is pending or active.
     - Under a suspended atlas the atlas call is refused, in the form "A refusal by status" states.

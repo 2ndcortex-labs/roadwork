@@ -113,7 +113,7 @@ It is saved as given: bytes unchanged, or an address's text as fetched.
 
 ## 5. Change — a charter there, no document
 
-A change runs on the Operator's invocation only. Words that say what should change, and name no skill and no trigger phrase, never run this skill on the agent's own initiative, and no work item's plan calls it as a step: the change itself is made by the Operator's own call of `/roadwork-charter` (the constitution's bullets "Charters" and "Steps and tools").
+A change runs on the Operator's invocation only. Words that say what should change, and name no skill and no trigger phrase, never run this skill on the agent's own initiative, and no work item's plan calls it as a step. Such words are an instruction to do work and are filed as a work item, as any other; that work's step for the change is the Operator's own call of `/roadwork-charter`, offered and never run by the build (the constitution's bullets "Charters" and "Steps and tools").
 
 1. Read the charter back whole and verbatim, as it stands, before any question.
 2. Then ask one question: what changes?
