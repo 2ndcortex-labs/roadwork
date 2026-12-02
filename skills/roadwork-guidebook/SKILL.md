@@ -1,6 +1,6 @@
 ---
 name: roadwork-guidebook
-description: Makes or updates a guidebook, a building block for architecture of one kind and scope, with the Operator; makes templates and converts guidebooks.
+description: Makes or updates a guidebook, a building block for architecture any destination may draw on, with the Operator; makes templates and converts guidebooks.
 when_to_use: Use when the user says /roadwork-guidebook, "new guidebook", "update the guidebook", "here is how we do things in general", "make a template", "convert this guidebook".
 argument-hint: "[<new-slug> <description> | <existing-slug> | [<new-slug>] template: <template-name> | template: new <name> <description> | convert <guidebook-slug> to template [<name>] | convert <guidebook-slug> for another project [<name>]]"
 ---
@@ -29,42 +29,48 @@ This skill is a tool beside the lifecycle: it runs on the Operator's invocation 
 Roadwork conventions: `roadwork-constitution.md`, its terms table and its
 glossary (the Guidebooks bullet).
 
-A guidebook is a building block for architecture, of one kind, with a
-scope. It is a standardized knowledge base: the standards that hold, the
-stack preferred and which architectures it fits, the vendors used, the
-judgements a person makes with them, the sources it rests on, and the
-items the Operator chose — for example hosts, MCPs, coding standards per
-language, SOPs and best practices.
+A guidebook is a building block for architecture. It is a standardized
+knowledge base: the standards that hold, the stack preferred and which
+architectures it fits, the vendors used, the judgements a person makes
+with them, the sources it rests on, and the items the Operator chose — for
+example hosts, MCPs, coding standards per language, SOPs and best
+practices.
+
+A guidebook is the roadwork folder's, and no atlas's or destination's: any
+destination may draw on any guidebook in `guidebooks/`, so guidance is
+written once and used across atlases.
 
 - **Where:** one file, `guidebooks/<guidebook-slug>.md`, in the register's
   `guidebooks/`.
-- **Kind and scope:** its header block states them; §4 gives the form.
-- **Kind `atlas`:** it reaches every destination under that atlas, and
-  their work items.
-- **Kind `destination`:** it reaches that one destination and its work
-  items.
+- **What it was written for:** its header block states it; §4 gives the
+  form. What a header names limits nothing.
+- **Kind `atlas`:** written for that one atlas.
+- **Kind `destination`:** written for that one destination.
+- **An empty kind:** both names empty; the guidebook names nothing.
 - **Kind `template`:** it is made to leave the project; it lives under
-  `guidebooks/outgoing/` and reaches nothing.
+  `guidebooks/outgoing/` and nothing draws on it.
 - **Any number** of guidebooks may name one destination or one atlas.
-- **Unscoped, made earlier:** a guidebook with no header block. It is
-  listed and drawn on as before, and reaches nothing by scope.
+- **No header, made earlier:** a guidebook with no header block names
+  nothing. It is listed, drawn on and read as it stands.
 
-Reach is computed from header blocks alone by
-`node <this skill>/scripts/guidebooks.mjs reach`; the later steps run it
-and read what it prints. `/roadwork-map` copies a guidebook's relevant
-parts into the map, citing a whole guidebook only when the whole applies.
-No skill enforces a guidebook. A retired guidebook moves to
-`guidebooks/archive/` by hand; there is no archive skill. A destination's
-guidebook stays when its destination is archived: no skill moves or
-retires it.
+A destination chooses the guidebooks it draws on at its Stack round and
+names them on its requirements file's `Guidebooks drawn on:` line.
+`node <this skill>/scripts/guidebooks.mjs drawn` prints them; the later
+steps run it and read what it prints. `/roadwork-map` copies a guidebook's
+relevant parts into the map, citing a whole guidebook only when the whole
+applies. No skill enforces a guidebook. A retired guidebook moves to
+`guidebooks/archive/` by hand; there is no archive skill. A guidebook
+whose named atlas or destination is archived stays listed and drawn on:
+no skill moves or retires it.
 
 Everything that leaves the project is written under
 `guidebooks/outgoing/<name>.md`, the name kebab-case and the Operator's:
 a template made here (§5c) and every converted result (§5d). The name is
 no guidebook's slug in `guidebooks/` or `guidebooks/archive/`, and no
 other outgoing file's. Nothing may draw on an outgoing file: no map,
-destination, work item or reach reads it. Placing it in the store or in
-another project is the Operator's act; this skill writes into neither.
+destination or work item reads it, and `drawn` never prints it. Placing it
+in the store or in another project is the Operator's act; this skill
+writes into neither.
 
 ## 1. Resolve the invocation
 
@@ -96,29 +102,6 @@ call included — that is in `guidebooks/` or `guidebooks/archive/`, or
 that `guidebooks/outgoing/` holds as `<slug>.md`, is refused in one line;
 nothing is written.
 
-**At an update, the atlas's status.** Before an update reads anything back,
-read the status of the atlas its header block reaches — the atlas its kind
-`atlas` names, or the atlas of the destination its kind `destination` names —
-as the constitution's bullet "Atlases" says. Under a suspended atlas no setup
-is done, for a guidebook of a destination under that atlas as for one of the
-atlas itself: the update is refused, nothing is written, and the reply reads:
-
-```
-Refused: the atlas <atlas-slug> is suspended; the guidebook <guidebook-slug> is not made or updated.
-```
-
-**O1** — Typing this shows the atlas's checklist, then activates it on your word:
-
-```
-/roadwork-atlas <atlas-slug> status active
-```
-
-An unscoped guidebook, a template, and a guidebook under a pending or an
-active atlas, or under no atlas, are updated as below; a new guidebook is tested at its scope
-answer (§3a). An update whose revisited header block names a new atlas, or a
-destination under one, has that atlas's status read as at the scope answer,
-and is refused the same way when that atlas is suspended.
-
 Where a name for an outgoing file is left out, propose one in the
 Operator's words and ask once. A name that is not kebab-case, that is a
 guidebook's slug in `guidebooks/` or `guidebooks/archive/`, or that
@@ -131,8 +114,9 @@ Run `node <this skill>/scripts/guidebooks.mjs list` and print its lines as
 they are:
 
 - `guidebooks: <n>`, then one line per guidebook: `<slug> — <title> —
-  atlas: <atlas-slug>`, `… — destination: <destination-slug>`, or
-  `… — unscoped`.
+  written for the atlas <slug>`, `… — written for the destination <slug>`,
+  or `<slug> — <title>` alone where it names nothing — an empty kind, or no
+  header. A header in no valid form ends `— not in form: run check`.
 - Where `guidebooks/outgoing/` holds any file: `outgoing: <n>`, then one
   line per file with its state — `template: no store set`,
   `template: in the store`, `template: not yet in the store`,
@@ -147,7 +131,8 @@ from the register:
   line reads none or is absent.
 - **Maps:** the count of maps in `maps/` — `maps/archive/` excluded —
   that draw on it: their **Guidebooks:** line names it. A map whose line
-  names it only as "(read by reach)" is not counted.
+  names it only under the mark "(drawn on by the destination)", or under
+  the earlier mark "(read by reach)", is not counted.
 
 No state beyond that: a guidebook is never done. With no guidebook — the
 empty case — the count line is followed by the offer to start one,
@@ -173,45 +158,29 @@ on the reading? Then the rounds of `/roadwork-intentify` §2, closed as
 asked whole each round, every question numbered with your recommendation,
 the facts found by you, never asked; the decisions the Operator's.
 
-### 3a. First, the kind and its scope
+### 3a. First, what it was written for
 
-The first round asks the kind and its scope, before anything else.
+The first round asks what the guidebook was written for, before anything
+else: one open atlas, one open destination, nothing, or a template. What
+it names limits nothing: any destination may draw on it.
 
-- **Kind:** `atlas`, `destination` or `template`. Recommend `atlas` only
-  where an open atlas exists, `destination` only where an open destination
-  exists.
-- **Scope of kind `atlas`:** one open atlas, a folder `atlases/<atlas-slug>/`
-  holding `atlas.md`.
-- **Scope of kind `destination`:** one open destination, a file
-  `destinations/<destination-slug>.prd.md`.
-- **Kind `template`:** no scope; the result is written as §5c, to
-  `guidebooks/outgoing/<new-slug>.md`, under that section's name rules.
+- **One open atlas:** kind `atlas`, naming a folder
+  `atlases/<atlas-slug>/` holding `atlas.md`. Recommend it only where an
+  open atlas exists.
+- **One open destination:** kind `destination`, naming a file
+  `destinations/<destination-slug>.prd.md`. Recommend it only where an
+  open destination exists.
+- **Nothing:** an empty kind, both names empty. Naming nothing is never
+  refused.
+- **A template:** kind `template`, no name; the result is written as §5c,
+  to `guidebooks/outgoing/<new-slug>.md`, under that section's name rules.
 
-If the Operator names a kind `destination` with no open destination of
-that slug, refuse it in one line, `no open destination <slug>`; nothing is
-written. If they name a kind `atlas` with no open atlas of that slug,
-refuse it the same way, `no open atlas <slug>`. The question stays open
-until they name an open one. No new guidebook is written without a kind
-and, for kind `atlas` or `destination`, its scope.
-
-**At the scope answer, the atlas's status.** The scope's atlas — the atlas
-named, or the atlas of the destination named — has its status read as the
-constitution's bullet "Atlases" says. Under a suspended atlas no setup is
-done, for a guidebook of a destination under that atlas as for one of the
-atlas itself: the guidebook is refused there, the interview stops, nothing
-is written, and the reply reads:
-
-```
-Refused: the atlas <atlas-slug> is suspended; the guidebook <guidebook-slug> is not made or updated.
-```
-
-**O1** — Typing this shows the atlas's checklist, then activates it on your word:
-
-```
-/roadwork-atlas <atlas-slug> status active
-```
-
-Under a pending or an active atlas, or under no atlas, the interview goes on.
+If the Operator names a destination with no open destination of that
+slug, refuse it in one line, `no open destination <slug>`; nothing is
+written. If they name an atlas with no open atlas of that slug, refuse it
+the same way, `no open atlas <slug>`. The question stays open until they
+name an open one, nothing, or a template. No new guidebook is written
+before this answer.
 
 ### 3b. Then, which items
 
@@ -262,7 +231,7 @@ this form and no other:
 
 ```
 ---
-kind: <atlas | destination | template>
+kind: <atlas | destination | template, or empty>
 atlas: "<atlas-slug, or empty>"
 destination: "<destination-slug, or empty>"
 ---
@@ -295,13 +264,17 @@ _Guidebook, made <date> by /roadwork-guidebook; open until retired._
 - <date>: made.
 ```
 
-The header block holds three keys, always present: `kind`, `atlas`,
-`destination`.
+The header block holds three keys, always present, empty allowed:
+`kind`, `atlas`, `destination`. What it names says what the guidebook was
+written for; it limits nothing.
 
 - **Kind `atlas`:** `atlas` names one open atlas; `destination` is empty.
 - **Kind `destination`:** `destination` names one open destination;
   `atlas` is empty.
-- **Kind `template`:** both are empty.
+- **An empty kind:** `atlas` and `destination` are both empty; the
+  guidebook names nothing.
+- **Kind `template`:** both are empty; written only under
+  `guidebooks/outgoing/`.
 
 The six existing parts keep their names, order and rules: `## Standards`,
 `## Stack`, `## Vendors`, `## Judgements`, `## Sources`, `## Changelog`.
@@ -331,15 +304,16 @@ confirm of that very draft, write it to its place.
 
 **An update** (`<existing-slug>`): it runs on the Operator's invocation or as a step of a work item's plan. Words that say what should change, and name no skill and no trigger phrase, are an instruction to do work: they are filed as a work item, never answered by running this skill on the agent's own initiative, because a change to a made thing is work by default (the constitution's bullets "How work enters" and "Steps and tools"). A skill's name or trigger phrase inside an instruction to change something does not invoke this skill: words invoke it only when they ask for the skill's own act, and in doubt the agent asks once. Read the file back whole.
 
-- **Unscoped, made earlier:** where the file has no header block, ask its
-  kind and scope first (§3a), then its items (§3b), once, in this update.
-  The guidebook is written with its header block.
-- **Scoped:** the header block is read back and may be revisited; kind
-  `template` is never written under `guidebooks/` — that is the
+- **No header, made earlier:** where the file has no header block, ask
+  once what it was written for, "nothing" always an answer (§3a), then its
+  items (§3b), in this update. The guidebook is written with its header
+  block.
+- **With a header:** the header block is read back and may be revisited;
+  kind `template` is never written under `guidebooks/` — that is the
   conversion of §5d.
-- **Archived scope:** a guidebook whose destination or atlas is archived
-  can still be updated, its scope unchanged; a new guidebook needs an open
-  one.
+- **An archived name:** a guidebook whose named destination or atlas is
+  archived can still be updated, its kind and names unchanged; a new name
+  needs an open one.
 - **What changes:** ask what changes and interview only that.
 - **Architectures:** the line and the Stack section are read back and may
   be revisited; where the line is absent — read as none until then — ask
@@ -359,9 +333,9 @@ When the Operator pastes a document or names a path — a standards page, a
 vendor list, a stack note, a page of what has been learned — save it
 first, verbatim, as `guidebooks/<guidebook-slug>.source.md` in the owning
 home (a header line above it: `_Source of <guidebook-slug>, received <date>; verbatim._`).
-Then the interview of §3, shortened to what the source leaves open. The
-kind and its scope are asked first, as for any new guidebook, then which
-items. Read back your reading of the source into the covering paragraph,
+Then the interview of §3, shortened to what the source leaves open. What
+the guidebook was written for is asked first, as for any new guidebook,
+then which items. Read back your reading of the source into the covering paragraph,
 the Architectures line — asked of the Operator where the document does
 not state it — the item parts and the sections, ask the two questions,
 then only the rounds the gaps need. The guidebook is written as §4; its
@@ -394,8 +368,8 @@ and writes nothing else. Then, by its exit code:
   or a document handed over — and stop. A store that cannot be read never
   blocks a guidebook.
 - **0**: hold the interview of §5 on the copy, exactly as for a document
-  handed over: it asks the kind and its scope first, like any new
-  guidebook, then which items. Then write the guidebook as §4.
+  handed over: it asks first what the guidebook was written for, like any
+  new guidebook, then which items. Then write the guidebook as §4.
 
 The guidebook made from a copy carries its own header block, the one its
 interview decided, never the template's. It starts its own changelog —
@@ -403,7 +377,7 @@ the template's stays in the source file — and its first line reads
 `- <date>: made from the template <template-name> of the store <value>.`
 
 Once made, the guidebook is the project's own: no skill compares it with
-its template again, and a later change to the template never reaches it.
+its template again, and a later change to the template never changes it.
 
 ## 5c. A template from scratch
 
@@ -414,8 +388,8 @@ rules of §1.
 
 The acts, in this order:
 
-1. **Draft:** the guidebook in the form of §4, kind `template`, both scope
-   keys empty, held in a file under the system's temporary folder, never
+1. **Draft:** the guidebook in the form of §4, kind `template`, both names
+   empty, held in a file under the system's temporary folder, never
    inside the project. Run
    `guidebooks.mjs check <draft> --as guidebooks/outgoing/<name>.md` and
    mend the draft until it prints `OK check`.
@@ -429,15 +403,14 @@ The acts, in this order:
 Two conversions, each from a guidebook of this project:
 
 - **`convert <slug> to template [<name>]`:** the result is kind
-  `template`, both scope keys empty.
-- **`convert <slug> for another project [<name>]`:** the Operator names
-  the kind, `atlas` or `destination`, and that project's atlas or
-  destination. The result names that one scope key, the other empty; the
-  scope is not looked up, as it is another project's.
+  `template`, both names empty.
+- **`convert <slug> for another project [<name>]`:** it asks no kind and
+  no scope. The result's header has an empty kind and both names empty:
+  it names nothing, and the bare call lists it as `for another project`.
 
 The Operator may call either conversion on any guidebook of the project,
-at any time — scoped or unscoped, of any kind. The conversion for another
-project is never offered unasked.
+at any time — with a header or with none, whatever it was written for.
+The conversion for another project is never offered unasked.
 
 What a conversion takes out:
 
@@ -462,8 +435,7 @@ The acts, in this order:
    `guidebooks.mjs check <draft> --as guidebooks/outgoing/<name>.md` and
    mend the draft until it prints `OK check`.
 2. **Scan:** run `node <this skill>/scripts/guidebooks.mjs scan <draft>`.
-   It skips the draft's header block, so the scope named there is never
-   listed. It prints `OK scan` (exit 0) where no line after the block
+   It skips the draft's header block, so a name there is never listed. It prints `OK scan` (exit 0) where no line after the block
    holds a name or value of this project. Otherwise it prints one line per such line,
    `<line number>: <what matched> — <the line>` (exit 1).
 3. **Show:** print the result whole and verbatim, then the scan's lines as
@@ -489,7 +461,7 @@ this skill never writes to it during a conversion.
 ## 6. Save and hand back
 
 Save in the register. Reply with: the file's path (and the source's, if
-any); its title; its kind and scope; the crossings found; then the file
+any); its title; what it was written for; the crossings found; then the file
 printed whole and verbatim, before the offers.
 
 For a file under `guidebooks/outgoing/`, say where it is, and that placing

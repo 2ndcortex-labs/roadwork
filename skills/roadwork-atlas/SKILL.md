@@ -308,7 +308,7 @@ Then the listing offer, **O<n+1>** — "Typing this lists the destinations; upda
 /roadwork-destination
 ```
 
-Then one line with one box, **O<n+2>**: guidebooks for this atlas may be made before its destinations; nothing waits on it — "Guidebooks for this atlas may be made before its destinations; nothing waits on it. Typing this makes one with you, its kind and scope asked first:":
+Then one line with one box, **O<n+2>**: guidebooks for this atlas may be made before its destinations; nothing waits on it — "Guidebooks for this atlas may be made before its destinations; nothing waits on it. Typing this makes one with you:":
 
 ```
 /roadwork-guidebook <guidebook-slug> <description>
