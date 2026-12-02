@@ -236,7 +236,7 @@ paths:
   - Where a status is read from:
     - From a work item: its Destination line, then that destination's `atlas` key, then the open atlas's record.
     - From a cohortmeister, which has no Destination line of its own: its members' Destination line.
-    - From a destination, a map or a guidebook: the `atlas` key it carries, or its destination's.
+    - From a destination or a map: the `atlas` key it carries, or its destination's.
     - A status is read for an open atlas only; a key naming no open atlas counts as under no atlas.
     - A retired atlas keeps its status line in `atlases/archive/`; retiring it ends what its status refuses.
   - How a status is read:
@@ -260,13 +260,14 @@ paths:
     - A work item in process runs on to its archive under every status: the make continues it, the archive skill archives it.
     - The interview, the spec skill and the sanity check act on filed work items under every status.
   - Setup:
-    - Setup is the atlas's core documents, its charter, its guidebooks, and its destinations and their maps.
+    - Setup is the atlas's core documents, its charter, and its destinations and their maps.
     - Under a pending atlas, setup goes on: the four maker skills act as they do under an active one.
     - Under a suspended atlas no setup is done, by hand included.
     - Under a suspended atlas the atlas skill refuses its slug call and its scope call.
-    - Under it no skill makes or updates a destination, a map, or a guidebook of the atlas or its destinations.
+    - Under it no skill makes or updates a destination or a map of the atlas or its destinations.
     - No skill can refuse a file placed by hand; for a document or a charter, the sentence on setup by hand is all.
     - The bare calls list and write nothing; no status refuses one.
+  - No status touches a guidebook: one is made or updated under every status.
   - A refusal by status:
     - A refusal by status writes nothing and names the atlas, its status and the call that would change it.
     - Its first line: `Refused: the atlas <atlas-slug> is <status>; <what is not started>.`, the clause each refusing skill's own.
@@ -278,7 +279,7 @@ paths:
   - Its product requirements document, `destinations/<destination-slug>.prd.md`, written from the intent.
   - Both are made by `/roadwork-destination`.
   - Bare, `/roadwork-destination` lists the destinations with their navigation state.
-  - `<new-slug> <description>`: an interview in `/roadwork-intentify`'s pattern, writing the intent and then the fixed form — a frontmatter block with `bucket-list-priority`, 1–10, 10 the highest, and `atlas`; the destination, a Stack section (the architecture read, the guidebooks read by reach, the guidebooks drawn on, the changes to their stacks), numbered requirements, Out, Success.
+  - `<new-slug> <description>`: an interview in `/roadwork-intentify`'s pattern, writing the intent and then the fixed form — a frontmatter block with `bucket-list-priority`, 1–10, 10 the highest, and `atlas`; the destination, a Stack section (the architecture read, the guidebooks read, the guidebooks drawn on, the changes to their stacks), numbered requirements, Out, Success.
   - `<existing-slug>`: an update of both files — the intent revisited, a destination without one gaining it — with a dated changelog line.
   - A pasted document or path: saved verbatim as `destinations/<destination-slug>.source.md`, then interviewed.
   - `/roadwork-nav-to-destination <destination-slug>` (a slug only; anything else refused) turns it into a group.
@@ -308,37 +309,73 @@ paths:
 
 - **Guidebooks.**
   - A guidebook is a building block for architecture: one `guidebooks/<guidebook-slug>.md`, in the fixed form `/roadwork-guidebook` writes.
-  - Kind and scope:
+  - A guidebook belongs to the roadwork folder, and to no atlas or destination.
+  - Any destination may draw on any guidebook in `guidebooks/`; no atlas, destination or header limits the choice.
+  - So guidance is written once and used across atlases, never copied per atlas.
+  - What it was written for:
     - It opens with a header block of three keys, always present, empty allowed: `kind`, `atlas`, `destination`.
-    - `kind` is `atlas`, `destination` or `template`.
-    - Kind `atlas` names one open atlas and leaves `destination` empty; kind `destination` names one open destination and leaves `atlas` empty.
+    - `kind` is `atlas`, `destination`, `template`, or empty.
+    - Kind `atlas` names one atlas and leaves `destination` empty; kind `destination` names one destination and leaves `atlas` empty.
+    - An empty kind leaves both names empty: the guidebook names nothing.
     - Kind `template` leaves both empty and is written only under `guidebooks/outgoing/`.
-    - A new guidebook naming no open atlas or destination is refused in one line; only an update that keeps its kind and scope unchanged may name an archived one.
+    - The atlas or destination a header names says what the guidebook was written for; it limits nothing.
     - Any number of guidebooks may name one destination or one atlas.
-    - A guidebook with no header block is unscoped, made earlier: listed and drawn on as before, reaching nothing by scope; its next update asks its kind and scope, then its items, once.
+  - A new guidebook and an update:
+    - A new guidebook may name nothing, one open atlas or one open destination; naming nothing is never refused.
+    - A new guidebook naming an atlas or a destination that is not open is refused in one line.
+    - An update the Operator starts on a guidebook with no header asks once what it was written for, then its items.
+    - "Nothing" is always an answer to that question.
+    - An update that keeps a guidebook's kind and names may keep an archived atlas or destination.
+  - Guidebooks made before:
+    - Every existing guidebook is valid as it stands and reads as the folder's, with a header or with none.
+    - A guidebook with no header names nothing: it is listed, drawn on and read as it stands.
+    - No skill, script or step rewrites an existing guidebook, or asks its owner to update one.
+    - A guidebook whose named atlas or destination is archived stays listed and drawn on.
   - Item parts:
-    - The interview asks the kind and scope first, then which items: hosts, MCPs, coding standards per language, SOPs, best practices, and any the Operator adds.
+    - The interview asks first what the guidebook was written for, then which items: hosts, MCPs, coding standards per language, SOPs, best practices, and any the Operator adds.
     - Each chosen item is one `## ` part, standing between `## Judgements` and `## Sources`; an unchosen item leaves no heading.
   - The outgoing folder:
     - `guidebooks/outgoing/<name>.md` holds a template made in the project and every converted result; the name is kebab-case, the Operator's, and no guidebook's slug.
-    - Two conversions: to a template; for another project, whose kind and scope the Operator names.
+    - Two conversions: to a template; for another project, which asks no kind and no scope and whose result names nothing.
     - A conversion takes out the destination's name, the project's paths and names (archived ones included), and instance-only values; the guidebook converted from stays byte-equal.
     - Nothing else changes but the header block, the changelog, which starts anew, and the status line's date.
-    - Nothing reaches or draws on an outgoing file.
+    - Nothing reads or draws on an outgoing file.
     - The Operator places what is in it, in the store or in another project; no skill writes into either.
-  - Reach:
-    - A destination is reached by its atlas's guidebooks and its own; a work item under a destination, by what reaches that destination.
-    - Reach is computed from header blocks alone by `node <guidebook skill>/scripts/guidebooks.mjs reach`; no list records it.
-    - The steps that read: `/roadwork-destination` before its Stack round, `/roadwork-nav-to-destination` before it decomposes, `/roadwork-map` before its first round, `/roadwork-intentify` before the read-back, `/roadwork-specplan` at its gathering.
-    - Where each names what it read: a `Guidebooks read:` line in the requirements file's Stack section, on the sanity todo, in the spec's header and in the plan's Stack section; the map's and the item file's **Guidebooks:** lines.
-    - A work item under no destination reads a guidebook only where the Operator names one at the interview's read-back; with no guidebook in the project, the question is not asked.
-    - Coding standards in two places: where `standards-folders` is set and a guidebook read has a coding-standards part, the interview and the spec read both as guidance.
+  - The destination's choice:
+    - The destination's Stack round lists every guidebook in `guidebooks/`, never a file under `guidebooks/outgoing/` or `guidebooks/archive/`.
+    - The mark `written for this` stands on a guidebook naming this destination or its atlas.
+    - The mark `fits` stands where the session agent reads the Architectures line as fitting the architecture read.
+    - A marked guidebook is recommended; a mark never limits the choice.
+    - Before the round the marked guidebooks are read whole; a chosen one not yet read is read when chosen.
+    - The Operator chooses any number of the listed guidebooks, or answers "none".
+    - The Operator may name another on their word: an archived one by its slug, one not yet made by its name.
+  - What each step reads:
+    - The reading steps: `/roadwork-nav-to-destination` before it decomposes, `/roadwork-map` before its first round, `/roadwork-intentify` before the read-back, `/roadwork-specplan` at its gathering.
+    - Each reads the guidebooks its destination draws on: those its requirements file's `Guidebooks drawn on:` line names.
+    - `node <guidebook skill>/scripts/guidebooks.mjs drawn` prints them; the names come from the requirements file alone.
+    - For a work item, the script finds the destination on the item file's Destination line.
+    - A named guidebook with no file in `guidebooks/` prints `no such guidebook`; the step says so in one line and goes on.
+    - One found only in `guidebooks/archive/` prints `archived`; the step says so in one line and does not read it.
+    - Where the requirements file names none, or has no Stack section, the step reads none, and nothing is blocked.
+  - What each step writes:
+    - The requirements file's Stack section keeps three lines: `Guidebooks read:`, `Guidebooks drawn on:` and the changes to their stacks.
+    - Its `Guidebooks read:` line names the guidebooks read whole at the Stack round.
+    - The sanity todo, the spec's header and the plan's Stack section each carry a `Guidebooks read:` line.
+    - The map and the item file each carry a **Guidebooks:** line naming what was read.
+    - On the map's line, the mark "(drawn on by the destination)" follows a guidebook the destination draws on and the map does not.
+    - An earlier map's mark "(read by reach)" is read as "(drawn on by the destination)"; no map is rewritten.
+  - A work item under no destination:
+    - It reads a guidebook only where the Operator names one at the interview's read-back; any guidebook may be named.
+    - With no guidebook in the project, the question is not asked.
+  - Coding standards in two places:
+    - Where `standards-folders` is set and a guidebook read has a coding-standards part, the interview and the spec read both as guidance.
     - A seeming difference between them is put to the Operator; the ruling is a dated `**Standards ruling (<date>, the Operator):**` line on the item file, for that item alone, and neither source is changed.
   - Nothing enforces a guidebook:
     - A step that departs from a guidebook it read says so in one line, with its reason; no gate, script or skill blocks on one.
-    - No step blocks, refuses or warns because no guidebook exists or none reaches.
-    - Making one early is optional: a destination's before it is navigated, an atlas's before its destinations, a template even before an atlas.
-    - A retired guidebook moves to `guidebooks/archive/` by hand; a destination's guidebook stays when its destination is archived.
+    - No step blocks, refuses or warns because no guidebook exists or none is drawn on.
+    - Drawing on a guidebook written for another atlas is no departure: no reason and no line is asked.
+    - Making one early is optional: a guidebook is made whenever guidance is settled.
+    - A retired guidebook moves to `guidebooks/archive/` by hand.
   
 - **Naming.**
   - Every roadwork register skill's name begins with `roadwork`: `roadwork-ingest`, `roadwork-spark`, `roadwork-destination`, `roadwork-nav-to-destination`, `roadwork-help`, `roadwork-map`, `roadwork-navsanity`, `roadwork-intentify`, `roadwork-specplan`, `roadwork-verify-and-archive`, `roadwork-tasksplit`, `roadwork-subagentifygroup`, `roadwork-atlas`, `roadwork-intent-insights`, `roadwork-audit`, `roadwork-config`, `roadwork-guidebook`, `roadwork-inventory`.
@@ -654,7 +691,7 @@ To archive the item:
 | a vision | `vision.md` | One of the atlas's three required documents, yours verbatim; the atlas's description is derived from it and marked so. |
 | an architecture | `architecture.md` | One of the atlas's three required documents, yours verbatim; the skill reads it as given. |
 | a charter | `charter.md` | The atlas's terms, yours verbatim, optional; what it usually covers: what is out, when it ends, how success is seen, who decides, how its destinations rank, standing constraints, the parties, the change rule. Read by the atlas skill, the destination skill and the spec skill, and by the navigation where it reads further up; added to an existing atlas by hand; enforced by nothing. |
-| a guidebook | Guidebook | A building block for architecture: a standardized knowledge base broad in application, one file in `guidebooks/`, a template's in `guidebooks/outgoing/`. Its header states its kind — atlas, destination or template — and its scope, the atlas or destination it names; one made earlier without the header is unscoped. Its parts: standards, stack, vendors, judgements, sources, an Architectures line saying which architectures its stack fits, or none, and the item parts you chose — hosts, MCPs, coding standards per language, SOPs, best practices, or your own. The later steps read the guidebooks that reach their work; a map copies the parts it needs. |
+| a guidebook | Guidebook | A building block for architecture: a standardized knowledge base broad in application, one file in `guidebooks/`, a template's in `guidebooks/outgoing/`. It belongs to the roadwork folder, and any destination may draw on any. Its header states its kind — atlas, destination, template or empty — and the atlas or destination it was written for, which limits nothing; one with an empty kind, or made earlier without the header, names nothing. Its parts: standards, stack, vendors, judgements, sources, an Architectures line saying which architectures its stack fits, or none, and the item parts you chose — hosts, MCPs, coding standards per language, SOPs, best practices, or your own. The later steps read the guidebooks their destination draws on; a map copies the parts it needs. |
 | a guidebook template | Guidebook template | A guidebook kept in an organization's store for many projects to start from, one `.md` file in the guidebook's form, with or without a header; the settings key `guidebook-templates` names the store; the guidebook skill copies one into your project and adapts it with you, and the copy is then yours, never tied to its template. A template may also be made in your project, from scratch or converted from a guidebook; it waits in `guidebooks/outgoing/`, drawn on by nothing, until you place it in the store. |
 | a stack | Stack | What a destination is built on: environment, framework, tooling, assets and services; chosen per destination from the guidebooks, carried by the requirements file, the map, the spec and the plan. |
 | the group's check item | Sanity todo | The todo created last for a group, holding the group list; nothing in the group starts until you say the group is right. |
@@ -718,9 +755,9 @@ To archive the item:
 - **Override** — the Operator's explicit words setting the default aside, never inferred; a short, urgent or small-looking instruction is not one; it holds for the one piece of work named unless their words say otherwise; the agent says so in one line, except for the Operator's own invocation of a tool; where work is wholly not done in Roadwork, nothing about the work is recorded in the register — no work item, no line, no record of the override; an override may reach a file of the register, the change then made as the Operator says; a step skipped on an existing work item is recorded by the item file's dated `**Step skipped**` line; the Operator's own invocation of a tool is an override in itself.
 - **Tool** — a skill beside the lifecycle, not a step: `/roadwork-map`, `/roadwork-guidebook`, `/roadwork-audit`, `/roadwork-config`, `/roadwork-inventory`, `/roadwork-help`, `/roadwork-intent-insights`, `/roadwork-spark`; it runs on the Operator's invocation or as a step of a work item's plan; an agent never picks one as the way to do work it was asked for — the bullet "Steps and tools".
 - **PRD** — a product requirements document, `destinations/<destination-slug>.prd.md`, made by `/roadwork-destination` and the source of a group of items made by `/roadwork-nav-to-destination`; cited by path in every derived item.
-- **Destination** — two files beside each other in `destinations/`: `<destination-slug>.intent.md`, what is wanted and why in the Operator's words, in the item intent's form, interviewed and written first; and `<destination-slug>.prd.md`, written from it, in a fixed form (a frontmatter block with `bucket-list-priority`, 1–10, 10 the highest, and `atlas`; the destination, a Stack section — the architecture read, the guidebooks read by reach, the guidebooks drawn on, the changes to their stacks — numbered requirements, Out, Success); its slug categorises the register's items — one destination per item, the group's, written on the item by `/roadwork-nav-to-destination`; both files archived to `destinations/archive/` by hand when built.
+- **Destination** — two files beside each other in `destinations/`: `<destination-slug>.intent.md`, what is wanted and why in the Operator's words, in the item intent's form, interviewed and written first; and `<destination-slug>.prd.md`, written from it, in a fixed form (a frontmatter block with `bucket-list-priority`, 1–10, 10 the highest, and `atlas`; the destination, a Stack section — the architecture read, the guidebooks read, the guidebooks drawn on, the changes to their stacks — numbered requirements, Out, Success); its slug categorises the register's items — one destination per item, the group's, written on the item by `/roadwork-nav-to-destination`; both files archived to `destinations/archive/` by hand when built.
 - **Map** — one `maps/<map-slug>.md`: a primitive of the way to a destination — before agents, process, tools, judgements, inputs — in a fixed form, made by `/roadwork-map`; named on an item by its **Map:** line, one per item, read by `/roadwork-intentify` and `/roadwork-specplan`; a pattern to follow or improve, enforced by nothing; retired to `maps/archive/` by hand.
-- **Guidebook** — one `guidebooks/<guidebook-slug>.md`, a building block for architecture, made by `/roadwork-guidebook` with the Operator; its header block states its kind and scope — `atlas` (reaching every destination of that atlas and their work items), `destination` (reaching that destination and its work items) or `template` (made to leave the project, under `guidebooks/outgoing/`, reaching nothing); its item parts stand between Judgements and Sources; read through `guidebooks.mjs reach` by the destination, the navigation, the map, the interview and the spec, enforced by nothing. When to make one: whenever guidance is settled — it may be made before a destination is navigated, an atlas's before its destinations, a template even before an atlas — always optional, nothing waiting on it.
+- **Guidebook** — one `guidebooks/<guidebook-slug>.md`, a building block for architecture, made by `/roadwork-guidebook` with the Operator; it belongs to the roadwork folder, and any destination may draw on any; its header block states its kind and what it was written for — `atlas` (one atlas named), `destination` (one destination named), empty (nothing named) or `template` (made to leave the project, under `guidebooks/outgoing/`, drawn on by nothing) — a description that limits nothing; its item parts stand between Judgements and Sources; chosen at the destination's Stack round, named on its `Guidebooks drawn on:` line, and read through `guidebooks.mjs drawn` by the navigation, the map, the interview and the spec, enforced by nothing. When to make one: whenever guidance is settled — it may be made before any destination draws on it, a template even before an atlas — always optional, nothing waiting on it.
 - **Sanity todo** — the todo `/roadwork-nav-to-destination` creates last, `todo/<destination-slug>-sanity`: the group list and the requirement↔item mapping both ways; blocks every other item in the group until the Operator says the group is right.
 - **Check types** — the six sanity checks `/roadwork-navsanity` runs over a group: completeness, provenance, shape, dependencies, order, scope.
 - **Run** — one pass of `/roadwork-navsanity` over a group: six checks, ten questions, the changes made; recorded as a dated section in the group's sanity todo.
