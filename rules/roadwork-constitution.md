@@ -233,18 +233,20 @@ paths:
     - A new atlas is written pending at its making, `**Status:** pending (set at making, <date>)`; the making never activates it.
     - An earlier atlas, one with no status line, reads as active wherever a status is read.
     - No skill writes a status line into an earlier atlas, except a status call that changes its status.
-  - How a status is read:
+  - Where a status is read from:
     - From a work item: its Destination line, then that destination's `atlas` key, then the open atlas's record.
+    - From a cohortmeister, which has no Destination line of its own: its members' Destination line.
     - From a destination, a map or a guidebook: the `atlas` key it carries, or its destination's.
+    - A status is read for an open atlas only; a key naming no open atlas counts as under no atlas.
+    - A retired atlas keeps its status line in `atlases/archive/`; retiring it ends what its status refuses.
+  - How a status is read:
     - The value is the text after `**Status:** ` up to the first ` (`, trimmed; the whole rest where no ` (` stands.
     - It matches `active`, `pending` or `suspended` in lower case only; of two status lines, the first counts.
     - A status line whose value is none of the three reads as pending; a skill reading it says so in one line.
-    - A status is read for an open atlas only; a key naming no open atlas counts as under no atlas.
-    - A retired atlas keeps its status line in `atlases/archive/`; retiring it ends what its status refuses.
   - The status call and the checklist:
     - `/roadwork-atlas <atlas-slug> status <active | pending | suspended>` changes the status; any change between the three is allowed, any time.
-    - The call is taken under every status, suspended included; a call for the current status writes nothing.
-    - A call for pending or suspended writes the status line in that call.
+    - The call is taken under every status, suspended included; a call for pending or suspended writes the line at once.
+    - A call for the current status writes nothing; an unreadable line is none, so a call for pending rewrites it.
     - A call for active shows the checklist before anything is written, from pending and from suspended alike.
     - The checklist's lines: core documents present, kind recorded, scoping answers recorded; each reads met or unmet; the set may gain more.
     - Then two boxes: `activate` writes active, whatever lines are unmet; `stop` writes nothing.
@@ -262,8 +264,7 @@ paths:
     - Under a pending atlas, setup goes on: the four maker skills act as they do under an active one.
     - Under a suspended atlas no setup is done, by hand included.
     - Under a suspended atlas the atlas skill refuses its slug call and its scope call.
-    - Under it the destination and map skills refuse to make or update a destination or a map under it.
-    - Under it the guidebook skill refuses to make or update a guidebook of that atlas, or of a destination under it.
+    - Under it the destination, map and guidebook skills refuse to make or update anything under it, its destinations' guidebooks included.
     - No skill can refuse a file placed by hand; for a document or a charter, the sentence on setup by hand is all.
     - The bare calls list and write nothing; no status refuses one.
   - A refusal by status:

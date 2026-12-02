@@ -36,7 +36,7 @@ A batch (`ref && ref`) is refused here: one atlas at a time.
 - **`<atlas-slug> status <active | pending | suspended>`**: the slug of an open atlas, then the word `status` and one of the three statuses — the word `status` is never read as a second slug; the status call of §4d.
 - **anything else** — a part without its name, a second slug, a part named twice: refused with one line saying what this skill takes; nothing written.
 
-**Under a suspended atlas.** The slug call and the scope call read the atlas's status as the constitution's bullet "Atlases" says (its part "How a status is read"). Under a suspended atlas each is refused, and nothing is written; the reply reads:
+**Under a suspended atlas.** The slug call and the scope call read the atlas's status as the constitution's bullet "Atlases" says (its parts "Where a status is read from" and "How a status is read"). Under a suspended atlas each is refused, and nothing is written; the reply reads:
 
 ```
 Refused: the atlas <atlas-slug> is suspended; the atlas's record is not changed.

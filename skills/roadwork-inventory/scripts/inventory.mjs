@@ -475,14 +475,17 @@ function selftest() {
     writeFileSync(join(dir, 'spec.md'), m.spec);
     writeFileSync(join(dir, 'plan.md'), 'Not yet scoped.\n');
   }
-  // Three open atlases: one whose record carries a kind holding " (" and a status line; one without a kind line or a
-  // status line (an earlier atlas); one whose status line holds a value outside the three. One retired atlas under
-  // atlases/archive/, named by a destination that must print under "No atlas".
+  // Five open atlases: one whose record carries a kind holding " (" and a status line; one without a kind line or a
+  // status line (an earlier atlas); one whose status line holds a value outside the three; one whose words hold " (";
+  // one with two status lines, the first counting. One retired atlas under atlases/archive/, named by a destination
+  // that must print under "No atlas".
   const record = (title, kindLine, statusLine = '') => `# Atlas: ${title}\n_Atlas, made 2026-01-01 by /roadwork-atlas; open until retired._\n\n**charter.md:** none given at creation\n${kindLine}${statusLine}\n_Description derived from vision.md by /roadwork-atlas, 2026-01-01; the Operator may rewrite it._\nThe ${title} is made up. Nothing else.\n`;
   for (const [slug, kindLine, statusLine] of [
     ['made-up-with-kind', '**Kind:** dock upkeep (spring) (the Operator, 2026-01-01)\n', '**Status:** suspended (the Operator, 2026-01-01: "/roadwork-atlas made-up-with-kind status suspended")\n'],
     ['made-up-without-kind', '', ''],
     ['made-up-unreadable', '**Kind:** audit (the Operator, 2026-01-01)\n', '**Status:** paused (the Operator, 2026-01-01: "hold it")\n'],
+    ['made-up-words-with-paren', '', '**Status:** active (the Operator, 2026-01-01: "x (y)")\n'],
+    ['made-up-two-lines', '', '**Status:** suspended (the Operator, 2026-01-01: "first")\n**Status:** active (the Operator, 2026-01-01: "second")\n'],
     ['archive/made-up-retired', '', '**Status:** suspended (the Operator, 2026-01-01: "/roadwork-atlas made-up-retired status suspended")\n'],
   ]) {
     mkdirSync(join(reg, 'atlases', slug), { recursive: true });
@@ -508,11 +511,14 @@ function selftest() {
   const atlasAt = (slug) => lines.indexOf(`## Atlas: ${slug}`);
   const w = atlasAt('made-up-with-kind'), wo = atlasAt('made-up-without-kind');
   ok(w >= 0 && lines[w + 1] === '_The made-up-with-kind is made up._' && lines[w + 2] === 'kind: dock upkeep (spring)', 'A7: an atlas whose record carries a kind prints `kind: <kind>` whole directly under its description');
-  ok(wo >= 0 && lines[wo + 1] === '_The made-up-without-kind is made up._' && lines[wo + 2] === 'status: active', 'A8: an atlas without a kind prints no kind line');
+  ok(wo >= 0 && lines[wo + 1] === '_The made-up-without-kind is made up._' && !lines[wo + 2].startsWith('kind: '), 'A8: an atlas without a kind prints no kind line');
   ok(w >= 0 && lines[w + 3] === 'status: suspended' && lines[w + 4] === '', 'A9: an atlas with a status line prints `status: <status>` directly under its kind line');
-  ok(wo >= 0 && lines[wo + 3] === '', 'A10: an atlas without a status line, an earlier atlas, prints `status: active` directly under its description');
+  ok(wo >= 0 && lines[wo + 2] === 'status: active' && lines[wo + 3] === '', 'A10: an atlas without a status line, an earlier atlas, prints `status: active` directly under its description');
   const u = atlasAt('made-up-unreadable');
   ok(u >= 0 && lines[u + 2] === 'kind: audit' && lines[u + 3] === 'status: pending (status line unreadable)', 'A11: a status line whose value is outside the three prints `status: pending (status line unreadable)`');
+  const p = atlasAt('made-up-words-with-paren'), t = atlasAt('made-up-two-lines');
+  ok(p >= 0 && lines[p + 2] === 'status: active', 'A13: a status line whose quoted words hold " (" reads its value up to the first " (": `status: active`');
+  ok(t >= 0 && lines[t + 2] === 'status: suspended', 'A14: of two status lines the first counts: `status: suspended`');
   const noAtlas = lines.indexOf('## No atlas');
   ok(atlasAt('made-up-retired') < 0 && noAtlas >= 0 && lines.indexOf('### made-up-under-retired — made up under a retired atlas') > noAtlas, 'A12: a retired atlas in atlases/archive/ prints no heading, and a destination naming it prints under "No atlas"');
   ok(lines.includes('6 open work items · 1 await interview · 2 intent accepted · 2 await the go · 0 in process · 1 blocked · 0 external · 0 gated'), 'A6: the counts line matches those states');

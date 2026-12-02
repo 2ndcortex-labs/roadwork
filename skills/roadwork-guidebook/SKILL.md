@@ -115,7 +115,9 @@ Refused: the atlas <atlas-slug> is suspended; the guidebook <guidebook-slug> is 
 
 An unscoped guidebook, a template, and a guidebook under a pending or an
 active atlas, or under no atlas, are updated as below; a new guidebook is tested at its scope
-answer (§3a).
+answer (§3a). An update whose revisited header block names a new atlas, or a
+destination under one, has that atlas's status read as at the scope answer,
+and is refused the same way when that atlas is suspended.
 
 Where a name for an outgoing file is left out, propose one in the
 Operator's words and ask once. A name that is not kebab-case, that is a

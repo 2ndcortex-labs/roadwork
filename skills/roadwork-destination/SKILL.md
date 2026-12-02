@@ -69,6 +69,9 @@ Refused: the atlas <atlas-slug> is suspended; the destination <destination-slug>
 
 Under a pending or an active atlas, or under no atlas, the update proceeds;
 a new destination's atlas is tested at its **Atlas** answer (§3).
+An update that sets or changes the `atlas` key to a new atlas has that
+atlas's status read as at the **Atlas** answer, and is refused the same way
+when that atlas is suspended.
 
 ## 2. The bare call — the destinations
 
