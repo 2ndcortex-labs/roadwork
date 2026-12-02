@@ -28,7 +28,7 @@ This skill is a tool beside the lifecycle and a maker skill: it runs on the Oper
 
 Roadwork conventions: `roadwork-constitution.md`, its terms table and its glossary (the Charters bullet, the single home of the rules this skill follows). A charter is the terms work is held to, in the Operator's words, at two levels: the roadwork folder's, `charter.md` at the roadwork folder's root, and an atlas's, `atlases/<atlas-slug>/charter.md`, which states only what differs from the folder's. This skill makes one by interview, receives one from a document, or changes one. It writes the charter file and nothing else: never an atlas's `atlas.md`, whose charter source line stays the making's record. A charter placed or replaced by hand stays valid, and this skill reads it as it stands.
 
-The eight parts, in this order: what is out; when it ends; how success is seen; who decides; how destinations rank; standing constraints; the parties; the change rule.
+The nine parts, in this order: scope, what is in and what is out; when it ends; how success is seen; who decides; how destinations rank; standing constraints; the parties; the change rule; purpose.
 
 ## 1. Resolve the invocation
 
@@ -77,17 +77,35 @@ The interview runs in `/roadwork-destination`'s pattern: a read-back, then round
    - For the folder: the open atlases' documents and charters.
    - For an atlas: the skill reads the folder's charter first, then the atlas's three documents.
 2. Read back what was read, by path, with your reading of it marked as yours. Ask the two questions: anything to add? any comments on the reading?
-3. The first round asks the eight parts, one question each, in their order, in `/roadwork-intentify`'s round form (its "Format each round").
+3. The first round asks the nine parts, in their order, in `/roadwork-intentify`'s round form (its "Format each round").
+   - Scope is two questions: what is in, then what is out.
+   - Each other part is one question, the purpose last, after the change rule.
    - Each question carries one recommendation, drawn from what step 1 read.
    - Where nothing read bears on a part, the recommendation reads "leave out".
    - "nothing" is an answer and leaves the part out.
+   - "nothing" to one half of scope leaves that half out; "nothing" to both halves leaves scope out.
+   - The purpose question recommends "leave out" where the vision and the intent step 1 read already state the purpose.
+   - Whether they state it is the session agent's reading, by meaning; in doubt, the recommendation says so.
+   - "leave out" or "nothing" to the purpose writes none.
 4. For an atlas, each question asks whether the atlas differs from the folder's charter on that part, quoting what the folder's charter says there. Only what differs is asked and written: "no difference" leaves the part out.
+   - Each half of scope, and the purpose, is asked the same way; "no difference" leaves it out.
    - Where the folder holds no charter, say so in one line and ask each part in full.
+   - Where the folder's charter lacks the part, or the half, say so in one line and ask it in full.
+   - Find the folder's passage on a part or a half by meaning, whatever its charter's form.
 5. Close each round as `/roadwork-intentify` closes an ordinary round. A further round asks only what an answer left open.
-6. Stop when nothing is left open. Write the draft from the Operator's answers:
-   - one heading per part answered, `## <the part's name>`, its first letter capital (`## What is out`);
-   - under it, the Operator's words, exactly as answered;
-   - a part left out has no heading.
+6. Stop when nothing is left open. Where the purpose answered differs from a vision or an intent step 1 read, say one line before the draft:
+
+   ```
+   The purpose differs from `<the document's path>`: `<the difference, in a clause>`; the `<vision | intent>` holds.
+   ```
+
+   - Nothing is refused: the Operator decides, and the draft carries the purpose as answered.
+
+   Write the draft from the Operator's answers:
+   - one heading per part answered, `## <the part's name>`, its first letter capital (`## Scope`); `## Scope` first, `## Purpose` last;
+   - under `## Scope`, each half answered under its own heading, `### What is in`, then `### What is out`, and nothing else;
+   - under every other heading, the Operator's words, exactly as answered;
+   - a part or a half left out has no heading.
 7. Print the draft whole and verbatim. Then one sentence and `confirm` in its own block, and one sentence and `charter except:` in its own block:
 
 ```
