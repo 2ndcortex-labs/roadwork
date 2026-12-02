@@ -377,7 +377,7 @@ the template's stays in the source file — and its first line reads
 `- <date>: made from the template <template-name> of the store <value>.`
 
 Once made, the guidebook is the project's own: no skill compares it with
-its template again, and a later change to the template never reaches it.
+its template again, and a later change to the template never changes it.
 
 ## 5c. A template from scratch
 

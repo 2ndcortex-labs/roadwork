@@ -149,7 +149,7 @@ Changes of this map: <the map's own extensions or modifications; a guidebook add
 
 (The copied Stack sections and the first Changes line are separated by one blank line; the two Changes lines are adjacent; where the map's own stack stands in the copies' place it is a list, then one blank line, then the two lines.)
 
-The **Guidebooks:** line names every guidebook the destination draws on with every guidebook this map draws on — "(whole)" after
+The **Guidebooks:** line names every guidebook read: every guidebook this map draws on, and every one the destination draws on that was read — "(whole)" after
 one included by reference, which is done only when the entire guidebook
 is relevant; "(drawn on by the destination)" after one the destination draws on and this map does not — and reads `none` when none.
 An earlier map's mark "(read by reach)" is read as "(drawn on by the destination)"; no map is rewritten.

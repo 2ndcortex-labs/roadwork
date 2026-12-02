@@ -261,7 +261,7 @@ paths:
     - The interview, the spec skill and the sanity check act on filed work items under every status.
   - Setup:
     - Setup is the atlas's core documents, its charter, and its destinations and their maps.
-    - Under a pending atlas, setup goes on: the four maker skills act as they do under an active one.
+    - Under a pending atlas, setup goes on: the maker skills of setup act as they do under an active one.
     - Under a suspended atlas no setup is done, by hand included.
     - Under a suspended atlas the atlas skill refuses its slug call and its scope call.
     - Under it no skill makes or updates a destination or a map of the atlas or its destinations.
@@ -339,7 +339,7 @@ paths:
     - Two conversions: to a template; for another project, which asks no kind and no scope and whose result names nothing.
     - A conversion takes out the destination's name, the project's paths and names (archived ones included), and instance-only values; the guidebook converted from stays byte-equal.
     - Nothing else changes but the header block, the changelog, which starts anew, and the status line's date.
-    - Nothing reads or draws on an outgoing file.
+    - No step reads or draws on an outgoing file.
     - The Operator places what is in it, in the store or in another project; no skill writes into either.
   - The destination's choice:
     - The destination's Stack round lists every guidebook in `guidebooks/`, never a file under `guidebooks/outgoing/` or `guidebooks/archive/`.
@@ -351,6 +351,7 @@ paths:
     - The Operator may name another on their word: an archived one by its slug, one not yet made by its name.
   - What each step reads:
     - The reading steps: `/roadwork-nav-to-destination` before it decomposes, `/roadwork-map` before its first round, `/roadwork-intentify` before the read-back, `/roadwork-specplan` at its gathering.
+    - `/roadwork-destination` reads them too, at every update, whether or not its Stack round is held.
     - Each reads the guidebooks its destination draws on: those its requirements file's `Guidebooks drawn on:` line names.
     - `node <guidebook skill>/scripts/guidebooks.mjs drawn` prints them; the names come from the requirements file alone.
     - For a work item, the script finds the destination on the item file's Destination line.
