@@ -2,7 +2,7 @@
 name: roadwork-atlas
 description: Makes one atlas from the Operator's vision, intent and architecture, and their charter where given, the highest-order thing above a destination; validates its core documents, and makes one by interview when asked.
 when_to_use: Use when the user says /roadwork-atlas, "new atlas", "here are the vision, the intent and the architecture", "validate the atlas", "interview the vision".
-argument-hint: "[<atlas-slug> <vision> <intent> <architecture> [<charter>] | <atlas-slug> scope | <atlas-slug> status <active | pending | suspended> | <atlas-slug> validate | <atlas-slug> interview <vision | intent | architecture> [passage: <words naming it>]]"
+argument-hint: "[<atlas-slug> <vision> <intent> <architecture> [<charter>] | <atlas-slug> scope | <atlas-slug> status <active | pending | suspended> | <atlas-slug> validate | <atlas-slug> interview <vision | intent | architecture> [passage: <words naming it>] | <atlas-slug> guidebooks <skip | guidebook-slug …>]"
 ---
 ## Prerequisites
 
@@ -23,7 +23,7 @@ Before any sub-agent is dispatched, every `subagent-<type>` value this run may u
 
 # roadwork-atlas — an atlas, ingested from the Operator's three documents and their charter where given
 
-Roadwork conventions: `roadwork-constitution.md`, its terms table and its glossary (the Atlases bullet). An atlas is one folder, `atlases/<atlas-slug>/`, in the register's `atlases/`: the highest-order thing in the register, above the destination — what several destinations serve. An atlas spans its own goals and its own architecture of the work, so that context stays discrete. Neither a repository nor a type of work decides where an atlas ends: its goals and its architecture of the work do. Website builds and SEO on those websites are two atlases. It holds the Operator's three documents — `vision.md`, `intent.md`, `architecture.md` — verbatim, handed over or made by interview on the Operator's asking (§4f), their `charter.md` verbatim where given (the atlas's terms, optional), and one file this skill writes, `atlas.md`. A destination names the atlas it serves by its frontmatter key `atlas`, one atlas per destination, asked by `/roadwork-destination`; this skill never writes a destination. Ingest only: no interview and no update, except the round of scoping questions and the kind asked when an atlas is made (§3), the scope call that asks it again (§4c), the status call that writes the record's status line alone (§4d), the record's validated line, written where §4e says, and a core document made by interview on the Operator's asking (§4f) — a changed document may still be replaced by hand, a charter also through `/roadwork-charter`; a retired atlas moves whole to `atlases/archive/` by hand; there is no archive skill. The pages do not yet group destinations by atlas; that is a later item's. It derives and writes no suggestion: an atlas's destinations are proposed by the destination skill, its section 8, and this skill offers that call; it never makes a destination.
+Roadwork conventions: `roadwork-constitution.md`, its terms table and its glossary (the Atlases bullet). An atlas is one folder, `atlases/<atlas-slug>/`, in the register's `atlases/`: the highest-order thing in the register, above the destination — what several destinations serve. An atlas spans its own goals and its own architecture of the work, so that context stays discrete. Neither a repository nor a type of work decides where an atlas ends: its goals and its architecture of the work do. Website builds and SEO on those websites are two atlases. It holds the Operator's three documents — `vision.md`, `intent.md`, `architecture.md` — verbatim, handed over or made by interview on the Operator's asking (§4f), their `charter.md` verbatim where given (the atlas's terms, optional), and one file this skill writes, `atlas.md`. A destination names the atlas it serves by its frontmatter key `atlas`, one atlas per destination, asked by `/roadwork-destination`; this skill never writes a destination. Ingest only: no interview and no update, except the round of scoping questions and the kind asked when an atlas is made (§3), the scope call that asks it again (§4c), the status call that writes the record's status line alone (§4d), the record's validated line, written where §4e says, the guidebook offer's lines, written at a making and by the guidebooks call (§4g), and a core document made by interview on the Operator's asking (§4f) — a changed document may still be replaced by hand, a charter also through `/roadwork-charter`; a retired atlas moves whole to `atlases/archive/` by hand; there is no archive skill. The pages do not yet group destinations by atlas; that is a later item's. It derives and writes no suggestion: an atlas's destinations are proposed by the destination skill, its section 8, and this skill offers that call; it never makes a destination.
 
 ## 1. Resolve the invocation
 
@@ -36,6 +36,7 @@ A batch (`ref && ref`) is refused here: one atlas at a time.
 - **`<atlas-slug> status <active | pending | suspended>`**: the slug of an open atlas, then the word `status` and one of the three statuses — the word `status` is never read as a second slug; the status call of §4d.
 - **`<atlas-slug> validate`**: the slug of an open atlas, then the word `validate` — the word `validate` is never read as a second slug; the validating call of §4e, which writes the record's validated line and nothing else; a slug of no open atlas refused with one line, nothing written; under a suspended atlas it prints its result and writes nothing, below.
 - **`<atlas-slug> interview <vision | intent | architecture>`**: the slug of an open atlas, then the word `interview` and one core document's name — the word `interview` is never read as a second slug; the interview call of §4f, which re-makes that document whole, or makes it where the atlas's folder lacks it. With `passage: <words naming it>` after the document's name, that passage alone is interviewed (§4f). A slug of no open atlas is refused with one line, nothing written; under a suspended atlas refused by status, below.
+- **`<atlas-slug> guidebooks <skip | guidebook-slug …>`**: the slug of an open atlas, then the word `guidebooks` — the word `guidebooks` is never read as a second slug — then the word `skip`, or the slugs of one or more guidebooks the roadwork folder holds; the guidebooks call of §4g, which answers the guidebook offer and writes the record's guidebook offer lines and nothing else; a slug of no open atlas refused with one line, nothing written; under a suspended atlas refused by status, below.
 - **anything else** — a part without its name, a second slug, a part named twice: refused with one line saying what this skill takes; nothing written.
 
 **The slug call.** It derives nothing and writes nothing. Under a pending or an active atlas, or one with no status line, the reply is one line, then one offer, the proposing offer:
@@ -50,7 +51,7 @@ The destinations of the atlas <atlas-slug> are proposed by the destination skill
 /roadwork-destination <atlas-slug> propose
 ```
 
-**Under a suspended atlas.** The slug call, the scope call and the interview call read the atlas's status as the constitution's bullet "Atlases" says (its parts "Where a status is read from" and "How a status is read"). Under a suspended atlas each is refused, asks no question, and nothing is written — the interview call in the scope call's form; the reply reads:
+**Under a suspended atlas.** The slug call, the scope call, the interview call and the guidebooks call read the atlas's status as the constitution's bullet "Atlases" says (its parts "Where a status is read from" and "How a status is read"). Under a suspended atlas each is refused, asks no question, and nothing is written — the interview call in the scope call's form; the reply reads:
 
 ```
 Refused: the atlas <atlas-slug> is suspended; the atlas's record is not changed.
@@ -62,7 +63,7 @@ Refused: the atlas <atlas-slug> is suspended; the atlas's record is not changed.
 /roadwork-atlas <atlas-slug> status active
 ```
 
-Under a pending or an active atlas the three calls act as written. The bare call and the status call are never refused by status, and a making has no status to read. The validating call is never refused by status either: under a suspended atlas it prints its result as §4e gives it, writes nothing, and says so in one line, `The atlas <atlas-slug> is suspended; nothing is written.`
+Under a pending or an active atlas the four calls act as written. The bare call and the status call are never refused by status, and a making has no status to read. The validating call is never refused by status either: under a suspended atlas it prints its result as §4e gives it, writes nothing, and says so in one line, `The atlas <atlas-slug> is suspended; nothing is written.`
 
 ## 2. The bare call — the atlases
 
@@ -224,6 +225,7 @@ _Atlas, made <date> by /roadwork-atlas; its intent.md read as the intent it serv
 **Kind:** <kind> (the Operator, <date>)
 **Status:** pending (set at making, <date>)
 **Validated:** <date> — clean | <n> findings: <finding>; <finding>[; charter boundaries not checked]
+**Guidebook offer:** made at the making, <date>
 
 _Description derived from vision.md by /roadwork-atlas, <date>; the Operator may rewrite it._
 <the description: at most two sentences>
@@ -270,6 +272,37 @@ The validated line, the latest result of validating (§4e):
 - The record holds one validated line, rewritten in place; it holds the latest result and no history.
 - A record without the line has never been validated; it reads as before, and no call but those §4e names writes one.
 
+The guidebook offer's lines, the record of the offer of §5 and its answers:
+- A making writes the offer line, dated the day of the making, and no answer line:
+
+```
+**Guidebook offer:** made at the making, <date>
+```
+
+- Where it stands: directly after the first of these the record holds.
+  1. The validated line.
+  2. The status line.
+  3. The kind line.
+  4. The last source line.
+- Answer lines follow it, one per answer, oldest first, the latest at the end; only the guidebooks call writes one (§4g), a skip's or a naming's:
+
+```
+- <date>, the Operator: skipped — "<their words>"
+- <date>, the Operator: named <guidebook-slug>[, <guidebook-slug>] — "<their words>"
+```
+
+- "Their words" is the Operator's whole message, as typed, the call included, as the status line records it (§4d).
+- Silence is never a skip: a making not followed by the guidebooks call, or a reply that is not that call, leaves the record with no answer line.
+- An earlier atlas, one whose record holds no offer line, gains it only with its first answer, written by the guidebooks call directly above that answer line, in this form:
+
+```
+**Guidebook offer:** not made at the making
+```
+
+- A guidebook written for the atlas writes nothing into the record: no skill writes a line for it, and the checklist's sixth line reads it from the listing at the call (§4d).
+- No answer line is ever removed or rewritten; a later answer adds a line, and the offer line is never rewritten.
+- The scope call, the status call and validating write no offer line and no answer line.
+
 A core document's source line reads `made by interview, <date>` where the interview of §4f made it, whole; after a passage re-make it reads `<the earlier source>; a passage re-made by interview, <date>`. No other call rewrites a source line.
 
 One atlas per call; the three documents, the charter where given, made by `/roadwork-charter` or placed by hand, `atlas.md`, and the kept copies under `earlier/` (§4f), and nothing else in the folder. A charter made by `/roadwork-charter` or placed by hand later leaves the `**charter.md:**` line reading `none given at creation`; no call rewrites it, and the Operator may edit it by hand.
@@ -293,6 +326,7 @@ The atlas <atlas-slug> is active and expects repeating work; no pre-mapped desti
 ```
 
 11. Where the atlas is pending, reads as expected after the write, and none counts, the hand-back prints the pre-mapped offer of §5.
+12. Read the checklist's sixth line as §4d reads it. Where it would read unmet, under a pending or an active atlas, the hand-back prints the three guidebook offers of §5; otherwise it prints §5's one guidebook offer for an answered offer. The scope call writes no offer line and no answer line.
 
 How a change is kept:
 - A current value taken again — by `go with recos`, or left out of a `go with recos except:` list — is unchanged and stays as the record holds it.
@@ -328,10 +362,16 @@ How a change is kept:
 - `scoping answers recorded` — met when the record's `## Scope` section holds an answer under each of the first four questions; a record with four bullets meets it as before.
 - `folder charter read` — met where the folder's charter was read at the call, or the folder holds none; the call reads `charter.md` at the roadwork folder's root for this line, its presence deciding.
 - `repeating work defined` — met where repeating work is not expected, the answer read as §3 says, or where a pre-mapped destination counts; unmet where it is expected and none counts.
+- `guidebook offer answered` — met where a guidebook is written for the atlas, where the record's latest answer line is a naming or a skip, or where the record holds no offer line, the atlas made before the offer; unmet where the record holds the offer line and no answer line, and no guidebook is written for the atlas.
 
-The questions `scoping answers recorded` counts are the first four §4 writes into the scope section; "not known yet" is an answer there and counts as one. The fifth question is read by the fifth line alone. The checklist's lines are open to more; this skill shows these five.
+The questions `scoping answers recorded` counts are the first four §4 writes into the scope section; "not known yet" is an answer there and counts as one. The fifth question is read by the fifth line alone. The checklist's lines are open to more; this skill shows these six.
 
 **What counts.** The fifth line is read from the requirements files in `destinations/`, `archive/` left out, at the call. A pre-mapped destination counts where its requirements file's `atlas` key names this atlas and its `pre-mapped-state` key reads `approved`. One reading `not approved` or `withdrawn` does not count; nor does one whose `atlas` key names another atlas, or none; nor one under `destinations/archive/`.
+
+**What counts for the sixth line.** It is read at the call, from the record and from the guidebook skill's listing, `node <guidebook skill>/scripts/guidebooks.mjs list`.
+- The held guidebooks are those the listing prints under `guidebooks: <n>`; one under `guidebooks/archive/` or `guidebooks/outgoing/` is not held and does not count, even where its header names this atlas.
+- A guidebook is written for the atlas where it is held and its header reads kind `atlas`, naming this atlas: its listing line ends `— written for the atlas <atlas-slug>`.
+- A held guidebook written for nothing, or for another atlas or a destination, counts only through a naming's answer line.
 
 It prints:
 
@@ -342,6 +382,7 @@ Checklist for the atlas <atlas-slug>, now <status>:
 - scoping answers recorded: <met | unmet>
 - folder charter read: <met | unmet>
 - repeating work defined: <met | unmet> — <its reason, in one of the forms below>
+- guidebook offer answered: <met | unmet> — <its reason, in one of the forms below>
 ```
 
 The fifth line takes one of these forms: the first where an answer is recorded and reads as not expected, its own text not opening `not known yet`, in any case; the second where it opens so; the third where the record holds no answer; the fourth where repeating work is expected and one or more count, each named; the last where it is expected and none counts.
@@ -354,7 +395,35 @@ The fifth line takes one of these forms: the first where an answer is recorded a
 - repeating work defined: unmet — expected; no pre-mapped destination naming <atlas-slug> is approved
 ```
 
+The sixth line takes one of these forms:
+
+```
+- guidebook offer answered: met — <guidebook-slug>[, <guidebook-slug>] written for this atlas
+- guidebook offer answered: met — <guidebook-slug>[, <guidebook-slug>] named by the Operator, <date>
+- guidebook offer answered: met — skipped by the Operator, <date>
+- guidebook offer answered: met — never offered; the atlas was made before the offer
+- guidebook offer answered: unmet — no guidebook written for <atlas-slug>, none named, no skip
+```
+
+Which form:
+- The first form wins wherever one or more guidebooks are written for the atlas, each named, whatever answer lines the record holds.
+- Else the latest answer line decides: a naming takes the second, its slugs and its date as the line records them; a skip the third, with its date.
+- The second form is read from the record alone: the named guidebooks are not looked up, so a naming stands though a named guidebook is later archived.
+- Else a record with no offer line takes the fourth, and one with the offer line and no answer line the fifth.
+- The sixth line informs only and never refuses: the two boxes are printed whatever it reads, and `activate` writes as written below, whatever the sixth line reads.
+
 Above the checklist, §4e's result line is printed, `Validated <date>: clean` or `Validated <date>: <n> findings`; where the first line is unmet, the findings are printed under the checklist, one line each in §4e's forms. Where neither charter exists, the line `Charter boundaries not checked: no charter exists.` follows, met or unmet; it is no finding, and leaves the line met.
+
+**The guidebook offer, answered later.** Where the sixth line reads unmet under a pending atlas, the three guidebook offers of §5 are printed, in §5's order and form, the held guidebooks named:
+- Where the fifth line reads met: after the checklist and its findings, before the two boxes, their ids from **O1** on.
+- Under the refusal below: the guidebook offers follow after the refusal's own offers, their ids following on.
+- From suspended, where the sixth line reads unmet, neither way runs, so no guidebook offer is printed; in their place, before the two boxes or after the refusal's offer, one line:
+
+```
+The guidebook offer is answered only under a pending or an active atlas.
+```
+
+- A call for active on an active atlas prints as step 4 says, no checklist and so no guidebook offers: under an active atlas the offer is answered by the guidebooks call (§4g), offered by the scope call's hand-back (§4c).
 
 Where the fifth line reads met, two boxes follow, each after one sentence: typing the first activates the atlas as it stands; typing the second writes nothing and ends the call.
 
@@ -367,7 +436,7 @@ stop
 ```
 
 The answer:
-- `activate` writes the status active and the validated line, whatever other lines are unmet; `stop` writes neither, and nothing else.
+- `activate` writes the status active and the validated line, whatever other lines are unmet; `stop` writes neither, and nothing else. Neither writes an offer line or an answer line.
 - The validated line holds the result validating printed before the checklist, in §4's form and place.
 - So a suspended atlas's record gains its validated line only with the word that activates it.
 - The checklist refuses on the fifth line alone: on every other line the Operator decides, knowing what is missing.
@@ -402,6 +471,8 @@ From suspended, neither way runs, so one offer follows in their place, **O1** �
 ```
 /roadwork-atlas <atlas-slug> status pending
 ```
+
+Then, from pending, where the sixth line reads unmet, the three guidebook offers above; from suspended, the one line above in their place.
 
 An approval activates nothing: after one, the atlas is activated only by a call for active and the word `activate`.
 
@@ -522,6 +593,47 @@ An answer other than `confirm`:
 
 The interview call replies with the document as written, printed whole, the validating result, the record's changed lines, then the back offers and the fact suffix; an ended interview replies with its one line, then the same offers.
 
+## 4g. The guidebooks call — the offer answered
+
+`/roadwork-atlas <atlas-slug> guidebooks <skip | guidebook-slug …>` answers the guidebook offer of an open atlas (§5) on the Operator's word: the word `skip` records a skip; one or more guidebook slugs record a naming, the held guidebooks the Operator says cover the atlas. The typed call is the Operator's word: no second word is asked, and no answer line is written but by this call. A guidebook written for the atlas needs no call: the checklist reads it from the listing (§4d). Step by step:
+1. Resolve the slug as the scope call does: an atlas in `atlases/`, `archive/` excluded; any other slug is refused with one line (§1), nothing written.
+2. Read the atlas's status as the constitution's bullet "Atlases" says. Under a suspended atlas the call is refused by status, in the form §1 gives, with its sentence and its box; nothing is written. Under a pending or an active atlas, or one with no status line, the call is taken.
+3. Read the words after `guidebooks`. With nothing after it, or with `skip` beside any other word, refuse; nothing is written:
+
+```
+Refused: the guidebooks call takes the word skip, or the slugs of guidebooks the roadwork folder holds; nothing is written.
+```
+
+4. The word `skip`, alone after `guidebooks`, is always the skip, even where a held guidebook bears the slug `skip`: write the offer line where the record lacks it, then the skip's answer line.
+5. Otherwise the words are guidebook slugs. Run `node <guidebook skill>/scripts/guidebooks.mjs list`; each slug must be one it prints under `guidebooks: <n>`, a held guidebook. Where one is not — one under `guidebooks/archive/` or `guidebooks/outgoing/`, or none at all — refuse the whole call, naming the first such slug; nothing is written:
+
+```
+Refused: <guidebook-slug> is no guidebook the roadwork folder holds; nothing is written.
+```
+
+6. Otherwise write the offer line where the record lacks it, then the naming's answer line, each slug once, in the order first typed: a slug typed twice is recorded once.
+7. Nothing else in the record changes — no other line, the status and validated lines included; no document is touched; nothing is validated.
+
+The lines it writes, in §4's form and place:
+- The offer line, where the record lacks it — an earlier atlas — is `**Guidebook offer:** not made at the making`, with the answer line directly under it.
+- The answer line's date is the day of the write; "their words" are the Operator's whole message, as typed, the call included; an offer's id typed alone records the offer's box, then `typed as O<n>`, as the status line does (§4d).
+- The answer line stands at the end of the answer lines, or directly under the offer line where none is there.
+- An answer may be given again, under a pending or an active atlas: each call gives one more answer line, and no answer line is ever removed or rewritten.
+
+Its reply, in this order:
+1. One of these two lines, the naming's with each slug once:
+
+```
+Recorded: guidebook making skipped for the atlas <atlas-slug>.
+Recorded: <guidebook-slug>[, <guidebook-slug>] named for the atlas <atlas-slug>.
+```
+
+2. The record's offer line and its answer lines, as written.
+3. The next-step offer, **O1**: under a pending atlas it is the call for active, in §5's words for that offer, the box `/roadwork-atlas <atlas-slug> status active`; under an active atlas, or one with no status line, it is the listing offer, in §5's words, the box `/roadwork-destination`.
+4. Then the back offers and the fact suffix, as §5 ends.
+
+A refused call replies with its line, and with its sentence and box where §1 gives them, then the back offers and the fact suffix.
+
 ## 5. Save and hand back
 
 Save in the register. Reply with: the folder's path; the sources, one line each, the charter's source with the other three, or `none given at creation`; the description, marked derived; then `atlas.md` printed whole and verbatim, before the offers, so the reply shows the kind and the answers. A scope call prints no proposing offer: it replies with the atlas's `atlas.md` printed whole and verbatim, then the offers below less the proposing offer.
@@ -538,21 +650,45 @@ Then the listing offer, **O<n+1>** — "Typing this lists the destinations; upda
 /roadwork-destination
 ```
 
-Then one line with one box, **O<n+2>**: guidebooks for this atlas may be made before its destinations; nothing waits on it — "Guidebooks for this atlas may be made before its destinations; nothing waits on it. Typing this makes one with you:":
+Then the guidebook offers: up to three, in this order, each a sentence and a box, each the next id from **O<n+2>** on. The held guidebooks are those `node <guidebook skill>/scripts/guidebooks.mjs list` prints under `guidebooks: <n>`, run at the hand-back, each named by its slug; one under `guidebooks/archive/` or `guidebooks/outgoing/` is not held, and is never named. The offer is answered three ways: a guidebook written for the atlas, made with the first box or already held; a naming, by the second; a skip, by the third. The making writes the offer line alone (§4); the agent answers none of the three, and silence is never a skip.
+
+The first, always; its sentence where one or more guidebooks are held, then where none is:
+
+The roadwork folder holds these guidebooks: `<guidebook-slug>`[, `<guidebook-slug>`]. One written for the atlas `<atlas-slug>` answers this offer. Typing this makes one with you:
+
+The roadwork folder holds no guidebooks: none yet. One written for the atlas `<atlas-slug>` answers this offer. Typing this makes one with you:
 
 ```
 /roadwork-guidebook <guidebook-slug> <description>
 ```
 
-Then, at a making where repeating work is expected, the answer read as §3 says, one line with one box, **O<n+3>**: no pre-mapped destination can name a new atlas yet, so the offer names the condition — "The atlas `<atlas-slug>` expects repeating work; activating it is refused until one pre-mapped destination naming it is approved. Typing this makes one with you:":
+The second, only where one or more guidebooks are held; its box keeps the placeholder for the Operator to fill with the held guidebooks that cover the atlas, the agent naming none:
+
+Typing this names the guidebooks the folder already holds that cover the atlas `<atlas-slug>`, on your word:
+
+```
+/roadwork-atlas <atlas-slug> guidebooks <guidebook-slug>[ <guidebook-slug>]
+```
+
+The third, always:
+
+Typing this skips guidebook making for the atlas `<atlas-slug>`, on your word; the skip is recorded:
+
+```
+/roadwork-atlas <atlas-slug> guidebooks skip
+```
+
+A scope call prints these three where the checklist's sixth line would read unmet (§4c, step 12); where it would read met, it prints in their place one line with one box, the next id — "Guidebooks for this atlas may be made before its destinations. Typing this makes one with you:" — and the box `/roadwork-guidebook <guidebook-slug> <description>`.
+
+Then, at a making where repeating work is expected, the answer read as §3 says, one line with one box, the next id: no pre-mapped destination can name a new atlas yet, so the offer names the condition — "The atlas `<atlas-slug>` expects repeating work; activating it is refused until one pre-mapped destination naming it is approved. Typing this makes one with you:":
 
 ```
 /roadwork-destination <new-slug> pre-mapped <description>
 ```
 
-A scope call prints the same offer, after the guidebook offer, where §4c's step 11 says.
+A scope call prints the same offer, after the guidebook offers, where §4c's step 11 says.
 
-Then, at a making, one line with one box, **O<n+3>**, or **O<n+4>** after the pre-mapped offer: the atlas is pending, and only the Operator's status call activates it — "The atlas `<atlas-slug>` is pending; nothing is filed or built under it until it is active. Typing this shows the atlas's checklist, then activates it on your word:":
+Then, at a making, one line with one box, the next id: the atlas is pending, and only the Operator's status call activates it — "The atlas `<atlas-slug>` is pending; nothing is filed or built under it until it is active. Typing this shows the atlas's checklist, then activates it on your word:":
 
 ```
 /roadwork-atlas <atlas-slug> status active
@@ -570,4 +706,4 @@ Then the back offers as `/roadwork-ingest` §5b computes them — up to five, mo
 
 ## Never
 
-Never interview, except the round of scoping questions and the kind, at a making and at a scope call, which changes no document, and a core document made by interview on the Operator's asking (§4f), which changes no other document; never make a core document by interview on the agent's own initiative; never update an atlas, except the scope call's kind line and scope section, the status call's status line, the validated line where §4e says, and a core document re-made by interview, its source line and its kept copy under `earlier/` (a changed document may still be replaced by hand, a charter also through `/roadwork-charter`; the scope call writes those two and nothing else); never delete or overwrite a kept copy, or any document of the Operator's but by a re-make that keeps it first; never grade a document; never write the status line but at a making, which writes it pending, or on the Operator's status call (§4d), and never into an earlier atlas but by a status call that changes its status; never interview, rewrite, edit or move a charter, the folder's or the atlas's; never archive or move an atlas (retirement to `atlases/archive/` is by hand); never write a destination or its `atlas` key (that is `/roadwork-destination`'s); never activate an atlas whose fifth line reads unmet; never propose a pre-mapped destination: the hand-back and the refusal offer the call that makes one with the Operator; never derive or write a suggestion; never a second atlas in one call; never write anything on a refusal.
+Never interview, except the round of scoping questions and the kind, at a making and at a scope call, which changes no document, and a core document made by interview on the Operator's asking (§4f), which changes no other document; never make a core document by interview on the agent's own initiative; never update an atlas, except the scope call's kind line and scope section, the status call's status line, the validated line where §4e says, the offer line a making writes and the guidebooks call's offer line and answer lines (§4g), and a core document re-made by interview, its source line and its kept copy under `earlier/` (a changed document may still be replaced by hand, a charter also through `/roadwork-charter`; the scope call writes those two and nothing else); never delete or overwrite a kept copy, or any document of the Operator's but by a re-make that keeps it first; never grade a document; never write the status line but at a making, which writes it pending, or on the Operator's status call (§4d), and never into an earlier atlas but by a status call that changes its status; never interview, rewrite, edit or move a charter, the folder's or the atlas's; never archive or move an atlas (retirement to `atlases/archive/` is by hand); never write a destination or its `atlas` key (that is `/roadwork-destination`'s); never activate an atlas whose fifth line reads unmet; never refuse on the sixth line; never write an answer line but on the Operator's guidebooks call, and never answer the guidebook offer for the Operator; never remove or rewrite an answer line; never propose a pre-mapped destination: the hand-back and the refusal offer the call that makes one with the Operator; never derive or write a suggestion; never a second atlas in one call; never write anything on a refusal.
