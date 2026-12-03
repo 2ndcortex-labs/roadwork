@@ -156,7 +156,7 @@ paths:
     - `/roadwork-tasksplit` — one todo per unit of a document or list;
     - `/roadwork-subagentifygroup` — a cohortmeister for a cohort it found.
   - A spark is filed by `/roadwork-spark` and becomes a work item only through `/roadwork-ingest`.
-  - A destination by `/roadwork-destination`; an atlas by `/roadwork-atlas` from the three documents given and a charter where given; a charter, at either level, by `/roadwork-charter`; a map by `/roadwork-map`; a guidebook by `/roadwork-guidebook`, from a description, a document or a template of the store the settings name; by the same skill, a template made in the project and a guidebook converted, each under `guidebooks/outgoing/`.
+  - A destination by `/roadwork-destination`; an atlas by `/roadwork-atlas` from the three documents given, or made by interview on the Operator's asking, and a charter where given; a charter, at either level, by `/roadwork-charter`; a map by `/roadwork-map`; a guidebook by `/roadwork-guidebook`, from a description, a document or a template of the store the settings name; by the same skill, a template made in the project and a guidebook converted, each under `guidebooks/outgoing/`.
   - Whichever skill files it, the item takes its fixed form: a work item its four files, frontmatter and ordering line; the rest the form its skill writes.
   
 - **General Register Items Arrival Rules*
@@ -181,7 +181,7 @@ paths:
     - `/roadwork-destination` receives a description or a document and writes `destinations/<destination-slug>.intent.md` first, then `destinations/<destination-slug>.prd.md`; a document given is saved as `destinations/<destination-slug>.source.md`; for a pre-mapped destination, its making writes the requirements file's two header keys, then its approve and withdraw calls alone write its `## Approvals` part and change those keys, and the approve call copies the three into `destinations/pre-mapped/<destination-slug>/<n>/`.
     - `/roadwork-nav-to-destination` receives a destination and writes its items, the sanity todo last, and the `group` and `road-level` keys on each.
     - `/roadwork-navsanity` receives a group and writes a dated run section in the group's sanity todo.
-    - `/roadwork-atlas` receives three documents, a charter where given and the Operator's answers to its round, and writes `atlases/<atlas-slug>/atlas.md` beside them, with the destinations it proposes; on the Operator's status call it writes the record's status line alone.
+    - `/roadwork-atlas` receives three documents, a charter where given and the Operator's answers to its round, and writes `atlases/<atlas-slug>/atlas.md` beside them, with the destinations it proposes; on the Operator's status call it writes the record's status line alone; it writes the record's validated line when it validates; a core document the Operator asks to be made by interview it writes from their answers on their `confirm`.
     - `/roadwork-charter` receives the Operator's answers or a document and writes `charter.md`, at the roadwork folder's root or in `atlases/<atlas-slug>/`; a document given is saved as the charter, as given.
     - `/roadwork-map` receives a description or a document and writes `maps/<destination-slug>.md`; a document given is saved as `maps/<map-slug>.source.md`.
     - `/roadwork-guidebook` receives a description, a document or a template's name and writes `guidebooks/<guidebook-slug>.md`; a document given, or a template copied, is saved as `guidebooks/<guidebook-slug>.source.md`; a template made from scratch, or a guidebook converted to a template or for another project, is written as `guidebooks/outgoing/<name>.md`, the guidebook converted from left unchanged.
@@ -196,11 +196,13 @@ paths:
   - Neither a repository nor a type of work decides where an atlas ends: its goals and its architecture of the work do.
   - Website builds and SEO on those websites are two atlases.
   - It is one folder, `atlases/<atlas-slug>/`.
-  - It holds the Operator's `vision.md`, `intent.md` and `architecture.md`, verbatim.
+  - It holds the Operator's `vision.md`, `intent.md` and `architecture.md`, verbatim: handed over, or made by interview on the Operator's asking.
   - It may hold the Operator's `charter.md`: the atlas's terms, verbatim where given.
-  - It holds the skill's `atlas.md`: title, its dated making line, each document's source, the kind, the status line, a description derived from the vision and marked so, and the Operator's answers to the scoping questions.
+  - It holds the skill's `atlas.md`: title, its dated making line, each document's source, the kind, the status line, the validated line, a description derived from the vision and marked so, and the Operator's answers to the scoping questions.
   - It is made by `/roadwork-atlas <atlas-slug> vision: … intent: … architecture: … [charter: …]` from documents by path, paste or URL.
+  - A part may be given as `<part>: interview` in place of a path, a paste or a URL.
   - All three are required; the charter is optional; nothing is written on a refusal.
+  - A making refused for a missing part offers, per missing part, the call as typed with `<part>: interview` added.
   - Then one round asks four scoping questions, each with its why above it, and the kind, before anything is written.
   - The four: one outcome, one way of working, one job or several, already housed; the set may gain more.
   - The agent recommends each answer from the documents, or at a scope call the current value where the record holds one, marked as its reading; "not known yet" is an answer.
@@ -215,8 +217,49 @@ paths:
   - The key is asked by `/roadwork-destination`.
   - The atlas skill suggests the atlas's destinations in `atlas.md`; a slug call derives them for an existing atlas.
   - The atlas skill never writes a destination.
-  - No interview, no update, except the round, the scope call and the status call: a changed document is replaced by hand, a charter also through `/roadwork-charter`.
+  - No interview, no update, except the round, the scope call, the status call, the validated line, and a core document made by interview on the Operator's asking: a changed document may still be replaced by hand, a charter also through `/roadwork-charter`.
   - A retired atlas moves to `atlases/archive/` by hand.
+  - Validating the core documents:
+    - The atlas skill validates the vision, the intent and the architecture: each present, not empty, and holding its parts.
+    - The vision's parts: the problem, the target user, the desired future outcome.
+    - The intent's parts: the design principles, the technical or creative trade-offs, the explicit non-goals.
+    - The architecture's parts, its foundation: languages, frameworks, hosting, data layers, operational baselines.
+    - A part is found where the document says something on it, under any heading or none.
+    - A part the document says does not apply is found, and is no finding.
+    - Validating reads only whether each part is there; it never grades quality.
+  - What validating finds:
+    - The vision is read against the folder's charter and the atlas's own; a conflict with a term of either is outside its boundaries.
+    - Where neither charter exists, the boundaries are not checked, and the reply says so.
+    - A plain contradiction between two core documents is a finding; nothing subtler is looked for.
+    - Each finding is named on one line with its reason.
+    - A finding refuses nothing: the atlas is still made, pending.
+    - Validating changes no core document and no charter, and a finding changes no atlas's status.
+  - When validating runs:
+    - At every making, once every part is held, before the round.
+    - On the Operator's call `/roadwork-atlas <atlas-slug> validate`, on an open atlas.
+    - At the checklist, before a call for active prints it.
+    - A core document made or re-made by interview is validated at once.
+    - At no other time: the slug call, the scope call and a status call for pending or suspended do not validate.
+    - Under a suspended atlas the validating call prints its findings and writes nothing.
+  - The validated line:
+    - The record holds the latest result alone, on one line: `**Validated:** <date> — clean`, or `— <n> findings: <finding>; <finding>`.
+    - Where no charter exists, the line ends `; charter boundaries not checked`.
+    - It stands directly after the status line, and is rewritten in place.
+    - A record without the line has never been validated, and reads as before.
+  - Core documents made by interview:
+    - The atlas skill makes a core document by interview when the Operator asks, and only then.
+    - An interview makes one document: a read-back, then rounds asking its parts, one recommendation each, then `confirm`.
+    - Before its read-back it reads the folder's charter, the atlas's own and every core document already there.
+    - Nothing is written before `confirm`; the document holds the Operator's words.
+    - No interview of one document changes another document or any charter.
+    - At a making, parts given as `interview` run in the order vision, intent, architecture; all are written when the atlas is made.
+  - Re-making a core document:
+    - `/roadwork-atlas <atlas-slug> interview <vision | intent | architecture>` re-makes one document whole, on the Operator's word.
+    - With `passage: <words naming it>`, that passage alone is interviewed; the rest stays as it stands.
+    - The document a re-make replaces is kept, dated, under `earlier/`; nothing of the Operator's is deleted.
+    - On an atlas whose folder lacks the document, the call makes it.
+    - The record's source line says the document was made by interview, with the date.
+    - Under a suspended atlas the interview call is refused by status, as the scope call is.
   - The status:
     - An atlas carries one status: active, pending or suspended, held on the record's status line.
     - The status line reads `**Status:** <status> (the Operator, <date>: "<their words>")`, directly after the kind line.
@@ -240,8 +283,9 @@ paths:
     - The call is taken under every status, suspended included; a call for pending or suspended writes the line at once.
     - A call for the current status writes nothing; an unreadable line is none, so a call for pending rewrites it.
     - A call for active shows the checklist before anything is written, from pending and from suspended alike.
-    - The checklist's four lines: core documents present, kind recorded, scoping answers recorded, folder charter read; each reads met or unmet; the set may gain more.
-    - Then two boxes: `activate` writes active, whatever lines are unmet; `stop` writes nothing.
+    - The checklist's four lines: core documents present and validated, kind recorded, scoping answers recorded, folder charter read; each reads met or unmet; the set may gain more.
+    - Its first line is met when all three are present, none empty, and validating finds nothing.
+    - Then two boxes: `activate` writes active and the validated line, whatever lines are unmet; `stop` writes neither.
     - The checklist never blocks and never refuses: the Operator decides, knowing what is missing.
   - What a status allows:
     - Work under an atlas is a work item whose destination names that atlas by its `atlas` key.
@@ -256,7 +300,7 @@ paths:
     - A pre-mapped destination and its approval are setup; its withdrawal is taken under every status.
     - Under a pending atlas, setup goes on: the maker skills of setup act as they do under an active one.
     - Under a suspended atlas no setup is done, by hand included.
-    - Under a suspended atlas the atlas skill refuses its slug call and its scope call.
+    - Under a suspended atlas the atlas skill refuses its slug call, its scope call and its interview call.
     - Under it no skill makes or updates a destination or a map of the atlas or its destinations.
     - No skill can refuse a file placed by hand; for a document or a charter, the sentence on setup by hand is all.
     - The bare calls list and write nothing; no status refuses one.
@@ -791,8 +835,8 @@ To archive the item:
 | a job | Job | A destination that points at one pre-mapped destination and the version it started from, holding only what differs: your own facts. It changes and adds no requirement and has no map of its own; its navigation holds a copy of that version's map. It keeps its version; a new version is a new job. |
 | a way to a destination | Map | The way to one destination, one map per destination: the process, the stack, the judgements, the inputs, and how it was done before agents. |
 | an atlas | Atlas | The highest-order thing in the plans, above a destination, spanning its own goals and its own architecture of the work so that context stays discrete: a folder holding three documents of yours — the vision, the intent and the architecture — verbatim, your charter verbatim where given, or made with you (it is optional), and the skill's `atlas.md`; several destinations serve it, each naming it by its atlas key or leaving the key empty; the skill proposes the destinations that would serve it, in its file, for you to make or strike. Its status — active, pending or suspended, set only on your word — says whether work may start under it; an atlas made before the status reads as active. |
-| a vision | `vision.md` | One of the atlas's three required documents, yours verbatim; the atlas's description is derived from it and marked so. |
-| an architecture | `architecture.md` | One of the atlas's three required documents, yours verbatim; the skill reads it as given. |
+| a vision | `vision.md` | One of the atlas's three required documents, yours verbatim, or made with you by interview when you ask; validated for the problem, the target user and the desired future outcome, and against the charters; the atlas's description is derived from it and marked so. |
+| an architecture | `architecture.md` | One of the atlas's three required documents, yours verbatim, or made with you by interview when you ask; the skill reads it as given, validated for its foundation: languages, frameworks, hosting, data layers, operational baselines. |
 | a charter | `charter.md` | Terms in your words, optional, at two levels: the roadwork folder's, for every atlas and the only terms for work under no atlas; and an atlas's, saying only what differs, which holds for work under that atlas. What it usually covers: its scope, what is in and what is out; when it ends, how success is seen, who decides, how its destinations rank, standing constraints, the parties, the change rule; and last a purpose, where you want one. Made, received or changed with you by `/roadwork-charter`, given at an atlas's making, or placed by hand; read by the atlas skill, the destination skill and the spec skill, and by the navigation where it reads further up, the folder's first; enforced by nothing. |
 | a guidebook | Guidebook | A building block for architecture: a standardized knowledge base broad in application, one file in `guidebooks/`, a template's in `guidebooks/outgoing/`. It belongs to the roadwork folder, and any destination may draw on any. Its header states its kind — atlas, destination, template or empty — and the atlas or destination it was written for, which limits nothing; one with an empty kind, or made earlier without the header, names nothing. Its parts: standards, stack, vendors, judgements, sources, an Architectures line saying which architectures its stack fits, or none, and the item parts you chose — hosts, MCPs, coding standards per language, SOPs, best practices, or your own. The later steps read the guidebooks their destination draws on; a map copies the parts it needs. |
 | a guidebook template | Guidebook template | A guidebook kept in an organization's store for many projects to start from, one `.md` file in the guidebook's form, with or without a header; the settings key `guidebook-templates` names the store; the guidebook skill copies one into your project and adapts it with you, and the copy is then yours, never tied to its template. A template may also be made in your project, from scratch or converted from a guidebook; it waits in `guidebooks/outgoing/`, drawn on by nothing, until you place it in the store. |
