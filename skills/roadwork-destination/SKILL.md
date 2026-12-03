@@ -423,7 +423,7 @@ Destination: <job-slug> (`destinations/<job-slug>.prd.md`). Interview: <date>. F
 ```
 
 - The Destination line ends with the folder's charter part, written at the making, as for any destination's intent above.
-- Where the copied `atlas` key names an atlas, an Atlas line with its charter part follows, as in any destination's intent.
+- Where the copied `atlas` key names an atlas, the Destination line carries `Atlas: <atlas-slug>` with its charter part before the folder part, as in any destination's intent.
 - A part answered "no difference" or "nothing" has no heading.
 - A fact fitting no part stands under `## Constraints`.
 
