@@ -1,8 +1,8 @@
 ---
 name: roadwork-destination
-description: Makes, updates or receives a destination — its intent and its product requirements document, the pair a group of items is navigated from.
+description: Makes, updates or receives a destination — its intent and its product requirements document, the pair a group of items is navigated from; proposes an atlas's destinations on the Operator's call.
 when_to_use: Use when the user says /roadwork-destination, "new destination", "where are we going", "here is a PRD", "update the destination".
-argument-hint: "[<new-slug> [pre-mapped] <description> | <new-slug> job of <pre-mapped-slug> <description> | <existing-slug> [approve | withdraw] | <path>]"
+argument-hint: "[<new-slug> [pre-mapped] <description> | <new-slug> job of <pre-mapped-slug> <description> | <existing-slug> [approve | withdraw] | <atlas-slug> propose | <path>]"
 ---
 
 ## Prerequisites
@@ -31,8 +31,9 @@ and why, in the Operator's words, in the item intent's form (the form
 `/roadwork-intentify` §3 writes), interviewed and written first — and
 `<destination-slug>.prd.md`, the product requirements document written from
 it, in a fixed form; `/roadwork-nav-to-destination <destination-slug>` later
-turns the pair into a group of items. This skill only makes, updates or
-receives the two files. A built destination's two files move to
+turns the pair into a group of items. This skill makes, updates or
+receives the two files; on a proposing call it writes an atlas's suggested
+destinations section (§8). A built destination's two files move to
 `destinations/archive/` by hand, together; there is no archive skill.
 A pre-mapped destination is repeating work defined once: its intent, its
 requirements and its map, approved together by the Operator's word (§7),
@@ -72,6 +73,18 @@ A batch (`ref && ref`) is refused here: one destination at a time.
   slug tested as for `<new-slug>` above, then the job's tests below, the
   interview of §3 in the job's form and the two files of §4 in the job's form.
   The words `job of` in second place are never read as the description's first words.
+- **`<atlas-slug> propose`**: the slug of an open atlas (`atlases/`,
+  `archive/` excluded), then the word `propose`, alone — the proposing of §8.
+  The word `propose` alone in second place is never read as a description.
+  Where the first word is no open atlas's slug, the call is refused, nothing
+  is written, and the reply is one line:
+
+  ```
+  Refused: no open atlas <slug>; nothing is written.
+  ```
+
+  An atlas's slug followed by any other words stays refused as taken, as
+  `<new-slug>` says.
 
 **Making a job, the tests.** In this order; on a refusal nothing is written and nothing is asked. In the lines, `<slug>` is the slug after `job of`.
 1. Its requirements file, `destinations/<slug>.prd.md`, must carry the `pre-mapped-state` key; an ordinary destination or no file is refused:
@@ -630,10 +643,65 @@ A withdrawn one is approved as a new version even where the three are unchanged.
 destination, its state and its current version; then the back offers and the
 fact suffix, as §6 says.
 
+## 8. The proposing
+
+`/roadwork-destination <atlas-slug> propose` proposes the destinations of one open atlas from its vision, intent and architecture, on the Operator's call alone. The proposing asks the Operator nothing and validates nothing; it reads the three documents as they stand. It writes no destination, no map and no work item: it writes the section of §8b into `atlases/<atlas-slug>/atlas.md`, and nothing else. The record's form is the atlas skill's (its section 4).
+
+**The atlas's status, first.** Before deriving, the atlas's status is read from its record as the constitution's bullet "Atlases" says (its part "How a status is read"): no status line reads active. Under a pending or an active atlas the proposing runs as written. Under a suspended atlas nothing is derived or written, no question is asked, and the reply is one refusal line, then one box:
+
+```
+Refused: the atlas <atlas-slug> is suspended; its destinations are not proposed.
+```
+
+**O1** — Typing this shows the atlas's checklist, then activates it on your word:
+
+```
+/roadwork-atlas <atlas-slug> status active
+```
+
+### 8a. Derive the suggested destinations
+
+**The charters first, the folder's charter first.** At a proposing, before any suggestion is derived, the skill reads the folder's charter first — `charter.md` at the roadwork folder's root, its presence deciding — and then the atlas's own. Where the atlas's folder holds `charter.md`, the skill reads it next: the charter given at the atlas's making or placed by hand since. Whether an atlas has a charter is the file's presence in its folder, never `atlas.md`'s source line. The rules on both charters are the constitution's bullet "Charters". The skill suggests no destination either charter rules out: an architecture heading whose work the folder's charter or the atlas's rules out is left out of the suggestions and named on the section's `ruled out by the charter:` line (§8b); in §8, "the charter" is either charter. Where the two charters differ, the atlas's holds for work under that atlas; following it is no departure. A departure from the folder's charter is said in one line of the reply, with its reason, as one from the atlas's is. A destination the Operator makes anyway is theirs to make, and no skill refuses it. Whether a charter rules a heading's work out is the session agent's reading by meaning, with no threshold and no script; in doubt, the skill says so in one line and the Operator decides. The skill never interviews, rewrites, edits or moves a charter; making one, receiving one later and changing one are `/roadwork-charter`'s. With no charter in the atlas's folder, the section records `charter: none`; with none at the roadwork folder's root, it records `folder charter: none`, nothing is asked or refused over the missing charter, and the hand-back offers the charter skill once (§8c). The derivation then runs as below.
+
+Derived after `atlas.md` is read; nothing is interviewed, and the Operator rewrites the section by hand or at a destination's interview. First the taken: every destination, open or archived, whose `atlas` key names this atlas, each with the architecture's `## ` headings the session agent reads its requirements file as covering. Then the suggestions: the remaining headings, less those the charter rules out, grouped into broad categories of the vision's work, each a destination one could pursue start to finish — never an item, never a section split between two; for each, a kebab-case slug (`^[a-z0-9]+(-[a-z0-9]+)*$`) in the documents' words that is no open, archived or taken destination's; one paragraph opening `serves the atlas `<atlas-slug>``, written from the vision's and the architecture's words; the headings it covers; what it needs from no other suggestion. Then the independence test, pairwise: for each suggestion, which others it would wait on; any is a failed set — the shared prerequisite becomes its own suggestion, or is named as out of band in the `stands alone:` line, and the set is re-derived until every `waits on:` reads none. Then the covering test: every heading of `architecture.md` cited exactly once across the taken, the suggestions and the `ruled out by the charter:` line; a heading a taken destination covers is listed with it, even where the charter rules it out; a heading no suggestion and no taken destination cites, and the charter does not rule out, or two suggestions cite, is a failed set, re-derived; a heading two taken destinations cite is listed under both and named in the covering line, nothing re-derived for it; the taken, with the headings the charter rules out, covering every heading leaves no suggestion, and the section says so in its one bullet's place, naming the charter where its `ruled out by the charter:` line stands. No count is fixed.
+
+### 8b. The suggested destinations section
+
+Written into `atlas.md` after the description, whole, and replaced whole on a re-derivation — the section runs from its heading to the file's end, so the file carries it once:
+
+```
+## Suggested destinations
+_Derived by /roadwork-destination, <date>; proposals, not destinations — the Operator may rewrite or strike any; a destination is made only by /roadwork-destination._
+folder charter: charter.md read <date>
+charter: atlases/<atlas-slug>/charter.md read <date>
+covering: every section of the architecture assigned once[; covered twice by taken destinations: <heading>]
+ruled out by the charter: <heading>, <heading>
+taken: `<destination-slug>`[ (archived)] — covers: <heading>, <heading>
+- `<slug>`
+  <the paragraph, opening `serves the atlas `<atlas-slug>``>
+  covers: <heading>, <heading>
+  stands alone: <what it needs from no other suggestion>
+  waits on: none
+```
+
+(The `folder charter:` line always, directly above the `charter:` line, reading `folder charter: none` where the roadwork folder's root holds no `charter.md`; a section with no `folder charter:` line stays in form until its next derivation writes it whole again, which then writes the line; no call rewrites the section for that line alone. The `charter:` line always, reading `charter: none` where the atlas's folder holds no charter; the `ruled out by the charter:` line only where either charter rules out a heading no taken destination covers, and the covering line then reads "every section of the architecture assigned once or ruled out by the charter"; the `taken:` lines zero or more, before the bullets; the bullets one or more, or the one line `- no suggestion: the taken destinations cover every section` in their place, reading `- no suggestion: the taken destinations and the charter cover every section` where the `ruled out by the charter:` line stands; the headings' text as in `architecture.md`; the section is written whole and replaced whole, so `atlas.md` carries it once; the folder keeps its files, no file per suggestion.)
+
+### 8c. The hand-back
+
+The reply prints the section, whole and verbatim, as written. Then one offer per suggestion, in printing order: **O<n>** — typing this starts the destination interview from the suggestion (to make the destination `<slug>` under the atlas `<atlas-slug>`): and the block `/roadwork-destination <slug> <the paragraph>` on one line; a `no suggestion` section offers none.
+
+Then the listing offer, the next id — "Typing this lists the destinations; updating one by its slug asks which atlas it serves:"
+
+```
+/roadwork-destination
+```
+
+Then, where the roadwork folder holds no charter, the charter offer, as §6 prints it. Then the back offers as `/roadwork-ingest` §5b computes them — up to five, most recent first, as offers only. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
+
 ## Never
 
 Never decompose a destination into items (that is
 `/roadwork-nav-to-destination`); never navigate; never build; never write a
 destination the Operator did not confirm; never renumber a requirement;
 never write into an item, a spark or another destination; never archive
-or move a destination; never a frontmatter key on any item; never copy a source into the intent; never a sweep over existing destinations — each gains its intent on the Operator's invocation, one at a time; never a pre-mapped key on an ordinary destination; never a write into a version folder after its approval; never a write by a job into its pre-mapped destination.
+or move a destination; never a frontmatter key on any item; never copy a source into the intent; never a sweep over existing destinations — each gains its intent on the Operator's invocation, one at a time; never a pre-mapped key on an ordinary destination; never a write into a version folder after its approval; never a write by a job into its pre-mapped destination; never propose unasked; never make a destination, a map or a work item at a proposing; never validate at a proposing.
