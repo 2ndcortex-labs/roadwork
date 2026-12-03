@@ -386,10 +386,10 @@ paths:
     - It is setup of its atlas, strongly preferred under one; never navigated or built, it holds no work items.
   - Jobs:
     - A job is a destination that points at one pre-mapped destination and the version it started from.
-    - `/roadwork-destination <new-slug> job of <pre-mapped-slug> <description>` makes one; its keys `job-of` and `job-of-version` tell it, and a destination without both is ordinary, one key alone included.
+    - `/roadwork-destination <new-slug> job of <pre-mapped-slug> <description>` makes one; both keys `job-of` and `job-of-version` tell it; one alone is ordinary.
     - Its making is refused where that one is not approved or is withdrawn; it takes the version current then.
-    - It holds only what differs, its own facts, and changes no requirement and adds no requirement; it has no map of its own, its work items' map read at its version.
-    - It reads no charter: its terms are its version's.
+    - It holds only what differs, its own facts; it changes no requirement and adds no requirement.
+    - It has no map of its own; its work items' map is read at its version.
     - Its navigation holds a copy of that version's map, verbatim and marked, then elaborates; nothing changes the copy.
     - It keeps its version; a new version is a new job; no job writes into its pre-mapped destination.
 

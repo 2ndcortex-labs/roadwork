@@ -287,7 +287,7 @@ Two more questions close the round:
 - Last, ask "Is there a fact of this job that fits no part above?"
 - Such a fact is kept under Constraints.
 - Nothing else is asked: not the atlas, the map, the stack, the crossings or the requirements.
-- No charter decides anything here; a job's terms are its version's.
+- Reading the folder's charter, as for any destination, asks nothing.
 
 **Telling a fact from a changed requirement.** Read each answer against the version's numbered requirements, by meaning.
 - An answer changes a requirement where it contradicts one or removes one.
@@ -416,12 +416,13 @@ Job of <pre-mapped-slug>, version <n>; all else is as that version says.
 # Intent: <title in the Operator's words>
 Job of <pre-mapped-slug>, version <n>; all else is as that version says.
 Author: the Operator, interviewed by the session agent. Status: accepted <date> (<the confirm as typed>).
-Destination: <job-slug> (`destinations/<job-slug>.prd.md`). Interview: <date>.
+Destination: <job-slug> (`destinations/<job-slug>.prd.md`). Interview: <date>. Folder charter: charter.md read <date>.
 
 ## <a part of the version's intent, under its own heading, only where it differs>
 <bullets: what differs for this job, in the Operator's words>
 ```
 
+- The Destination line ends with the folder's charter part, written at the making, as for any destination's intent above.
 - A part answered "no difference" or "nothing" has no heading.
 - A fact fitting no part stands under `## Constraints`.
 
@@ -469,9 +470,10 @@ and then §7's approve call.
   ```
 - Under a suspended atlas the update is refused by §1's refusal, unchanged.
 
-**An update of a job.** In place of the update above, an update of a job (`<existing-slug>`, its requirements file carrying both keys) reads back what differs and changes only that.
-- It is invoked as the update above is; nothing else of that update runs.
-- It runs no `guidebooks.mjs drawn`, reads no charter, and writes no folder-charter part on the Destination line.
+**An update of a job.** In place of the update of an ordinary destination (**An update**, above), an update of a job (`<existing-slug>`, its requirements file carrying both keys) reads back what differs and changes only that.
+- It is invoked as an ordinary destination's update is; nothing else of that update runs.
+- It runs no `guidebooks.mjs drawn`.
+- It changes what differs and leaves every other line of both files as it stands.
 - Read both files back whole, and the version's intent in `destinations/pre-mapped/<pre-mapped-slug>/<n>/intent.md`.
 - Ask what changes, in the job interview's form (§3), quoting the version's intent for each part asked.
 - Each answer is tested against the version's requirements as §3 says; one changing or adding a requirement is not written.
@@ -534,7 +536,7 @@ Then, except for a pre-mapped destination, which is never navigated, and a job, 
 /roadwork-guidebook <guidebook-slug> <description>
 ```
 
-Then, except for a job, which reads no charter, where the roadwork folder holds no charter — no `charter.md` at its root — one line with one box: nothing waits on a charter, and the offer runs nothing — "The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:":
+Then, where the roadwork folder holds no charter — no `charter.md` at its root — one line with one box: nothing waits on a charter, and the offer runs nothing — "The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:":
 
 ```
 /roadwork-charter folder
