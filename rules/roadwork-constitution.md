@@ -198,7 +198,7 @@ paths:
   - It is one folder, `atlases/<atlas-slug>/`.
   - It holds the Operator's `vision.md`, `intent.md` and `architecture.md`, verbatim: handed over, or made by interview on the Operator's asking.
   - It may hold the Operator's `charter.md`: the atlas's terms, verbatim where given.
-  - It holds the skill's `atlas.md`: title, its dated making line, each document's source, the kind, the status line, the validated line, a description derived from the vision and marked so, and the Operator's answers to the scoping questions.
+  - It holds the skill's `atlas.md`: title, its dated making line, each document's source, the kind, the status line, the validated line, a description derived from the vision and marked so, the Operator's answers to the scoping questions, and the guidebook offer's line with its answer lines.
   - It is made by `/roadwork-atlas <atlas-slug> vision: … intent: … architecture: … [charter: …]` from documents by path, paste or URL.
   - A part may be given as `<part>: interview` in place of a path, a paste or a URL.
   - All three are required; the charter is optional; nothing is written on a refusal.
@@ -220,7 +220,7 @@ paths:
   - The key is asked by `/roadwork-destination`.
   - The destination skill proposes the atlas's destinations in `atlas.md`, on the Operator's call `/roadwork-destination <atlas-slug> propose`; the atlas skill proposes none, and its slug call points to that call.
   - The atlas skill never writes a destination.
-  - No interview, no update, except the round, the scope call, the status call, the validated line, and a core document made by interview on the Operator's asking: a changed document may still be replaced by hand, a charter also through `/roadwork-charter`.
+  - No interview, no update, except the round, the scope call, the status call, the validated line, the guidebook offer's line and answer lines, and a core document made by interview on the Operator's asking: a changed document may still be replaced by hand, a charter also through `/roadwork-charter`.
   - A retired atlas moves to `atlases/archive/` by hand.
   - Validating the core documents:
     - The atlas skill validates the vision, the intent and the architecture: each present, not empty, and holding its parts.
@@ -286,7 +286,7 @@ paths:
     - The call is taken under every status, suspended included; a call for pending or suspended writes the line at once.
     - A call for the current status writes nothing; an unreadable line is none, so a call for pending rewrites it.
     - A call for active shows the checklist before anything is written, from pending and from suspended alike.
-    - The checklist's five lines: core documents present and validated, kind recorded, scoping answers recorded, folder charter read, repeating work defined; each reads met or unmet; the set may gain more.
+    - The checklist's six lines: core documents present and validated, kind recorded, scoping answers recorded, folder charter read, repeating work defined, guidebook offer answered; each reads met or unmet; the set may gain more.
     - Its first line is met when all three are present, none empty, and validating finds nothing.
     - Its third line, scoping answers recorded, counts the first four questions only.
     - Its fifth line, `repeating work defined`, is met where repeating work is not expected, or where a pre-mapped destination naming the atlas is approved.
@@ -298,6 +298,17 @@ paths:
     - The checklist refuses on the fifth line alone: on every other line the Operator decides, knowing what is missing.
     - An approval activates nothing: only the Operator's `activate` does.
     - A scope call that makes an active atlas expect repeating work, or a withdrawal that leaves one expecting it, with no pre-mapped destination naming it approved, says so in one line and changes no status.
+  - The guidebook offer:
+    - A making's hand-back offers guidebook making and names the guidebooks the roadwork folder holds, as the guidebook skill's listing prints them, or says `none yet` where it holds none.
+    - A guidebook under `guidebooks/archive/` or `guidebooks/outgoing/` is not held: it is not named, and it does not count.
+    - The offer is answered three ways: a guidebook written for the atlas, a naming of held guidebooks that cover it, or a skip.
+    - A skip and a naming are the Operator's word alone, typed as `/roadwork-atlas <atlas-slug> guidebooks <skip | guidebook-slug …>` under a pending or an active atlas, each recorded as one dated answer line under the record's offer line; silence is never a skip.
+    - A guidebook is written for the atlas where it is held and its header reads kind `atlas`, naming this atlas; it needs no word, and nothing is written into the record for it.
+    - The checklist's sixth line, `guidebook offer answered`, is met where a guidebook is written for the atlas, a naming is recorded or a skip is recorded, with its reason; the sixth line informs only, and never refuses.
+    - A guidebook written for the atlas decides the sixth line whatever answer lines exist; otherwise the latest answer line does.
+    - An earlier atlas, one whose record holds no offer line, reads met on the sixth line, never offered; its first answer writes the offer line with it.
+    - Where the sixth line reads unmet under a pending atlas, the call for active offers the three ways again; from suspended, one line says the offer is answered only under a pending or an active atlas.
+    - No answer line is removed or rewritten; the guidebooks call is refused by status under a suspended atlas.
   - What a status allows:
     - Work under an atlas is a work item whose destination names that atlas by its `atlas` key.
     - Work under no atlas is touched by no status.
@@ -847,7 +858,7 @@ To archive the item:
 | a pre-mapped destination | Pre-mapped destination | Repeating work defined once: a destination whose three documents — its intent, its requirements and its map — are approved together by your word, recorded with its date. Until then it reads not approved; approved, it changes only as a new numbered version, every one kept; you may withdraw it, and it returns only as a new version. No job is made from one not approved or withdrawn. It is setup of its atlas, strongly preferred under one, and is never navigated or built. An approved one naming its atlas lets that atlas, where it expects repeating work, be activated; the approval activates nothing itself. |
 | a job | Job | A destination that points at one pre-mapped destination and the version it started from, holding only what differs: your own facts. It changes and adds no requirement and has no map of its own; its navigation holds a copy of that version's map. It keeps its version; a new version is a new job. |
 | a way to a destination | Map | The way to one destination, one map per destination: the process, the stack, the judgements, the inputs, and how it was done before agents. |
-| an atlas | Atlas | The highest-order thing in the plans, above a destination, spanning its own goals and its own architecture of the work so that context stays discrete: a folder holding three documents of yours — the vision, the intent and the architecture — verbatim, your charter verbatim where given, or made with you (it is optional), and the skill's `atlas.md`; several destinations serve it, each naming it by its atlas key or leaving the key empty; the destination skill proposes the destinations that would serve it, in its file, on your call, for you to make or strike. Its status — active, pending or suspended, set only on your word — says whether work may start under it; an atlas made before the status reads as active. Its record says whether repeating work is expected; one that expects it is activated only once a pre-mapped destination naming it is approved. |
+| an atlas | Atlas | The highest-order thing in the plans, above a destination, spanning its own goals and its own architecture of the work so that context stays discrete: a folder holding three documents of yours — the vision, the intent and the architecture — verbatim, your charter verbatim where given, or made with you (it is optional), and the skill's `atlas.md`; several destinations serve it, each naming it by its atlas key or leaving the key empty; the destination skill proposes the destinations that would serve it, in its file, on your call, for you to make or strike. Its status — active, pending or suspended, set only on your word — says whether work may start under it; an atlas made before the status reads as active. Its record says whether repeating work is expected; one that expects it is activated only once a pre-mapped destination naming it is approved. Its making offers guidebook making, answered by a guidebook written for it, by guidebooks you name, or by a skip on your word, and its checklist shows the answer without refusing. |
 | a vision | `vision.md` | One of the atlas's three required documents, yours verbatim, or made with you by interview when you ask; validated for the problem, the target user and the desired future outcome, and against the charters; the atlas's description is derived from it and marked so. |
 | an architecture | `architecture.md` | One of the atlas's three required documents, yours verbatim, or made with you by interview when you ask; the skill reads it as given, validated for its foundation: languages, frameworks, hosting, data layers, operational baselines. |
 | a charter | `charter.md` | Terms in your words, optional, at two levels: the roadwork folder's, for every atlas and the only terms for work under no atlas; and an atlas's, saying only what differs, which holds for work under that atlas. What it usually covers: its scope, what is in and what is out; when it ends, how success is seen, who decides, how its destinations rank, standing constraints, the parties, the change rule; and last a purpose, where you want one. Made, received or changed with you by `/roadwork-charter`, given at an atlas's making, or placed by hand; read by the atlas skill, the destination skill and the spec skill, and by the navigation where it reads further up, the folder's first; enforced by nothing. |
