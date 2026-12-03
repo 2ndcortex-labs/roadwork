@@ -136,6 +136,14 @@ A guidebook is enforced by nothing: no step blocks, refuses or warns
 because no guidebook exists or none is drawn on; `drawn` printing `none`,
 no guidebook is read, the line reads `none` and the navigation proceeds.
 
+**The map, before decomposing.** Then read the destination's map, whole,
+before anything is decomposed: `maps/<destination-slug>.md`, or the map the
+requirements file's **Map:** line names; a job reads its copied map, the
+version's `map.md`. Note its `## Process` steps and, where it has one, its
+`## Waypoints` section. A destination with no map has none to read; say so
+in the read-back of §3, and the navigation proceeds. The map proposes; it
+enforces nothing (the constitution's bullet "Waypoints").
+
 ## 2. Decompose
 
 One item per coherent deliverable: a new capability is a **feature**; a
@@ -156,14 +164,40 @@ doubt".
 - Each item covers requirement numbers of the version, as any item covers its destination's.
 - The group, its name and its sanity todo are the job's own, by the job's slug.
 
+**A route or a plain breakdown.** A navigation is a route of waypoints or a
+plain breakdown; both are whole navigations. A waypoint is a named state
+where part of the destination is usable or checkable; the work items are the
+travel to it, and a waypoint is never itself worked.
+- Where the map lists waypoints in its `## Waypoints` section, propose those, in the map's order, names as the map gives them.
+- Otherwise propose a waypoint for each map step whose end is a state someone can use or check; the session agent judges the fit.
+- A step that does not fit as a named state gives no waypoint; the read-back names the steps passed over.
+- A job draws its waypoints from its copied map the same way.
+- Where the destination has no map, propose a plain breakdown and no waypoint.
+- In a route every waypoint has at least one work item, and every work item has exactly one waypoint; propose no empty waypoint.
+- The sanity todo and a cohortmeister carry no waypoint and count under none.
+- A waypoint adds no dependency: no `blocked-by`, `blocking` or `external` is written from one.
+- A name is one line, no backtick and no ` — `; a work item may read the same title as a waypoint and is not it.
+
 ## 3. Read back — once
 
-One message: the numbered requirements as you read them; the proposed
+One message: the numbered requirements as you read them; the route, before
+the proposed items — each proposed waypoint in order, numbered, with its
+work items under it — or the words `plain breakdown`, with the map read or
+`no map`; where map steps were passed over, one line naming them; then one
+line inviting corrections: "Correct, strike or name waypoints here, with a
+map or without; a route you name is written as any." The proposed
 items (title, kind, home, requirement numbers, dependencies); the
 proposed order; every "home: ask" as a question with your
 recommendation; then the two questions — anything to add to the notes?
 any comments on the reading? Wait once. Fold what comes back ("answers
-not required"); a "no" or silence means proceed as proposed.
+not required"); a "no" or silence means proceed as proposed. A waypoint the
+Operator strikes is dropped, its work items moved to the waypoint the
+Operator names for them, else to the next waypoint in the order, or the one
+before where it was last; a waypoint
+they name is placed where they say; waypoints they name for a destination
+with no map make a route, the session agent assigning the work items unless
+they do. What is written follows their answer; every waypoint keeps at
+least one work item.
 
 Close with three blocks in this order: `go with recos` — nothing to add,
 proceed as proposed; `go with recos except:` — proceed except as listed
@@ -181,6 +215,11 @@ one item form; this skill adds nothing to it), with:
   derived feature and todo");
 - the line **Destination:** `<destination-slug>` (the destination's intent read) under the item's owner
   line — the item's one destination, the group's, its intent read at §1; no frontmatter key;
+- on a route, the line `**Waypoint:** <name>` directly under the Destination
+  line and above the Map line — the waypoint the item travels to, its name
+  bare, as the route names it, no backticks; exactly one per work item; no
+  frontmatter key; a plain breakdown writes no Waypoint line, and neither
+  does the sanity todo;
 - the line **Map:** `<map-slug>` under it when the destination names one —
   inherited by every item of the group; no frontmatter key;
 - the filer's reading and the numbered "not decided" list as `/roadwork-ingest` requires; an answer by number
@@ -195,7 +234,7 @@ one item form; this skill adds nothing to it), with:
 - For a job: the citation names both files by path, `From <home>/destinations/<job-slug>.prd.md, requirements <n, n> of <home>/destinations/pre-mapped/<pre-mapped-slug>/<job-of-version>/prd.md:`.
 - For a job: those requirement numbers are the version's.
 - For a job: the notes end with `under step <n> of the copied map`.
-- For a job: the lines are **Destination:** `<job-slug>` and **Map:** `<pre-mapped-slug>`.
+- For a job: the lines are **Destination:** `<job-slug>` and **Map:** `<pre-mapped-slug>`, on a route the Waypoint line between them.
 - the item's folder under `<kind>/<destination-slug>/`; an existing item cited from `unnavigated/` — or from another destination's folder, on the Operator's word [proposed: a re-navigation's move, the same act] — is moved there in the same act, moved whole.
 
 A navigation should generally exist immediately after a destination is established. Where unnavigated items exist — filed before the navigation existed — they should helpfully inform the navigation, to a degree: read them for the requirements they already answer, cite them, never file them twice (the Operator, 2026-09-18).
@@ -208,6 +247,14 @@ indented block beneath it — the items in execution order
 (dependencies first, then `road-level` — `main` before `secondary` before `side` — then your judgment, parallel items adjacent; the block among the other destinations' by `bucket-list-priority` descending, informing the judgement that places it) — placed
 whole where you judge the programme belongs. "Section in ordering.md to order group
 execution."
+
+On a route the block runs: the sanity todo's line first, heading it as
+above; then the work items waypoint by waypoint, in the route's order; inside
+each waypoint, dependencies first, then `road-level`, then your judgment;
+cohortmeisters, where a later step files them, stay last. The listing is an
+order of reading and enforces nothing: a work item whose dependency sits
+under a later waypoint is listed under its own waypoint, its `blocked-by`
+unchanged. A plain breakdown's block is ordered as the paragraph above says.
 
 ## 6. The sanity todo — created last
 
@@ -224,13 +271,20 @@ notes = the group list; its `todo.md` carries, after the notes:
 - **Guidebooks read:** the guidebooks read at §1, slugs in
   backticks, comma-separated, or `none`.
 - **Group:** every reference with kind and home.
+- **Waypoints:** on a route only, directly after **Group:**, the line
+  `- **Waypoints:**` alone, then the route as a numbered list, one line per
+  waypoint in its order, `<n>. <name> — <reference>, <reference>`, its work
+  items' references; the sanity todo itself is under none. A plain breakdown
+  writes no such part.
 - **Requirement → item:** each numbered requirement and the item(s)
   covering it, or "deliberately dropped: <why>".
 - **Item → requirements:** each item and its numbers.
 - **Checklist** (for `/roadwork-navsanity` and the Operator): completeness —
   every requirement covered or dropped on purpose; no item without a source;
   kinds and homes right; dependencies consistent (both sides agree, no
-  cycle, nothing points up); order workable; group name on every member.
+  cycle, nothing points up); order workable; group name on every member; on
+  a route, every waypoint with a work item and every work item under one
+  waypoint.
 
 **A job's map copy.** A job's sanity todo gains one part, placed above the group list — here the `- **Group:**` line, not the notes as a whole: after **Guidebooks read:** and before **Group:**.
 - Its heading line, on its own line: `Map copy: <pre-mapped-slug>, version <n>, copied <YYYY-MM-DD>`, the date today's.
@@ -249,7 +303,8 @@ it. Nothing in the group starts before it is verified and archived.
 ## 7. Save and hand back
 
 Save in the register. Reply with: the destination's path; the group name; the group list
-with kinds and homes; the requirement → item mapping's gaps, if any; the
+with kinds and homes; the route — each waypoint in order, by name, with its
+work items — or the words `plain breakdown`; the requirement → item mapping's gaps, if any; the
 block's place in `ordering.md`; the sanity todo's reference. End with the
 offer, one invocation in its own code block, preceded by its sentence (offer form), never invoked: `/roadwork-navsanity <group>` (until that
 skill exists: the Operator reads the sanity todo and archives it by
@@ -273,4 +328,6 @@ Operator's spec-writing guidelines — and get its verification rounds.
 Never build; never interview beyond the one read-back (each item's
 `/roadwork-intentify` is its own); never file an item outside `/roadwork-ingest`'s form;
 never read a PRD from anywhere but `destinations/`; never make or amend a destination (that is `/roadwork-destination`); never create the sanity todo
-first; never archive, move, or strike anything.
+first; never archive, move, or strike anything; never a file or folder for a
+waypoint, never a waypoint without a work item, and never a `blocked-by`,
+`blocking` or `external` written from a waypoint.
