@@ -1,6 +1,6 @@
 ---
 name: roadwork-navsanity
-description: Runs six sanity checks over one group and fixes what the Operator agrees to.
+description: Runs the sanity checks over one group, a route's waypoints among them, and fixes what the Operator agrees to.
 when_to_use: Use when the user says /roadwork-navsanity <group>, "sanity-check this group", "is this group right".
 argument-hint: <group>
 ---
@@ -48,12 +48,17 @@ and homes, the requirement → item and item → source mappings, the
 checklist. A hand-made group's sanity todo blocks only members **not yet
 in process** (`in-process` empty); a destination's group blocks every member
 (that is `/roadwork-nav-to-destination`'s doing). Never create it before reading the
-group.
+group. A destination's sanity todo, `todo/<destination-slug>-sanity`, at
+`todo/<destination-slug>/<destination-slug>-sanity/todo.md` or the same under
+`archive/`, exists archived or not: it is never filed again, and a run, a
+waypoint change and its line are written into it where it sits.
 
 ## 2. Read everything — with sub-agents for breadth
 
 Every member's item file, `intent.md`, `plan.md`, `spec.md`, `GATES.md`
-if any; the PRD if any; the group's block in the register's
+if any; the PRD if any; the sanity todo's `- **Waypoints:**` part, where it
+carries one, and the item file of every work item under the destination's
+two folders, `archive/` included; the group's block in the register's
 `ordering.md`; every `blocking` / `blocked-by`
 among members and to items outside the group.
 
@@ -67,7 +72,7 @@ Operator. Every finding in step 3 is yours, made from their reports and
 your own reading; a report you did not read is not a check that ran.
 Record in the run which checks were gathered by sub-agent.
 
-## 3. The six check types
+## 3. The check types — six, a seventh over cohorts, an eighth over waypoints
 
 Each ends "clean" or a numbered finding with the file it points at
 (evidence gathered by sub-agent where step 2 dispatched one; the finding
@@ -96,6 +101,17 @@ itself is yours):
    outside; disjoint ownership; one cohortmeister per cohort, every member
    in its `blocking` and naming it in `blocked-by`; the CM's plan in the
    PLAN form; cohorts last in the block.
+8. **Waypoints** — run where the sanity todo carries the `- **Waypoints:**`
+   part with at least one line: a route. A waypoint's work items are every
+   work item under the destination's two folders, `archive/` included, whose
+   `**Waypoint:** <name>` line names it, compared exact after trimming; the
+   sanity todo and a cohortmeister count under none.
+   - Each waypoint no work item names is reported by its name, as an empty waypoint.
+   - Each open work item of the destination, not the sanity todo and not a cohortmeister, with no Waypoint line, or naming a waypoint not in the list, is reported by its reference, as uncovered; the sanity todo and a cohortmeister are never reported uncovered.
+   - An archived work item with no Waypoint line is not reported and counts under no waypoint.
+   - A work item whose dependency sits under a later waypoint is noted in one bullet, `<reference> (<its waypoint>) waits on <reference> (<the later waypoint>); noted, nothing changes`.
+   - The note changes nothing: no dependency is rewritten and no order is enforced from a waypoint.
+   - On a plain breakdown, no Waypoints part, this check type prints `not a route` and nothing else.
 
 ## 4. Ten checkup questions — one round
 
@@ -119,6 +135,10 @@ relevant findings attached and a recommendation, closed after the questions with
 11. Are the cohorts right — anything in a cohort that depends on
     something else, or two members that would write the same files?
 
+The Waypoints check's findings — an empty waypoint, an uncovered work item,
+a note — are attached to question 7, the order, with your recommendation of
+a waypoint change of §5 where one would mend them; a note asks for nothing.
+
 ## 5. Re-write — on the Operator's word, per change
 
 Apply only what the Operator said yes to, one change at a time:
@@ -137,25 +157,65 @@ line naming the change. **Never delete** an item, withdraw one, strike an
 ordering line, or touch `spark/`: a duplicate or a dead item is reported
 and left to the Operator and `/roadwork-verify-and-archive`.
 
+**The waypoint changes — on the Operator's word, one at a time.** Five
+changes, taken in the round or on the Operator's word in any later message
+naming one; each writes one line at the end of the sanity todo, wherever it
+sits, archived or not:
+`**Waypoint change (<YYYY-MM-DD>, the Operator):** "<their words>" — <what changed>`,
+their words whole, today's date. A waypoint is reached when every work item
+naming it is archived, whatever the disposition; one no work item names is
+not reached (the constitution's bullet "Waypoints").
+
+- **Add** — a name, its place in the order, and at least one work item moved to it: its line joins the part at that place, the numbers re-run, each moved item's Waypoint line rewritten to it.
+- **Rename** — the part's line and the Waypoint line of every work item naming it, archived ones included, rewritten to the new name.
+- **Reorder** — the part's lines and numbers change; no work item's line changes.
+- **Strike** — its line leaves the part, the numbers re-run; its work items move to the waypoints the Operator names, their Waypoint lines rewritten; an empty waypoint moves nothing.
+- **Move** — one work item's Waypoint line, not the sanity todo's and not a cohortmeister's, which are never given one, changes to another listed waypoint, written directly under its Destination line where it had none; the part's references follow.
+- A work item filed after the navigation is named into the route by a move; until then this check reports it uncovered.
+- Striking the last waypoint removes the part and every Waypoint line: the navigation is then a plain breakdown.
+
+Refusals, each one line, writing nothing — no file changes and no change line:
+- A reached waypoint is never renamed: "Refused: <name> is reached; a reached waypoint is never renamed."
+- A reached waypoint is never struck, gains no work item and loses none; a strike, or a move into or out of it, is refused the same way, naming the change.
+- An add that moves no work item, a move or strike that would take a waypoint's last work item without striking it, or a strike leaving a work item under no waypoint, is refused, saying what is missing.
+- A name holding a backtick or ` — `, or already in the list, is refused, saying why.
+
+A waypoint change writes the `- **Waypoints:**` part, the Waypoint lines it
+names and its change line, and nothing else: no `**Cross-items**` line, and
+the Group line and the requirement and item mappings are not touched.
+No waypoint change writes `blocked-by`, `blocking` or `external`, and none
+rewrites the order file: the block's order is the order of reading, kept by
+the re-order above where the Operator asks.
+
 ## 6. Record the run
 
 In the sanity todo, a dated section `## Run <n> — <date>`: the six check
-results (clean or findings), the ten answers verbatim, and every change
-made as `- change: <ref> — <what>`. The sanity todo is the group's audit
+results (clean or findings), the seventh's and the eighth's where they ran —
+the eighth's `not a route` on a plain breakdown — the ten answers verbatim, and every change
+made as `- change: <ref> — <what>`; a waypoint change is recorded by its own
+`**Waypoint change**` line, as §5 says. The sanity todo is the group's audit
 trail; the skill may run again, each run its own section.
 
 Save in the register.
 
 ## 7. Hand back
 
-Reply with: the source; the six results in one line each; the changes
-made; what remains open. End with the offer, one invocation in its own code block, preceded by its sentence (offer form), never invoked:
+Reply with: the source; the six results in one line each, then the
+seventh's where it ran and the eighth's — on a route its findings and notes,
+each empty waypoint by name and each uncovered work item by reference; on a
+plain breakdown `not a route`; the changes
+made; what remains open. A reply to a waypoint change names the change
+made, or its refusal in one line. End with the offer, one invocation in its own code block, preceded by its sentence (offer form), never invoked:
 `/roadwork-verify-and-archive todo/<group>-sanity given group is right` — the word recorded in the run's section before the archive skill runs — or, once said, `/roadwork-verify-and-archive todo/<group>-sanity` alone;
 otherwise the change awaiting their word or the next run; plus the
 top-most unblocked item in `ordering.md` with its skill. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
 
 ## Never
 
-Never delete, withdraw, or strike; never act without the Operator's
+Never delete, withdraw, or strike a work item or an order line — a waypoint
+is struck only by §5's change, on the Operator's word; never act without the Operator's
 word; never build; never archive (that is `/roadwork-verify-and-archive`); never touch
-`spark/`; never a second interview beyond the ten questions.
+`spark/`; never a second interview beyond the ten questions; never rename or
+strike a reached waypoint, or move a work item into or out of one; never a `blocked-by`, `blocking` or
+`external` written from a waypoint, and never a step refused or delayed
+because of one.

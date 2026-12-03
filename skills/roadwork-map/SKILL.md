@@ -111,6 +111,12 @@ The root nodes for a map:
   section.
 - **Before agents** — how it was done by hand, by whom, with what record.
 - **Process** — the steps in order.
+- **Waypoints** — asked once, after the Process: which states along the
+  process are waypoints — named states where part of the destination is
+  usable or checkable — each named in the Operator's words, one line, no
+  backtick and no ` — `, with the step after which it is reached; your
+  recommendation drawn from the steps whose end someone can use or check;
+  "none" is an answer and writes no section.
 - **Stack** — the destination's requirements file's Stack section read first (`destinations/<destination-slug>.prd.md`; a map that keeps a name of its own reads its destination's) and read back — the guidebooks drawn on and the changes to their stacks, or that the file names none, or carries no Stack section; a named guidebook that resolves to no file, or carries no Stack section, said and asked; then one round of two questions: which guidebooks beyond those the file names this map draws on for its stack, every open guidebook listed as the bare `/roadwork-guidebook` lists them, "none" an answer, one named on the Operator's word copied like the file's, after them, and named on the `Changes of this map:` line as added on the Operator's word; and the map's own extensions or modifications of the copied stacks, "none" an answer. Where no guidebook is drawn on for the stack — the file names none, or carries no Stack section, and the Operator adds none — the map's own stack is asked in their place: the assets the steps use, what the project holds by path, and the tools they call on from outside the tree, in the Operator's words. The guidebooks are never changed by the choice.
 - **Judgements** — the calls a person makes along the way, and on what.
 - **Inputs** — what the way starts from and consumes.
@@ -140,6 +146,10 @@ _Map, made <date> by /roadwork-map; open until retired._
 1. <step>
 2. …
 
+## Waypoints
+1. <name> — reached after step <n>
+2. …
+
 ## Stack
 _From guidebook `<guidebook-slug>`, § Stack:_
 <that guidebook's Stack section, verbatim>
@@ -156,6 +166,15 @@ Changes of this map: <the map's own extensions or modifications; a guidebook add
 ## Changelog
 - <date>: made.
 ```
+
+The `## Waypoints` section is optional: written only where the Operator named
+waypoints at the interview, directly after `## Process`, a numbered list in
+the order the waypoints are reached, each line `<n>. <name> — reached after
+step <n>`, the step a number of the Process. Where the answer was "none" the
+section is not written. A map without it stays in form: it is read as
+before, and no skill rewrites it to add one; the navigation draws waypoints
+from its Process instead (the constitution's bullet "Waypoints"). The
+section enforces nothing.
 
 (The copied Stack sections and the first Changes line are separated by one blank line; the two Changes lines are adjacent; where the map's own stack stands in the copies' place it is a list, then one blank line, then the two lines.)
 
@@ -178,10 +197,15 @@ Guidebooks line and the excerpts may be added or changed as any update.
 The Stack node is asked when the Operator names the stack among what changes, and whenever the requirements file's `Guidebooks drawn on:` line names a guidebook of which the map's Stack section carries no excerpt — said at the read-back; "none" an answer each time.
 The Process keeps its numbers; a dropped step is struck ("~~n.~~ dropped
 <date>: <why>"), never renumbered, so that plans citing steps stay true.
+The Waypoints node is asked at an update when the Operator names the
+waypoints among what changes; an update may add, change or drop the
+section. A navigation already made keeps its route: a map's change rewrites
+no sanity todo and no work item.
 
 The map of a pre-mapped destination — its requirements file carries the
 `pre-mapped-state` key — is its draft map, changed by an update as any map.
 - The update writes nothing in the requirements file and no version folder; the state stays as it is.
+- An approved version's `map.md` is never changed for waypoints; the draft may gain a `## Waypoints` section, carried by the next version approved and by every job copied from it.
 - After an update where the state is approved, the reply says in one line that the draft differs from the current version, which stays current until the approve call's word:
 
   ```
@@ -198,7 +222,7 @@ Then the interview of §3, shortened to what the source leaves open: read
 back your reading of the source into the six parts and the guidebooks it
 draws on, its stack mapped onto the Stack section's order — a named guidebook that resolves to no file said and asked, the Stack node asked where the source names none — ask the two
 questions, then only the rounds the gaps need. The map is written as §4;
-its first changelog line names the source. The source file stays beside
+its first changelog line names the source; the Waypoints node is asked once, as in §3. The source file stays beside
 it and moves with it to `archive/`.
 
 ## 6. Save and hand back

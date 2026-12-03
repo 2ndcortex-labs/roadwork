@@ -103,6 +103,8 @@ not hidden). The round closes with two blocks in this order — `archive, <dispo
   overwritten. The copy is written in the same act.
 - Save in the register.
 
+**After the act, the waypoint's test.** Once the whole act is done, and before the destination's test below, the skill tests the waypoint of each archived work item that carries a `**Waypoint:** <name>` line — once per waypoint, however many of its work items the act archived. It reads the route from the destination's sanity todo, `todo/<destination-slug>/<destination-slug>-sanity/todo.md` or the same under `archive/`, its `- **Waypoints:**` part; no route, no test. Only a name listed in that part is tested, compared exact after trimming; a Waypoint line naming no listed waypoint is tested for nothing and told nothing. A waypoint's work items are every work item under the destination's two folders, `archive/` included, whose Waypoint line names it. The waypoint is now reached where every one of them is archived — its folder under `archive/` — whatever the disposition; one no work item names is not reached. The test writes nothing, and nothing in the act waited on it: an archive is never refused or delayed because of a waypoint, an earlier waypoint still open included.
+
 **After the act, the destination's test.** Once the whole act is done — a batch and a cascade test once, after the whole act — the skill tests the destination of each archived item, the folder it was archived under; `unnavigated` is never tested. A tested destination is now done where it is built — only struck group blocks in `ordering.md` cite it — holds no open work item (a folder directly under `todo/<destination-slug>/` or `feature/<destination-slug>/`, `archive/` left out, its `disposition` empty) and is not pre-mapped: the tests of the bare `/roadwork-destination` and the inventory page; a job is tested as any destination. The test writes nothing and moves no file of a destination.
 
 ## 4. Offer the next step — ordering- and group-aware
@@ -129,9 +131,12 @@ was skipped when it was. Offer only — never invoke.
 
 The telling's offer follows the next-step offer and precedes the back offers, its id the next after the next-step offer's. It is an offer only: this skill never archives a destination, and nothing waits on the offer.
 
+**The waypoint's telling.** Where a tested waypoint (§3) is now reached, the hand-back prints, once per waypoint, the line `Waypoint reached: <name>, of <destination-slug>.`; directly under it, only where a work item of the waypoint was archived with a disposition other than `shipped`, the line `Not shipped under it: <reference> (<disposition>), …`, each such work item by its reference, plain, no backticks, with its disposition, joined with `, `; then the acceptance in one box, opening with its id: "Typing this records your acceptance of <name> (to add one dated line; nothing waits on it):" and the box `/roadwork-destination <destination-slug> waypoint <name> accepted:`, ending at the colon for the Operator to complete with their words, or the client's as relayed. The waypoint's telling follows the next-step offer and precedes the destination's telling, its ids in printing order. The Operator is told, not asked: no acceptance is waited on or reminded of, and a waypoint may be reached and never accepted.
+
 End with the back offers as `/roadwork-ingest` §5b computes them — up to five, most recent first, as offers only. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
 
 ## Never
 
 Never archive without the Operator's word; never touch `spark/`; never strike an ordering line
 for an item that stays open; never invoke the next skill; never archive a destination — its telling offers the call.
+Never refuse, delay or block an archive because of a waypoint; never write a waypoint's acceptance — its telling offers the call; never a `blocked-by`, `blocking` or `external` written from a waypoint.

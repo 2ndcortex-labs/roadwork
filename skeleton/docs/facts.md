@@ -16,7 +16,7 @@ One fact per numbered line, in plain words, ending with the term `/roadwork-help
 13. A product requirements document is a destination: one file per destination, made with you, then broken into a group of items. — PRD
 14. A destination has a fixed shape: a header with its priority and its atlas, the destination in a paragraph, numbered requirements, what is out, and how success is seen. — Destination
 15. Navigating to a destination creates a sanity todo last; nothing in the group starts until you say the group is right. — Sanity todo
-16. The sanity check runs six kinds of check over a group — completeness, provenance, shape, dependencies, order, scope — and a seventh over any cohort in it. — Check types
+16. The sanity check runs six kinds of check over a group — completeness, provenance, shape, dependencies, order, scope — a seventh over any cohort in it, and an eighth over a route's waypoints. — Check types
 17. One pass of the sanity check is recorded as a dated section in the group's sanity todo; it may run again. — Run
 18. A group made by hand has no destination document behind it; its requirements are its members' own claims and the group's line in the order. — Hand-made group
 19. A cohort is a set of features in one group that can be built in parallel by helper agents. — Cohort
@@ -75,3 +75,8 @@ One fact per numbered line, in plain words, ending with the term `/roadwork-help
 72. An atlas's record says whether repeating work is expected; one that expects it is not activated until a pre-mapped destination naming it is approved, and the refusal offers the ways on. — Atlas
 73. Making an atlas offers guidebook making and names the guidebooks the roadwork folder holds; the offer is answered by a guidebook written for the atlas, by guidebooks you name, or by a skip on your word, each recorded. — Atlas
 74. A destination with nothing left to do is done, built or never navigated; Roadwork tells you so when its last work item is archived, on the inventory page and on the bare destination list, and /roadwork-destination <destination-slug> archive moves its files to destinations/archive/ on your word. — Destination
+75. A destination and a waypoint are both arrival points, of different scale: a destination is a discrete and whole arrival point, a necessary element of the final product, arrived at or not; a waypoint is a named state where part of it is usable or checkable. — Arrival point
+76. A work item is the travel between arrival points; a waypoint is never itself worked, and holds only a name, an order and its work items. — Waypoint
+77. A waypoint is a measure of progress: on the inventory page a destination on a route ends its line with how many of its waypoints are reached. — Waypoint
+78. A navigation is a route of waypoints, drawn from the destination's map, or a plain breakdown; you correct the route in its read-back, and change it later through the sanity check, on your word. — Waypoint
+79. A waypoint is reached when every work item under it is archived; the archive that reaches it tells you so and offers your acceptance, and nothing ever waits on a waypoint. — Waypoint
