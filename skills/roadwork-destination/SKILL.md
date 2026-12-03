@@ -1,8 +1,8 @@
 ---
 name: roadwork-destination
-description: Makes, updates or receives a destination — its intent and its product requirements document, the pair a group of items is navigated from.
+description: Makes, updates or receives a destination — its intent and its product requirements document, the pair a group of items is navigated from; proposes an atlas's destinations on the Operator's call.
 when_to_use: Use when the user says /roadwork-destination, "new destination", "where are we going", "here is a PRD", "update the destination".
-argument-hint: "[<new-slug> [pre-mapped] <description> | <new-slug> job of <pre-mapped-slug> <description> | <existing-slug> [approve | withdraw] | <path>]"
+argument-hint: "[<new-slug> [pre-mapped] <description> | <new-slug> job of <pre-mapped-slug> <description> | <existing-slug> [approve | withdraw] | <atlas-slug> propose | <path>]"
 ---
 
 ## Prerequisites
@@ -31,8 +31,9 @@ and why, in the Operator's words, in the item intent's form (the form
 `/roadwork-intentify` §3 writes), interviewed and written first — and
 `<destination-slug>.prd.md`, the product requirements document written from
 it, in a fixed form; `/roadwork-nav-to-destination <destination-slug>` later
-turns the pair into a group of items. This skill only makes, updates or
-receives the two files. A built destination's two files move to
+turns the pair into a group of items. This skill makes, updates or
+receives the two files; on a proposing call it writes an atlas's suggested
+destinations section (§8). A built destination's two files move to
 `destinations/archive/` by hand, together; there is no archive skill.
 A pre-mapped destination is repeating work defined once: its intent, its
 requirements and its map, approved together by the Operator's word (§7),
