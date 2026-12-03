@@ -416,7 +416,7 @@ The skill makes a core document by interview when the Operator asks, and only th
 3. The rounds ask the document's parts, one question a part, in the order of §4e's table, in `/roadwork-intentify`'s round form (its "Format each round"): a ❓ line per question, naming its part, then exactly one ➡️ recommendation.
 4. Each recommendation is drawn from the charters and the documents already there — for a re-make, the document's current words on that part first — and marked `(the agent's reading)`. Where nothing read bears on a part, the recommendation says so and proposes no words: the part is the Operator's to say.
 5. `does not apply` is written only when the Operator says so, and the document then says so under that part. A part the Operator leaves without words is written as its heading with no text under it, and validating reports it not found.
-6. Close each round as `/roadwork-intentify` closes an ordinary round, with `go with recos` and `go with recos except:`. A further round asks only what an answer left open.
+6. Close each round as `/roadwork-intentify` closes an ordinary round, with `go with recos` and `go with recos except:`. A further round asks only what an answer left open. A part left without words is not left open, and is not asked again.
 7. When no question is left, print the document whole, then one sentence and one word in its own box:
 
 ```
