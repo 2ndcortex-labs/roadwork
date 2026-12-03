@@ -269,7 +269,7 @@ the intent did not give, unless marked `[proposed]`. A Dependencies entry is tag
 
 **The Stack section.** The Reference line names what the plan's marks
 are read against: the map's Stack section where the item carries a Map
-line (`maps/<map-slug>.md`), the destination's requirements file's Stack
+line (`maps/<map-slug>.md`; for a work item of a job, its version's `map.md`), the destination's requirements file's Stack
 section where it carries none and
 `destinations/<destination-slug>.prd.md` has one, `none` where neither;
 the reference is read before the plan is drafted.

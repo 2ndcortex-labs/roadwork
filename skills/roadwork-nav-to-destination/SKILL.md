@@ -61,8 +61,9 @@ Refused: <destination-slug> is a pre-mapped destination; only its jobs are navig
 ```
 Refused: version <n> of <slug> lacks <file>; the job <job-slug> is not navigated.
 ```
+In that line, `<slug>` is the pre-mapped destination's.
 
-`<slug>` is the pre-mapped destination's. One key set without the other, one absent or empty, reads as an ordinary destination, navigated as one; the reply says so in one line:
+One key set without the other, one absent or empty, reads as an ordinary destination, navigated as one; the reply says so in one line, `<slug>` here the half-set destination's own slug:
 
 ```
 <slug> names half a job pointer; it reads as an ordinary destination.
@@ -191,8 +192,10 @@ one item form; this skill adds nothing to it), with:
   sanity todo's reference** (filled in at step 6), `blocking` on the
   other side, `blocker` re-derived;
 - The item file carries its `**Paths:**` line as `/roadwork-ingest` §3 gives it, when the source names paths.
-- For a job: the citation names the version's file, `From <home>/destinations/pre-mapped/<pre-mapped-slug>/<n>/prd.md, requirements <n, n>:`.
-- For a job: the notes end with `under step <n> of the copied map`; the lines are **Destination:** `<job-slug>` and **Map:** `<pre-mapped-slug>`.
+- For a job: the citation names the job's own file by path, `From <home>/destinations/<job-slug>.prd.md, requirements <n, n>:`.
+- For a job: those requirement numbers are the version's, read in `destinations/pre-mapped/<pre-mapped-slug>/<n>/prd.md`.
+- For a job: the notes end with `under step <n> of the copied map`.
+- For a job: the lines are **Destination:** `<job-slug>` and **Map:** `<pre-mapped-slug>`.
 - the item's folder under `<kind>/<destination-slug>/`; an existing item cited from `unnavigated/` — or from another destination's folder, on the Operator's word [proposed: a re-navigation's move, the same act] — is moved there in the same act, moved whole.
 
 A navigation should generally exist immediately after a destination is established. Where unnavigated items exist — filed before the navigation existed — they should helpfully inform the navigation, to a degree: read them for the requirements they already answer, cite them, never file them twice (the Operator, 2026-09-18).
@@ -229,7 +232,7 @@ notes = the group list; its `todo.md` carries, after the notes:
   kinds and homes right; dependencies consistent (both sides agree, no
   cycle, nothing points up); order workable; group name on every member.
 
-**A job's map copy.** A job's sanity todo gains one part, placed above the group list: after **Guidebooks read:**, before **Group:**.
+**A job's map copy.** A job's sanity todo gains one part, placed above the group list — here the `- **Group:**` line, not the notes as a whole: after **Guidebooks read:** and before **Group:**.
 - Its heading line, on its own line: `Map copy: <pre-mapped-slug>, version <n>, copied <YYYY-MM-DD>`, the date today's.
 - Under it, the text of that version's `map.md`, unchanged, byte for byte, inside one fenced block.
 - The fence is a run of backticks longer than any run in the map; the same run closes it.

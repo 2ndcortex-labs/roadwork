@@ -93,7 +93,8 @@ A batch (`ref && ref`) is refused here: one destination at a time.
    Refused: version <n> of <slug> lacks <file>; the job <new-slug> is not made.
    ```
 5. The job's atlas is the `atlas` key of the version's `prd.md`; its status is read as at the **Atlas** answer (§3).
-   - Under a suspended atlas a job is refused like any destination: the suspended-atlas line below, the job's slug in it, with its **O1** box.
+   - Under a suspended atlas a job is refused like any destination.
+   - The refusal is the suspended-atlas line below, the job's slug in it, with its **O1** box.
    - Under a pending or an active atlas, or under none, the interview of §3 goes on.
 
 **The two calls on an ordinary destination.** A requirements file without
@@ -278,21 +279,25 @@ Do not write either file until they confirm.
 - Then one round. Each part of the version's intent is quoted: its heading and every bullet, in its words.
 - The parts, in the intent's order: Problem, Proposed outcome, Affected users and systems, Constraints, Open questions.
 - Under each quoted part, ask "What differs for this job?", with your recommendation from the description.
+- What differs is the job's own facts: the client, the dates, the inputs, its priority, for example.
 - The answer "no difference" leaves the part out of the job's intent; "nothing" does the same.
 
 Two more questions close the round:
 - The priority is one question of the round; the recommendation is the `bucket-list-priority` of the version's `prd.md`.
-- Last, ask "Is there a fact of this job that fits no part above?"; such a fact is kept under Constraints.
+- Last, ask "Is there a fact of this job that fits no part above?"
+- Such a fact is kept under Constraints.
 - Nothing else is asked: not the atlas, the map, the stack, the crossings or the requirements.
 - No charter decides anything here; a job's terms are its version's.
 
 **Telling a fact from a changed requirement.** Read each answer against the version's numbered requirements, by meaning.
 - An answer changes a requirement where it contradicts one or removes one.
 - An answer adds a requirement where it states an outcome the product must meet that none of them states.
-- Such an answer is not written: name the requirement by its number and words, say the two ways on, then ask again.
+- Such an answer is not written.
+- Name the requirement by its number and words, say the two ways on, then ask again.
 - The two ways on, in one sentence: "A change to the requirements is an ordinary destination of its own, or a new version of `<pre-mapped-slug>`."
 - In doubt, say so in one line; the Operator decides.
-- An answer still changing or adding a requirement at the confirm is left out of both files; the rest is written.
+- An answer still changing or adding a requirement at the confirm is left out of both files.
+- The rest is written.
 
 When every question is answered, ask the Operator to confirm. Offer `/roadwork-nav-to-destination <job-slug> given confirm` in its own block and `confirm` in another, as above; the confirm message carries no guidebook line.
 
@@ -464,14 +469,18 @@ and then §7's approve call.
   ```
 - Under a suspended atlas the update is refused by §1's refusal, unchanged.
 
-**An update of a job** (`<existing-slug>`, its requirements file carrying both keys) reads back what differs and changes only that.
+**An update of a job.** In place of the update above, an update of a job (`<existing-slug>`, its requirements file carrying both keys) reads back what differs and changes only that.
+- It is invoked as the update above is; nothing else of that update runs.
+- It runs no `guidebooks.mjs drawn`, reads no charter, and writes no folder-charter part on the Destination line.
 - Read both files back whole, and the version's intent in `destinations/pre-mapped/<pre-mapped-slug>/<n>/intent.md`.
 - Ask what changes, in the job interview's form (§3), quoting the version's intent for each part asked.
 - Each answer is tested against the version's requirements as §3 says; one changing or adding a requirement is not written.
 - It never tests the pre-mapped destination's state: an open job runs on, the pre-mapped destination withdrawn or not.
 - Under a suspended atlas a job's update is refused by §1's refusal, as any update.
-- The two keys and the pointer line never change by an update; the atlas, map, stack and charter questions are not asked.
-- On confirm, rewrite the changed parts and `## What differs`; add one dated `## Changelog` line, and `; updated <date>` to the intent's status.
+- The two keys and the pointer line never change by an update.
+- The atlas, map, stack and charter questions are not asked.
+- On confirm, rewrite the changed parts and `## What differs`.
+- Add one dated `## Changelog` line, and `; updated <date>` to the intent's status.
 
 ## 5. A document arrives
 
@@ -525,7 +534,7 @@ Then, except for a pre-mapped destination, which is never navigated, and a job, 
 /roadwork-guidebook <guidebook-slug> <description>
 ```
 
-Then, where the roadwork folder holds no charter — no `charter.md` at its root — one line with one box: nothing waits on a charter, and the offer runs nothing — "The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:":
+Then, except for a job, which reads no charter, where the roadwork folder holds no charter — no `charter.md` at its root — one line with one box: nothing waits on a charter, and the offer runs nothing — "The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:":
 
 ```
 /roadwork-charter folder

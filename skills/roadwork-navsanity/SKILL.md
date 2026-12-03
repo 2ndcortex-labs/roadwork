@@ -38,7 +38,7 @@ A batch (`ref && ref`) is refused here: one group at a time.
 Find every member in the register by the `group` key. Find the source: the destination path the
 members cite (`destinations/<destination-slug>.prd.md`), else "hand-made: the members' own claims plus the group's
 line in `ordering.md`". Refuse a group with no members, naming it.
-Where the destination is a job — its requirements file carries both `job-of` and `job-of-version` — its requirements are those of its version, read in `destinations/pre-mapped/<pre-mapped-slug>/<n>/prd.md`; wherever this skill reads the PRD, it reads that file.
+Where the members' **Destination:** line names a job — a destination whose requirements file carries both `job-of` and `job-of-version` — its requirements are those of its version, read in `destinations/pre-mapped/<pre-mapped-slug>/<n>/prd.md`; wherever this skill reads the PRD, it reads that file.
 
 ## 1. Ensure the sanity todo
 
