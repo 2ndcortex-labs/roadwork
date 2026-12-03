@@ -423,6 +423,7 @@ Destination: <job-slug> (`destinations/<job-slug>.prd.md`). Interview: <date>. F
 ```
 
 - The Destination line ends with the folder's charter part, written at the making, as for any destination's intent above.
+- Where the copied `atlas` key names an atlas, an Atlas line with its charter part follows, as in any destination's intent.
 - A part answered "no difference" or "nothing" has no heading.
 - A fact fitting no part stands under `## Constraints`.
 
@@ -473,7 +474,7 @@ and then §7's approve call.
 **An update of a job.** In place of the update of an ordinary destination (**An update**, above), an update of a job (`<existing-slug>`, its requirements file carrying both keys) reads back what differs and changes only that.
 - It is invoked as an ordinary destination's update is; nothing else of that update runs.
 - It runs no `guidebooks.mjs drawn`.
-- It changes what differs and leaves every other line of both files as it stands.
+- It changes what differs, the changelog and the status line; every other line of both files stays as it stands.
 - Read both files back whole, and the version's intent in `destinations/pre-mapped/<pre-mapped-slug>/<n>/intent.md`.
 - Ask what changes, in the job interview's form (§3), quoting the version's intent for each part asked.
 - Each answer is tested against the version's requirements as §3 says; one changing or adding a requirement is not written.

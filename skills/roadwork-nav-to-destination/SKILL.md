@@ -192,7 +192,7 @@ one item form; this skill adds nothing to it), with:
   sanity todo's reference** (filled in at step 6), `blocking` on the
   other side, `blocker` re-derived;
 - The item file carries its `**Paths:**` line as `/roadwork-ingest` §3 gives it, when the source names paths.
-- For a job: the citation names both files by path, `From <home>/destinations/<job-slug>.prd.md, requirements <n, n> of <home>/destinations/pre-mapped/<pre-mapped-slug>/<n>/prd.md:`.
+- For a job: the citation names both files by path, `From <home>/destinations/<job-slug>.prd.md, requirements <n, n> of <home>/destinations/pre-mapped/<pre-mapped-slug>/<job-of-version>/prd.md:`.
 - For a job: those requirement numbers are the version's.
 - For a job: the notes end with `under step <n> of the copied map`.
 - For a job: the lines are **Destination:** `<job-slug>` and **Map:** `<pre-mapped-slug>`.
