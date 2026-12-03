@@ -142,6 +142,16 @@ const topItems = []; // unnavigated positions: refs in order
 }
 
 // --- destinations -------------------------------------------------------------
+// A pre-mapped destination: its requirements file's header carries `pre-mapped-state`. Its line, in place of the
+// navigation state and with no item counts: `pre-mapped · <state>[, version <n>]`, the version where `pre-mapped-current`
+// holds one; a state none of the three reads as not approved, said by the tail ` (state unreadable)`.
+const PM_STATES = ['not approved', 'approved', 'withdrawn'];
+function premappedLine(fm) {
+  if (!('pre-mapped-state' in fm)) return null;
+  const s = String(fm['pre-mapped-state']);
+  const version = fm['pre-mapped-current'] ? `, version ${fm['pre-mapped-current']}` : '';
+  return PM_STATES.includes(s) ? `pre-mapped · ${s}${version}` : `pre-mapped · not approved${version} (state unreadable)`;
+}
 const destinations = [];
 if (isDir(join(root, 'destinations'))) {
   for (const f of readdirSync(join(root, 'destinations')).filter((n) => n.endsWith('.prd.md')).sort()) {
@@ -156,7 +166,7 @@ if (isDir(join(root, 'destinations'))) {
     const struck = blocks.filter((b) => b.slug === slug && b.struck);
     const nav = unstruck.length ? `navigated ${unstruck[0].date}` : struck.length ? 'built, every item archived' : 'not yet navigated';
     const pos = (unstruck[0] || struck[0] || { pos: Infinity }).pos + (unstruck.length ? 0 : 0.5);
-    destinations.push({ slug, priority, atlas, title, nav, block: unstruck[0] || null, pos });
+    destinations.push({ slug, priority, atlas, title, nav, block: unstruck[0] || null, pos, premapped: premappedLine(fm) });
   }
 }
 function destOrder(a, b) {
@@ -398,8 +408,9 @@ function bullets(rows) {
   }
 }
 const emptied = (rows) => rows.length > 0 && !rows.some(({ it }) => keepItem(it));
-const destinationRows = (d) => (d.nav === 'not yet navigated' ? [] : orderedItems(d.slug, d.block ? d.block.items : []));
+const destinationRows = (d) => (d.premapped || d.nav === 'not yet navigated' ? [] : orderedItems(d.slug, d.block ? d.block.items : []));
 function destinationLines(d) {
+  if (d.premapped) { out.push(`### ${d.slug} — ${d.title}`, d.premapped, ''); return; }
   const rows = destinationRows(d);
   out.push(`### ${d.slug} — ${d.title}`, `${d.nav} · ${count(rows.length, 'open item', 'open items')} · ${ready(rows)} ready`, '');
   if (d.nav === 'not yet navigated') return;
@@ -419,12 +430,14 @@ const atlasRank = (a) => { const ps = destinations.filter((d) => d.atlas === a.s
 atlases.sort((a, b) => { const ra = atlasRank(a), rb = atlasRank(b); if (ra !== rb) { if (ra === null) return 1; if (rb === null) return -1; return rb - ra; } return a.slug < b.slug ? -1 : 1; });
 for (const a of atlases) {
   const ds = destinations.filter((d) => d.atlas === a.slug);
-  const nav = ds.filter((d) => d.nav.startsWith('navigated')).length;
-  const built = ds.filter((d) => d.nav.startsWith('built')).length;
+  const open = ds.filter((d) => !d.premapped); // pre-mapped ones are never open destinations awaiting navigation
+  const nav = open.filter((d) => d.nav.startsWith('navigated')).length;
+  const built = open.filter((d) => d.nav.startsWith('built')).length;
+  const pm = ds.length - open.length;
   out.push(`## Atlas: ${a.slug}`, `_${a.description || '(no description)'}_`);
   if (a.kind) out.push(`kind: ${a.kind}`);
   out.push(`status: ${a.status}`);
-  out.push('',`${count(ds.length, 'open destination', 'open destinations')} · ${nav} navigated${built ? ` · ${built} built` : ''}`);
+  out.push('',`${count(open.length, 'open destination', 'open destinations')} · ${nav} navigated${built ? ` · ${built} built` : ''}${pm ? ` · ${pm} pre-mapped` : ''}`);
   const withItems = ds.map(destinationRows).filter((rows) => rows.length);
   if (only && withItems.length && withItems.every(emptied)) out.push('- no keyword-filtered items found');
   out.push('');
@@ -493,6 +506,20 @@ function selftest() {
   }
   mkdirSync(join(reg, 'destinations'), { recursive: true });
   writeFileSync(join(reg, 'destinations', 'made-up-under-retired.prd.md'), '---\nbucket-list-priority: 5\natlas: "made-up-retired"\n---\n# Destination: made up under a retired atlas\n');
+  // A pre-mapped destination, approved at version 1 (its version folder a copy of the draft), beside an ordinary one,
+  // under one active atlas; and one under no atlas whose state is none of the three.
+  mkdirSync(join(reg, 'atlases', 'made-up-pier'), { recursive: true });
+  writeFileSync(join(reg, 'atlases', 'made-up-pier', 'atlas.md'), record('made-up-pier', '', '**Status:** active (the Operator, 2026-01-01: "go")\n'));
+  const pmPrd = '---\nbucket-list-priority: 4\natlas: "made-up-pier"\npre-mapped-state: approved\npre-mapped-current: 1\n---\n# Destination: the pier swept\n\n## Approvals\n- version 1 — approved 2026-01-01, the Operator: "approve"\n\n## Changelog\n- 2026-01-01: made.\n';
+  const pmDraft = { 'intent.md': '# Intent: the pier swept\nStatus: accepted 2026-01-01.\n', 'prd.md': pmPrd, 'map.md': '# Map: the pier swept\n' };
+  writeFileSync(join(reg, 'destinations', 'made-up-pier-sweeping.intent.md'), pmDraft['intent.md']);
+  writeFileSync(join(reg, 'destinations', 'made-up-pier-sweeping.prd.md'), pmPrd);
+  mkdirSync(join(reg, 'maps'), { recursive: true });
+  writeFileSync(join(reg, 'maps', 'made-up-pier-sweeping.md'), pmDraft['map.md']);
+  mkdirSync(join(reg, 'destinations', 'pre-mapped', 'made-up-pier-sweeping', '1'), { recursive: true });
+  for (const [f, text] of Object.entries(pmDraft)) writeFileSync(join(reg, 'destinations', 'pre-mapped', 'made-up-pier-sweeping', '1', f), text);
+  writeFileSync(join(reg, 'destinations', 'made-up-pier-dredging.prd.md'), '---\nbucket-list-priority: 3\natlas: "made-up-pier"\n---\n# Destination: the pier dredged\n');
+  writeFileSync(join(reg, 'destinations', 'made-up-pier-painting.prd.md'), '---\nbucket-list-priority: 2\natlas: ""\npre-mapped-state: pending review\npre-mapped-current: ""\n---\n# Destination: the pier painted\n');
   const r = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--root', reg, '--date', '2026-01-01'], { encoding: 'utf8' });
   const lines = (r.stdout || '').split('\n');
   const failures = [];
@@ -521,6 +548,12 @@ function selftest() {
   ok(t >= 0 && lines[t + 2] === 'status: suspended', 'A14: of two status lines the first counts: `status: suspended`');
   const noAtlas = lines.indexOf('## No atlas');
   ok(atlasAt('made-up-retired') < 0 && noAtlas >= 0 && lines.indexOf('### made-up-under-retired — made up under a retired atlas') > noAtlas, 'A12: a retired atlas in atlases/archive/ prints no heading, and a destination naming it prints under "No atlas"');
+  const under = (h) => { const i = lines.indexOf(h); return i >= 0 ? lines[i + 1] : null; };
+  const pier = atlasAt('made-up-pier');
+  ok(under('### made-up-pier-sweeping — the pier swept') === 'pre-mapped · approved, version 1', 'A15: a pre-mapped destination prints `pre-mapped · <state>, version <n>` in place of the navigation state, with no item counts');
+  ok(under('### made-up-pier-dredging — the pier dredged') === 'not yet navigated · 0 open items · 0 ready', 'A16: an ordinary destination beside it prints as before');
+  ok(pier >= 0 && lines[pier + 4] === '1 open destination · 0 navigated · 1 pre-mapped', 'A17: the atlas counts leave the pre-mapped one out of its open destinations and add ` · <p> pre-mapped`');
+  ok(under('### made-up-pier-painting — the pier painted') === 'pre-mapped · not approved (state unreadable)' && lines.indexOf('### made-up-pier-painting — the pier painted') > noAtlas, 'A18: under "No atlas", a state none of the three reads as not approved, said on its line');
   ok(lines.includes('6 open work items · 1 await interview · 2 intent accepted · 2 await the go · 0 in process · 1 blocked · 0 external · 0 gated'), 'A6: the counts line matches those states');
   for (const f of failures) process.stdout.write(`FAIL selftest: ${f}\n`);
   if (failures.length) process.exit(1);
