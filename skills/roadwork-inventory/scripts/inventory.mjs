@@ -9,7 +9,8 @@
 // An intent or a spec is accepted in either of two forms: the line `Status: accepted` anywhere in the file, or the key
 // `status` with the value `accepted` in the header, the block between the two `---` lines that opens the file.
 // Under a done destination's state line it prints the telling, each box under the next id of the page's one sequence; it
-// runs neither offer.
+// runs neither offer. A destination whose sanity todo carries the Waypoints part, a route, ends its line with
+// ` · <r> of <m> waypoints reached`; any other prints its line as before.
 // --selftest builds a made-up register under the system's temporary folder, prints its page with this same script and
 // checks it; it prints "OK selftest" and exits 0, or one "FAIL selftest: <what>" line per failure and exits 1.
 // Exit 0 with the page on stdout; exit 1 with the first fault on stderr.
@@ -410,6 +411,46 @@ const pointersOf = (slug) => [
   ...guidebooksFor(slug).map((g) => `the guidebook \`${g}\``),
 ];
 
+// --- the route: waypoints reached (the rule's Waypoints bullet) ------------------------------------------------------
+// A route: the destination's sanity todo, todo/<slug>/<slug>-sanity/todo.md or the same under archive/, carries the line
+// `- **Waypoints:**` followed by numbered lines `<n>. <name> — <references>`. A waypoint's work items: every work item under
+// todo/<slug>/ and feature/<slug>/, archive/ included, whose `**Waypoint:** <name>` line names it, exact after trimming.
+// Reached: at least one such work item, and every one archived (its folder under archive/, or its disposition set).
+// Returns { r, m }, or null for a plain breakdown (no sanity todo, no part, or a part with no line).
+function waypointsOf(slug) {
+  const check = [join(root, 'todo', slug, `${slug}-sanity`, 'todo.md'), join(root, 'todo', slug, 'archive', `${slug}-sanity`, 'todo.md')].find((p) => existsSync(p));
+  if (!check) return null;
+  const lines = read(check).split('\n');
+  const at = lines.findIndex((l) => l.trim() === '- **Waypoints:**');
+  if (at < 0) return null;
+  const names = [];
+  for (let i = at + 1; i < lines.length; i++) {
+    const m = lines[i].match(/^\s*\d+\. (.*)$/);
+    if (!m) break;
+    const k = m[1].indexOf(' — ');
+    names.push((k < 0 ? m[1] : m[1].slice(0, k)).trim());
+  }
+  if (!names.length) return null;
+  const under = new Map(names.map((n) => [n, []])); // name -> [archived?]
+  for (const kind of ['todo', 'feature']) {
+    for (const [sub, archived] of [['', false], ['archive', true]]) {
+      const base = join(root, kind, slug, sub);
+      for (const name of dirs(base)) {
+        const file = join(base, name, `${kind}.md`);
+        if (!existsSync(file)) continue;
+        const text = read(file);
+        const wl = text.split('\n').find((l) => l.startsWith('**Waypoint:**'));
+        if (!wl) continue;
+        const w = wl.slice('**Waypoint:**'.length).trim();
+        if (under.has(w)) under.get(w).push(archived || !!frontmatter(text).disposition);
+      }
+    }
+  }
+  const r = names.filter((n) => under.get(n).length > 0 && under.get(n).every(Boolean)).length;
+  return { r, m: names.length };
+}
+const routeTail = (slug) => { const w = waypointsOf(slug); return w ? ` · ${w.r} of ${w.m} waypoints reached` : ''; };
+
 // --- the filter --------------------------------------------------------------------
 const only = opt.only ? new Set(opt.only) : null;
 const keepItem = (it) => !only || only.has(it.ref);
@@ -465,7 +506,7 @@ function tellingLines(d) {
 function destinationLines(d) {
   if (d.premapped) { out.push(`### ${d.slug} — ${d.title}`, d.premapped, ''); return; }
   const rows = destinationRows(d);
-  out.push(`### ${d.slug} — ${d.title}`, `${d.nav}${d.job} · ${count(rows.length, 'open item', 'open items')} · ${ready(rows)} ready`, '');
+  out.push(`### ${d.slug} — ${d.title}`, `${d.nav}${d.job} · ${count(rows.length, 'open item', 'open items')} · ${ready(rows)} ready${routeTail(d.slug)}`, '');
   tellingLines(d);
   if (d.nav === 'not yet navigated') return;
   bullets(rows);
@@ -667,6 +708,32 @@ function selftest() {
   const ids = (L) => L.map((l) => (l.match(/^(?:- )?\*\*O(\d+)\*\*/) || [])[1]).filter(Boolean).map(Number);
   ok(ids(L2).join() === '1,2,3', 'A30: the boxes of the telling take the next ids of the one sequence of the page');
   ok(['made-up-built', 'made-up-never'].every((s) => section(F2, s).join('\n') === section(L2, s).join('\n')) && ids(F2).join() === '1,2,3', 'A31: a filtered page prints the telling as the bare page does');
+  // The route (the rule's Waypoints bullet), on a third made-up register: a route whose first waypoint is reached — one
+  // work item shipped, one withdrawn — whose second holds an open work item, and whose third no work item names; an
+  // archived work item with no Waypoint line beside them; and a plain breakdown, its sanity todo with no Waypoints part.
+  const reg3 = join(base, 'route', 'roadwork');
+  const put3 = (rel, text) => { mkdirSync(dirname(join(reg3, rel)), { recursive: true }); writeFileSync(join(reg3, rel), text); };
+  const item3 = (rel, disposition, waypoint) => {
+    put3(`${rel}/todo.md`, `${todo(disposition).replace('# made up\n', '')}# made up\n\n**Owner:** the Operator.\n**Destination:** \`${rel.split('/')[1]}\`\n${waypoint ? `**Waypoint:** ${waypoint}\n` : ''}`);
+    put3(`${rel}/intent.md`, '_Not yet interviewed — placeholder._\n'); put3(`${rel}/spec.md`, noSpec); put3(`${rel}/plan.md`, 'Not yet scoped.\n');
+  };
+  const sanity3 = (part) => `${todo('decided')}\n**Destination:** made up\n\n- **Group:** made up\n${part}- **Requirement → item:** 1 → made up\n`;
+  put3('ordering.md', '# Ordering\n\n- made-up-route-2026-01-01 — made up — destination: made-up-route\n  - todo/made-up-route-open — made up\n- made-up-plain-2026-01-01 — made up — destination: made-up-plain\n  - todo/made-up-plain-open — made up\n');
+  put3('destinations/made-up-route.prd.md', prd('the route one'));
+  put3('destinations/made-up-plain.prd.md', prd('the plain one'));
+  put3('todo/made-up-route/archive/made-up-route-sanity/todo.md', sanity3('- **Waypoints:**\n1. Made up reached — todo/made-up-route-shipped, todo/made-up-route-withdrawn\n2. Made up open — todo/made-up-route-open\n3. Made up empty — none\n'));
+  item3('todo/made-up-route/archive/made-up-route-shipped', 'shipped', 'Made up reached');
+  item3('todo/made-up-route/archive/made-up-route-withdrawn', 'withdrawn', 'Made up reached');
+  item3('todo/made-up-route/archive/made-up-route-unnamed', 'shipped', null);
+  item3('todo/made-up-route/made-up-route-open', '', 'Made up open');
+  put3('todo/made-up-plain/archive/made-up-plain-sanity/todo.md', sanity3(''));
+  item3('todo/made-up-plain/made-up-plain-open', '', null);
+  const r3 = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--root', reg3, '--date', '2026-01-01'], { encoding: 'utf8' });
+  ok(r3.status === 0, `the route page: exit ${r3.status}: ${(r3.stderr || '').trim()}`);
+  const L3 = (r3.stdout || '').split('\n');
+  const under3 = (h) => { const i = L3.indexOf(h); return i >= 0 ? L3[i + 1] : null; };
+  ok(under3('### made-up-route — the route one') === 'navigated 2026-01-01 · 1 open item · 1 ready · 1 of 3 waypoints reached', 'A32: a route ends its line with ` · <r> of <m> waypoints reached`: a waypoint whose work items are all archived, a withdrawn one among them, is reached; one with an open work item is not; one no work item names is not');
+  ok(under3('### made-up-plain — the plain one') === 'navigated 2026-01-01 · 1 open item · 1 ready', 'A33: a plain breakdown, no Waypoints part, prints its line as before, with no waypoint count');
   for (const f of failures) process.stdout.write(`FAIL selftest: ${f}\n`);
   if (failures.length) process.exit(1);
   process.stdout.write('OK selftest\n');
