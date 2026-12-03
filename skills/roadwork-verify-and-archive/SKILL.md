@@ -103,6 +103,8 @@ not hidden). The round closes with two blocks in this order — `archive, <dispo
   overwritten. The copy is written in the same act.
 - Save in the register.
 
+**After the act, the destination's test.** Once the whole act is done — a batch and a cascade test once, after the whole act — the skill tests the destination of each archived item, the folder it was archived under; `unnavigated` is never tested. A tested destination is now done where it is built — only struck group blocks in `ordering.md` cite it — holds no open work item (a folder directly under `todo/<destination-slug>/` or `feature/<destination-slug>/`, `archive/` left out, its `disposition` empty) and is not pre-mapped: the tests of the bare `/roadwork-destination` and the inventory page; a job is tested as any destination. The test writes nothing and moves no file of a destination.
+
 ## 4. Offer the next step — ordering- and group-aware
 
 Read the register's `ordering.md` top to bottom — its blocks placed by `bucket-list-priority` and its items by `road-level` (the navigation's §5), so nothing is re-sorted here. Candidates are open items
@@ -118,9 +120,18 @@ with the skill that item is ready for (an item with a non-empty
 `/roadwork-specplan <ref>`; accepted spec → `/roadwork-make <ref>`; already in process
 → `/roadwork-verify-and-archive <ref>` when its gates are met. Say why the top of the list
 was skipped when it was. Offer only — never invoke.
+
+**The telling.** Where a tested destination (§3) is now done, the hand-back prints the telling once per destination, as the constitution's Destinations bullet gives it: the line `<destination-slug> is built: every work item of it is archived.`; directly under it, only where a pointer exists, `Still pointing at it: <pointers>.`, the pointers read as `/roadwork-destination` §9 reads them; then `Typing this archives <destination-slug> (to move its intent, requirements document and source to the archive):`, opening with its id, and its box:
+
+```
+/roadwork-destination <destination-slug> archive
+```
+
+The telling's offer follows the next-step offer and precedes the back offers, its id the next after the next-step offer's. It is an offer only: this skill never archives a destination, and nothing waits on the offer.
+
 End with the back offers as `/roadwork-ingest` §5b computes them — up to five, most recent first, as offers only. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
 
 ## Never
 
 Never archive without the Operator's word; never touch `spark/`; never strike an ordering line
-for an item that stays open; never invoke the next skill.
+for an item that stays open; never invoke the next skill; never archive a destination — its telling offers the call.
