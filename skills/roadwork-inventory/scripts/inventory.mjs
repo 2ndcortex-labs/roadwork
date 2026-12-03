@@ -152,6 +152,9 @@ function premappedLine(fm) {
   const version = fm['pre-mapped-current'] ? `, version ${fm['pre-mapped-current']}` : '';
   return PM_STATES.includes(s) ? `pre-mapped · ${s}${version}` : `pre-mapped · not approved${version} (state unreadable)`;
 }
+// A job: its requirements file's header carries both `job-of` and `job-of-version`. Its line adds
+// ` · job of <pre-mapped-slug>, version <n>` after its navigation state; one key without the other reads as ordinary.
+const jobSuffix = (fm) => (fm['job-of'] && fm['job-of-version'] ? ` · job of ${fm['job-of']}, version ${fm['job-of-version']}` : '');
 const destinations = [];
 if (isDir(join(root, 'destinations'))) {
   for (const f of readdirSync(join(root, 'destinations')).filter((n) => n.endsWith('.prd.md')).sort()) {
@@ -166,7 +169,7 @@ if (isDir(join(root, 'destinations'))) {
     const struck = blocks.filter((b) => b.slug === slug && b.struck);
     const nav = unstruck.length ? `navigated ${unstruck[0].date}` : struck.length ? 'built, every item archived' : 'not yet navigated';
     const pos = (unstruck[0] || struck[0] || { pos: Infinity }).pos + (unstruck.length ? 0 : 0.5);
-    destinations.push({ slug, priority, atlas, title, nav, block: unstruck[0] || null, pos, premapped: premappedLine(fm) });
+    destinations.push({ slug, priority, atlas, title, nav, block: unstruck[0] || null, pos, premapped: premappedLine(fm), job: jobSuffix(fm) });
   }
 }
 function destOrder(a, b) {
@@ -412,7 +415,7 @@ const destinationRows = (d) => (d.premapped || d.nav === 'not yet navigated' ? [
 function destinationLines(d) {
   if (d.premapped) { out.push(`### ${d.slug} — ${d.title}`, d.premapped, ''); return; }
   const rows = destinationRows(d);
-  out.push(`### ${d.slug} — ${d.title}`, `${d.nav} · ${count(rows.length, 'open item', 'open items')} · ${ready(rows)} ready`, '');
+  out.push(`### ${d.slug} — ${d.title}`, `${d.nav}${d.job} · ${count(rows.length, 'open item', 'open items')} · ${ready(rows)} ready`, '');
   if (d.nav === 'not yet navigated') return;
   bullets(rows);
   out.push('');
@@ -519,6 +522,9 @@ function selftest() {
   mkdirSync(join(reg, 'destinations', 'pre-mapped', 'made-up-pier-sweeping', '1'), { recursive: true });
   for (const [f, text] of Object.entries(pmDraft)) writeFileSync(join(reg, 'destinations', 'pre-mapped', 'made-up-pier-sweeping', '1', f), text);
   writeFileSync(join(reg, 'destinations', 'made-up-pier-dredging.prd.md'), '---\nbucket-list-priority: 3\natlas: "made-up-pier"\n---\n# Destination: the pier dredged\n');
+  // A job of the pre-mapped one at version 1, and a destination with one key of the pair set, which reads as ordinary.
+  writeFileSync(join(reg, 'destinations', 'made-up-pier-job.prd.md'), '---\nbucket-list-priority: 4\natlas: "made-up-pier"\njob-of: made-up-pier-sweeping\njob-of-version: 1\n---\n# Destination: the pier swept for the north quay\nJob of made-up-pier-sweeping, version 1; all else is as that version says.\n\n## What differs\n- The north quay only.\n');
+  writeFileSync(join(reg, 'destinations', 'made-up-pier-half.prd.md'), '---\nbucket-list-priority: 1\natlas: "made-up-pier"\njob-of: made-up-pier-sweeping\njob-of-version: ""\n---\n# Destination: the pier half pointed\n');
   writeFileSync(join(reg, 'destinations', 'made-up-pier-painting.prd.md'), '---\nbucket-list-priority: 2\natlas: ""\npre-mapped-state: pending review\npre-mapped-current: ""\n---\n# Destination: the pier painted\n');
   const r = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--root', reg, '--date', '2026-01-01'], { encoding: 'utf8' });
   const lines = (r.stdout || '').split('\n');
@@ -552,7 +558,9 @@ function selftest() {
   const pier = atlasAt('made-up-pier');
   ok(under('### made-up-pier-sweeping — the pier swept') === 'pre-mapped · approved, version 1', 'A15: a pre-mapped destination prints `pre-mapped · <state>, version <n>` in place of the navigation state, with no item counts');
   ok(under('### made-up-pier-dredging — the pier dredged') === 'not yet navigated · 0 open items · 0 ready', 'A16: an ordinary destination beside it prints as before');
-  ok(pier >= 0 && lines[pier + 4] === '1 open destination · 0 navigated · 1 pre-mapped', 'A17: the atlas counts leave the pre-mapped one out of its open destinations and add ` · <p> pre-mapped`');
+  ok(pier >= 0 && lines[pier + 4] === '3 open destinations · 0 navigated · 1 pre-mapped', 'A17: the atlas counts leave the pre-mapped one out of its open destinations and add ` · <p> pre-mapped`; a job counts as open');
+  ok(under('### made-up-pier-job — the pier swept for the north quay') === 'not yet navigated · job of made-up-pier-sweeping, version 1 · 0 open items · 0 ready', 'A19: a job (job-of and job-of-version both set) adds ` · job of <pre-mapped-slug>, version <n>` after its navigation state');
+  ok(under('### made-up-pier-half — the pier half pointed') === 'not yet navigated · 0 open items · 0 ready', 'A20: a destination with one key of the pair set prints as an ordinary one');
   ok(under('### made-up-pier-painting — the pier painted') === 'pre-mapped · not approved (state unreadable)' && lines.indexOf('### made-up-pier-painting — the pier painted') > noAtlas, 'A18: under "No atlas", a state none of the three reads as not approved, said on its line');
   ok(lines.includes('6 open work items · 1 await interview · 2 intent accepted · 2 await the go · 0 in process · 1 blocked · 0 external · 0 gated'), 'A6: the counts line matches those states');
   for (const f of failures) process.stdout.write(`FAIL selftest: ${f}\n`);
