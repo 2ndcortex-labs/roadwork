@@ -2,7 +2,7 @@
 name: roadwork-destination
 description: Makes, updates or receives a destination — its intent and its product requirements document, the pair a group of items is navigated from; proposes an atlas's destinations on the Operator's call.
 when_to_use: Use when the user says /roadwork-destination, "new destination", "where are we going", "here is a PRD", "update the destination".
-argument-hint: "[<new-slug> [pre-mapped] <description> | <new-slug> job of <pre-mapped-slug> <description> | <existing-slug> [approve | withdraw] | <atlas-slug> propose | <path>]"
+argument-hint: "[<new-slug> [pre-mapped] <description> | <new-slug> job of <pre-mapped-slug> <description> | <existing-slug> [approve | withdraw | archive] | <atlas-slug> propose | <path>]"
 ---
 
 ## Prerequisites
@@ -33,8 +33,9 @@ and why, in the Operator's words, in the item intent's form (the form
 it, in a fixed form; `/roadwork-nav-to-destination <destination-slug>` later
 turns the pair into a group of items. This skill makes, updates or
 receives the two files; on a proposing call it writes an atlas's suggested
-destinations section (§8). A built destination's two files move to
-`destinations/archive/` by hand, together; there is no archive skill.
+destinations section (§8). A done destination — built, or never navigated —
+has its files moved together to `destinations/archive/` by the archive call,
+`/roadwork-destination <destination-slug> archive`, on the Operator's word (§9).
 A pre-mapped destination is repeating work defined once: its intent, its
 requirements and its map, approved together by the Operator's word (§7),
 never navigated or built itself (the Destinations bullet, its group
@@ -69,6 +70,11 @@ A batch (`ref && ref`) is refused here: one destination at a time.
   destination only.
 - **`<existing-slug> withdraw`**: the withdraw call of §7, on an approved
   pre-mapped destination only.
+- **`<existing-slug> archive`**: the archive call of §9, on one open
+  destination; its refusals are §9's, each one line. The word `archive` alone
+  in second place is never read as an update's words or as a new destination's
+  description: any slug before it goes to §9, whose step 2 refuses a slug that
+  names no open destination.
 - **`<new-slug> job of <pre-mapped-slug> <description>`**: a new job — the
   slug tested as for `<new-slug>` above, then the job's tests below, the
   interview of §3 in the job's form and the two files of §4 in the job's form.
@@ -83,8 +89,9 @@ A batch (`ref && ref`) is refused here: one destination at a time.
   Refused: no open atlas <slug>; nothing is written.
   ```
 
-  An atlas's slug followed by any other words stays refused as taken, as
-  `<new-slug>` says.
+  An atlas's slug followed by any other words but `archive` stays refused as
+  taken, as `<new-slug>` says; followed by `archive` alone it goes to §9, as any
+  slug does.
 
 **Making a job, the tests.** In this order; on a refusal nothing is written and nothing is asked. In the lines, `<slug>` is the slug after `job of`.
 1. Its requirements file, `destinations/<slug>.prd.md`, must carry the `pre-mapped-state` key; an ordinary destination or no file is refused:
@@ -152,16 +159,37 @@ when that atlas is suspended.
 Read the register's `destinations/` — `archive/` excluded — and print a count
 line (`open destinations: <n>`) and then one line per
 destination: its slug, the opening of its first paragraph in the session
-agent's words, and its navigation state — **navigated** when a group
-`<destination-slug>-<date>` has a block in the register's `ordering.md`,
-**not navigated** otherwise. For each destination not navigated, one
-sentence, "Typing this turns `<destination-slug>` into a group of items
-with its sanity todo:", and the invocation in its own fenced code block
-(offer form):
+agent's words, and its state, one of three — **navigated** when a group
+`<destination-slug>-<date>` has an unstruck block in the register's
+`ordering.md`, **built** when only struck group blocks there cite it, **not
+navigated** when no group block cites it; the inventory page's tests, its
+`built, every item archived` and `not yet navigated`.
 
-```
-/roadwork-nav-to-destination <slug>
-```
+**The telling.** A destination is done when it is built or not navigated,
+holds no open work item — a folder directly under `todo/<destination-slug>/`
+or `feature/<destination-slug>/`, `archive/` left out, its `disposition`
+empty — and is not pre-mapped. Under each done destination the list prints
+the telling, in place of a lone navigation offer, in this order, each
+sentence before a box opening with its bold id, one sequence across the
+reply (offer form):
+
+1. The telling's line, one plain line: `<destination-slug> is built: every work item of it is archived.` for a built one; `<destination-slug> has no work items: it was never navigated.` for one not navigated.
+2. Directly under it, only where a pointer exists (§9's three kinds, read live): `Still pointing at it: <pointers>.`
+3. For one not navigated, the navigation first: "Typing this turns `<destination-slug>` into a group of items with its sanity todo:", and its box:
+
+   ```
+   /roadwork-nav-to-destination <destination-slug>
+   ```
+4. Then `Typing this archives <destination-slug> (to move its intent, requirements document and source to the archive):` and its box:
+
+   ```
+   /roadwork-destination <destination-slug> archive
+   ```
+
+A destination not navigated that holds an open work item is not done: it
+keeps the lone navigation offer, the sentence and box of step 3, and no
+telling. A navigated destination is offered nothing here. A second bare call
+prints the same tellings; the list writes nothing and runs neither offer.
 
 A pre-mapped destination — its requirements file carries the
 `pre-mapped-state` key (§4) — prints, in place of the navigation state,
@@ -170,7 +198,7 @@ Where `pre-mapped-current` holds a number, the line continues
 `, version <n>`. Where the state is approved and the draft differs from the
 current version, compared as §7 says (a draft file missing counts as
 differing), the line ends ` · draft changed`. No item counts follow: it
-holds no work items. A pre-mapped destination is never offered the navigation. A state value that
+holds no work items. A pre-mapped destination is never offered the navigation, and never told as done. A state value that
 is none of the three reads as not approved, and the list says so in one line
 under it:
 
@@ -180,7 +208,7 @@ The pre-mapped destination <destination-slug> has an unreadable state; it reads 
 
 A job — its requirements file's `job-of` and `job-of-version` both set (§4) — prints as any destination, then:
 - After its navigation state, the line adds ` · job of <pre-mapped-slug>, version <n>`, from those two keys.
-- It is offered the navigation as any destination not navigated.
+- It is told as any destination: not navigated, with no open work item under its own slug, it takes the telling, the navigation first.
 - One key set without the other, one absent or empty, reads as an ordinary destination.
 - Such a destination prints as ordinary, with no job words, and the list says so in one line under it:
 
@@ -703,10 +731,68 @@ Then the listing offer, the next id — "Typing this lists the destinations; upd
 
 Then, where the roadwork folder holds no charter, the charter offer, as §6 prints it. Then the back offers as `/roadwork-ingest` §5b computes them — up to five, most recent first, as offers only. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
 
+## 9. Archive — a destination with nothing left to do
+
+`/roadwork-destination <destination-slug> archive` archives one destination on the Operator's word: the call as typed is the word, and no second word is asked. It is the one call by which this skill moves a destination's files (the constitution's Destinations bullet).
+
+**Done, and the telling.**
+- A destination with nothing left to do is done, in one of two states: built, every work item of it archived, and not navigated, never given a work item (§2's tests).
+- A destination holding an open work item is never told as done, and a pre-mapped destination is never told as done.
+- A job is told and archived as any destination is, its work items under its own slug.
+- The telling comes at three moments only: the archive step's hand-back, the inventory page and §2's bare list; no other hand-back prints the telling, this skill's other calls among them.
+- Roadwork runs neither offer itself, and no step is refused or blocked because a destination is done and unarchived.
+- No word keeps a done destination open; none is asked or recorded, and a done destination left open is told again, the same way, at each of the three moments.
+
+**The pointers**, things still pointing at the destination, read live by the session agent from three sources:
+- An idea: an open `spark/<item-name>/idea.md`, `spark/archive/` left out, whose last **Destination** line names the destination, read as the inventory page reads it; named as the idea `spark/<item-name>`.
+- The map: the file `maps/<destination-slug>.md` exists, `maps/archive/` left out; named as its map `maps/<destination-slug>.md`.
+- A guidebook: a file in `guidebooks/`, `archive/` and `outgoing/` left out, that the bare `/roadwork-guidebook` lists as written for the destination; named as the guidebook `<guidebook-slug>`.
+
+They print as one line, `Still pointing at it: <pointers>.`, joined with `, `: ideas, then the map, then guidebooks, each kind by slug; no line where none exists. No pointer refuses the archive: the call names them and archives.
+
+**The act, in this order.** On a refusal the reply is that one line and nothing is written: every refusal is one line and writes nothing.
+1. A batch is refused, by §1's batch line, unchanged: one destination per call.
+2. Resolve the slug: a requirements file `destinations/<destination-slug>.prd.md`. A slug whose requirements file stands only in `destinations/archive/` is refused, already archived:
+
+   ```
+   <destination-slug> is already archived; nothing is written.
+   ```
+
+   Any other slug names no open destination and is refused:
+
+   ```
+   No open destination is named <slug>; nothing is archived.
+   ```
+3. A pre-mapped destination, its requirements file carrying the `pre-mapped-state` key whatever its value, is refused; this call does not archive one:
+
+   ```
+   <destination-slug> is pre-mapped; this call does not archive a pre-mapped destination.
+   ```
+4. The call is refused where an open work item of the destination exists, as §2 reads one, each named by its reference, joined with `, `, each in code:
+
+   ```
+   <destination-slug> holds open work items: <references>; nothing is archived.
+   ```
+5. Refused where `destinations/archive/` already holds a file of the destination's name, its intent, requirements document or source:
+
+   ```
+   destinations/archive/ already holds a file of <destination-slug>; nothing is moved.
+   ```
+6. Append the dated line under the requirements document's `## Changelog`, the Operator's words being the invocation as typed; a requirements document without a Changelog section gains one at its end:
+
+   ```
+   - <date>: archived on the Operator's word: "<the invocation as typed>".
+   ```
+7. Move each file that exists — the intent, the requirements document, the source — as files, to `destinations/archive/` under its own name; a file the destination lacks is not moved, and its absence refuses nothing.
+8. Hand back.
+
+No step overwrites or deletes a file. The call changes nothing else: the map stays in `maps/`, retired separately; logbook entries stay in place; the work-item folders stay where they are; no file of an atlas is rewritten; no idea, guidebook or order line is rewritten.
+
+**The hand-back.** It names each moved file by its new path, `destinations/archive/<destination-slug>.<intent | prd | source>.md`. Then `Still pointing at it: <pointers>.`, the pointers as read before the move, where a pointer exists. Where the map exists, one line says the map stays and is retired separately, by hand. One line says an archived destination returns only by moving its files back by hand: this call offers no way back. It ends with the back offers and the fact suffix, as §6 says.
+
 ## Never
 
 Never decompose a destination into items (that is
 `/roadwork-nav-to-destination`); never navigate; never build; never write a
 destination the Operator did not confirm; never renumber a requirement;
-never write into an item, a spark or another destination; never archive
-or move a destination; never a frontmatter key on any item; never copy a source into the intent; never a sweep over existing destinations — each gains its intent on the Operator's invocation, one at a time; never a pre-mapped key on an ordinary destination; never a write into a version folder after its approval; never a write by a job into its pre-mapped destination; never propose unasked; never make a destination, a map or a work item at a proposing; never validate at a proposing.
+never write into an item, a spark or another destination; never archive without the Operator's call; never archive over an open work item; never archive a pre-mapped destination; never move a destination's files but by §9's call; never a frontmatter key on any item; never copy a source into the intent; never a sweep over existing destinations — each gains its intent on the Operator's invocation, one at a time; never a pre-mapped key on an ordinary destination; never a write into a version folder after its approval; never a write by a job into its pre-mapped destination; never propose unasked; never make a destination, a map or a work item at a proposing; never validate at a proposing.
