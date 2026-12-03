@@ -129,6 +129,8 @@ Before any sub-agent is dispatched, every `subagent-<type>` value this run may u
 
 - If the item file carries a **Map:** line:
   - Read `maps/<map-slug>.md` in the register before the read-back.
+  - For a work item of a job, read the job's version's map, `destinations/pre-mapped/<slug>/<n>/map.md`, instead.
+  - The job is the item's **Destination:** line; that destination's `job-of` and `job-of-version` give `<slug>` and `<n>`.
   - Follow that map’s Process and Judgements during the interview rounds.
 - If the item file has no **Map:** line:
   - Say so in one line.

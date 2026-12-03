@@ -51,6 +51,14 @@ A batch (`ref && ref`) is refused here: one map at a time.
   **Map:** line names one. A pre-mapped destination's slug is taken, for the
   making of its map and its update, as any open destination's: it is never
   navigated, yet its map is one of its three, made by this skill's own call.
+  A job's slug is refused: a destination whose requirements file carries both keys,
+  `job-of` and `job-of-version`, has no map of its own. Nothing is written, and the reply reads:
+
+  ```
+  Refused: <slug> is a job of <pre-mapped-slug>, version <n>; its map is that destination's, and none is made for a job.
+  ```
+
+  One key set without the other reads as an ordinary destination, and nothing is said of it.
 - **`<existing-slug>`**: a slug already in `maps/` — the update of §4.
 - **`<new-slug>` with a document** — a pasted document in the message, or a
   path to one: the entrance of §5, then the interview shortened.

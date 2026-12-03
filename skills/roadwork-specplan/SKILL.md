@@ -134,7 +134,9 @@ writing a line of spec, assemble the constraints that will bind it:
   step with no counterpart keeps its own place — and the spec's Stack
   section names the map's Stack section as its reference, the plan's
   Invokes marks read against it (§2, §3). When the item names no map,
-  say so in one line.
+  say so in one line. For a work item of a job, the map read is the job's
+  version's, `destinations/pre-mapped/<slug>/<n>/map.md`, never `maps/<map-slug>.md`;
+  the job is the item's **Destination:** line, its `job-of` and `job-of-version` giving `<slug>` and `<n>`.
 - **The guidebooks**: read the item file's `**Guidebooks:**` line, then run
   `node <guidebook skill>/scripts/guidebooks.mjs drawn --item <item folder>`,
   the item's folder given as an absolute path, a path from the working

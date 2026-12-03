@@ -50,6 +50,24 @@ is written — no work item, no line in `ordering.md` — and the reply reads:
 Refused: <destination-slug> is a pre-mapped destination; only its jobs are navigated.
 ```
 
+**A job, before anything else.** A destination whose requirements file carries both `job-of` and `job-of-version` is a job, navigated as any destination.
+- It never tests the pre-mapped destination's state: an open job is navigated, its pre-mapped destination withdrawn or not.
+- Read the job's two files; its `## What differs` part holds the job's own facts.
+- Read the version's documents in `destinations/pre-mapped/<pre-mapped-slug>/<n>/`, `<n>` the `job-of-version`: `intent.md`, `prd.md`, `map.md`.
+- Never read the draft: the version's `prd.md` requirements are the job's requirements, and the version's `map.md` its map.
+- Levels are read from the version's requirements, as for any destination.
+- A document lacking from that folder stops the navigation; nothing is written, and the reply names the first lacking:
+
+```
+Refused: version <n> of <slug> lacks <file>; the job <job-slug> is not navigated.
+```
+
+`<slug>` is the pre-mapped destination's. One key set without the other, one absent or empty, reads as an ordinary destination, navigated as one; the reply says so in one line:
+
+```
+<slug> names half a job pointer; it reads as an ordinary destination.
+```
+
 **The atlas's status, before any decomposing.** Read the status of the
 atlas the destination's `atlas` key names, as the constitution's bullet
 "Atlases" says. A destination under no atlas, or under an atlas that is not
@@ -129,6 +147,14 @@ requirement, cite it instead of filing a duplicate. Where the paths are in
 doubt, mark the item "paths: ask" — "can confirm with operator if any
 doubt".
 
+**A job's items.** A job is decomposed along the copied map's Process steps, the version's `map.md`.
+- Each step's work becomes items, with the job's own facts from `## What differs` on them.
+- Every item's notes name the step it sits under: "under step <n> of the copied map".
+- `<n>` is the step's number in the copied Process; an unnumbered step takes its position, counted from 1.
+- Each item carries the Destination line of the job and the Map line `<pre-mapped-slug>` (§4).
+- Each item covers requirement numbers of the version, as any item covers its destination's.
+- The group, its name and its sanity todo are the job's own, by the job's slug.
+
 ## 3. Read back — once
 
 One message: the numbered requirements as you read them; the proposed
@@ -165,6 +191,8 @@ one item form; this skill adds nothing to it), with:
   sanity todo's reference** (filled in at step 6), `blocking` on the
   other side, `blocker` re-derived;
 - The item file carries its `**Paths:**` line as `/roadwork-ingest` §3 gives it, when the source names paths.
+- For a job: the citation names the version's file, `From <home>/destinations/pre-mapped/<pre-mapped-slug>/<n>/prd.md, requirements <n, n>:`.
+- For a job: the notes end with `under step <n> of the copied map`; the lines are **Destination:** `<job-slug>` and **Map:** `<pre-mapped-slug>`.
 - the item's folder under `<kind>/<destination-slug>/`; an existing item cited from `unnavigated/` — or from another destination's folder, on the Operator's word [proposed: a re-navigation's move, the same act] — is moved there in the same act, moved whole.
 
 A navigation should generally exist immediately after a destination is established. Where unnavigated items exist — filed before the navigation existed — they should helpfully inform the navigation, to a degree: read them for the requirements they already answer, cite them, never file them twice (the Operator, 2026-09-18).
@@ -200,6 +228,14 @@ notes = the group list; its `todo.md` carries, after the notes:
   every requirement covered or dropped on purpose; no item without a source;
   kinds and homes right; dependencies consistent (both sides agree, no
   cycle, nothing points up); order workable; group name on every member.
+
+**A job's map copy.** A job's sanity todo gains one part, placed above the group list: after **Guidebooks read:**, before **Group:**.
+- Its heading line, on its own line: `Map copy: <pre-mapped-slug>, version <n>, copied <YYYY-MM-DD>`, the date today's.
+- Under it, the text of that version's `map.md`, unchanged, byte for byte, inside one fenced block.
+- The fence is a run of backticks longer than any run in the map; the same run closes it.
+- The requirement-to-item mapping cites that version's requirement numbers, one sub-bullet per requirement, opening with its number.
+- No skill writes to that part again: nothing changes the copy, a new version included.
+- Nothing else of the sanity todo changes for a job: its other parts are any sanity todo's.
 
 Frontmatter: `group` the same; `road-level: main`; `blocking` = every other item in the
 group; `blocker: yes`. Then write the sanity todo's reference into every
