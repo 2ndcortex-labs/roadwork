@@ -206,8 +206,8 @@ paths:
   - Then one round asks five scoping questions, each with its why above it, and the kind, before anything is written.
   - The five: one outcome, one way of working, one job or several, already housed, and `Repeating work expected?`; the set may gain more.
   - The agent recommends each answer from the documents, or at a scope call the current value where the record holds one, marked as its reading; "not known yet" is an answer.
-  - The fifth is answered `Yes`, `No` or `not known yet`, then any words; an answer opening with none of the three is asked again, alone.
-  - Repeating work is expected only where the answer's first word is `Yes`, in any case; `No`, `not known yet` and no answer recorded read as not expected.
+  - The fifth is answered `Yes`, `No` or `not known yet`, then any words; an answer opening with none of the three, in any case, is asked again, alone.
+  - Repeating work is expected only where the first word of the answer's own text, after any `"go with recos" — ` opening, is `Yes`, in any case; `No`, `not known yet` and no answer recorded read as not expected.
   - The kind decides nothing on it: the answer alone does.
   - Answers pointing to two atlases, or to an existing atlas that covers the work, are said in one line; the Operator decides, and nothing is refused.
   - An atlas carries one kind; the suggested kinds: project-build, recurring-work, maintenance, dev-ops, audit, accounting. Any word of Operator is also valid.

@@ -177,7 +177,7 @@ go with recos except:
 - An answer the Operator typed is recorded as typed.
 - A recommendation taken is recorded as the Operator's word, then the recommendation's text marked as the agent's reading: `"go with recos" — <the recommendation's text> (the agent's reading)`.
 - A kind is one line of text, any words; an atlas carries one kind. The kind line holds the kind's text alone, typed or taken from a recommendation; the `"go with recos"` form records the five scoping answers only. The kind describes only: no skill acts on the kind, and nothing behaves differently by it.
-- "Repeating work expected?" is answered `Yes`, `No` or `not known yet`, then any words. An answer opening with none of the three is asked again, for that question alone; nothing is written meanwhile.
+- "Repeating work expected?" is answered `Yes`, `No` or `not known yet`, then any words. An answer opening with none of the three, in any case, is asked again, for that question alone; nothing is written meanwhile.
 - The kind decides nothing on repeating work: the answer alone does.
 
 **Reading the answer to "Repeating work expected?"** One reading, used everywhere:
@@ -344,7 +344,7 @@ Checklist for the atlas <atlas-slug>, now <status>:
 - repeating work defined: <met | unmet> — <its reason, in one of the forms below>
 ```
 
-The fifth line takes one of these forms: the first where an answer is recorded and reads as not expected, its own text not opening `not known yet`; the second where it opens so; the third where the record holds no answer; the fourth where repeating work is expected and one or more count, each named; the last where it is expected and none counts.
+The fifth line takes one of these forms: the first where an answer is recorded and reads as not expected, its own text not opening `not known yet`, in any case; the second where it opens so; the third where the record holds no answer; the fourth where repeating work is expected and one or more count, each named; the last where it is expected and none counts.
 
 ```
 - repeating work defined: met — not expected
