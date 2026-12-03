@@ -2,7 +2,7 @@
 name: roadwork-atlas
 description: Makes one atlas from the Operator's vision, intent and architecture, and their charter where given, the highest-order thing above a destination.
 when_to_use: Use when the user says /roadwork-atlas, "new atlas", "here are the vision, the intent and the architecture".
-argument-hint: "[<atlas-slug> <vision> <intent> <architecture> [<charter>] | <atlas-slug> scope | <atlas-slug> status <active | pending | suspended>]"
+argument-hint: "[<atlas-slug> <vision> <intent> <architecture> [<charter>] | <atlas-slug> scope | <atlas-slug> status <active | pending | suspended> | <atlas-slug> validate]"
 ---
 ## Prerequisites
 
@@ -23,7 +23,7 @@ Before any sub-agent is dispatched, every `subagent-<type>` value this run may u
 
 # roadwork-atlas — an atlas, ingested from the Operator's three documents and their charter where given
 
-Roadwork conventions: `roadwork-constitution.md`, its terms table and its glossary (the Atlases bullet). An atlas is one folder, `atlases/<atlas-slug>/`, in the register's `atlases/`: the highest-order thing in the register, above the destination — what several destinations serve. An atlas spans its own goals and its own architecture of the work, so that context stays discrete. Neither a repository nor a type of work decides where an atlas ends: its goals and its architecture of the work do. Website builds and SEO on those websites are two atlases. It holds the Operator's three documents — `vision.md`, `intent.md`, `architecture.md` — verbatim, their `charter.md` verbatim where given (the atlas's terms, optional), and one file this skill writes, `atlas.md`. A destination names the atlas it serves by its frontmatter key `atlas`, one atlas per destination, asked by `/roadwork-destination`; this skill never writes a destination. Ingest only: no interview and no update, except the round of scoping questions and the kind asked when an atlas is made (§3), the scope call that asks it again (§4c), and the status call that writes the record's status line alone (§4d) — a changed document is replaced by hand, a charter also through `/roadwork-charter`; a retired atlas moves whole to `atlases/archive/` by hand; there is no archive skill. The pages do not yet group destinations by atlas; that is a later item's. It suggests the atlas's destinations in `atlas.md` (§3b, §4b) and offers each as a destination interview; it never makes one.
+Roadwork conventions: `roadwork-constitution.md`, its terms table and its glossary (the Atlases bullet). An atlas is one folder, `atlases/<atlas-slug>/`, in the register's `atlases/`: the highest-order thing in the register, above the destination — what several destinations serve. An atlas spans its own goals and its own architecture of the work, so that context stays discrete. Neither a repository nor a type of work decides where an atlas ends: its goals and its architecture of the work do. Website builds and SEO on those websites are two atlases. It holds the Operator's three documents — `vision.md`, `intent.md`, `architecture.md` — verbatim, their `charter.md` verbatim where given (the atlas's terms, optional), and one file this skill writes, `atlas.md`. A destination names the atlas it serves by its frontmatter key `atlas`, one atlas per destination, asked by `/roadwork-destination`; this skill never writes a destination. Ingest only: no interview and no update, except the round of scoping questions and the kind asked when an atlas is made (§3), the scope call that asks it again (§4c), the status call that writes the record's status line alone (§4d), and the record's validated line, written where §4e says — a changed document is replaced by hand, a charter also through `/roadwork-charter`; a retired atlas moves whole to `atlases/archive/` by hand; there is no archive skill. The pages do not yet group destinations by atlas; that is a later item's. It suggests the atlas's destinations in `atlas.md` (§3b, §4b) and offers each as a destination interview; it never makes one.
 
 ## 1. Resolve the invocation
 
@@ -34,6 +34,7 @@ A batch (`ref && ref`) is refused here: one atlas at a time.
 - **`<atlas-slug>` alone**: the slug of an open atlas — the derivation of §3b and the section of §4b written into its `atlas.md`, nothing else touched; a slug of no open atlas refused with one line; under a suspended atlas refused by status, below.
 - **`<atlas-slug> scope`**: the slug of an open atlas, then the word `scope` (never read as a second slug) — the round asked on that atlas and its answers written into its `atlas.md` (§4c), nothing else touched; a scope call on a slug of no open atlas is refused with one line, as the slug call refuses, nothing written; under a suspended atlas refused by status, below.
 - **`<atlas-slug> status <active | pending | suspended>`**: the slug of an open atlas, then the word `status` and one of the three statuses — the word `status` is never read as a second slug; the status call of §4d.
+- **`<atlas-slug> validate`**: the slug of an open atlas, then the word `validate` — the word `validate` is never read as a second slug; the validating call of §4e, which writes the record's validated line and nothing else; a slug of no open atlas refused with one line, nothing written; under a suspended atlas it prints its result and writes nothing, below.
 - **anything else** — a part without its name, a second slug, a part named twice: refused with one line saying what this skill takes; nothing written.
 
 **Under a suspended atlas.** The slug call and the scope call read the atlas's status as the constitution's bullet "Atlases" says (its parts "Where a status is read from" and "How a status is read"). Under a suspended atlas each is refused, and nothing is written; the reply reads:
@@ -48,7 +49,7 @@ Refused: the atlas <atlas-slug> is suspended; the atlas's record is not changed.
 /roadwork-atlas <atlas-slug> status active
 ```
 
-Under a pending or an active atlas both calls act as written. The bare call and the status call are never refused by status, and a making has no status to read.
+Under a pending or an active atlas both calls act as written. The bare call and the status call are never refused by status, and a making has no status to read. The validating call is never refused by status either: under a suspended atlas it prints its result as §4e gives it, writes nothing, and says so in one line, `The atlas <atlas-slug> is suspended; nothing is written.`
 
 ## 2. The bare call — the atlases
 
@@ -67,7 +68,12 @@ The skill refuses the whole call — one line naming the cause, nothing written:
 - a URL does not answer, answers with an error, or returns an empty body or a body with no text;
 - the slug is taken — an atlas or a destination, open or archived — or is not kebab-case.
 
-**The round — four scoping questions and the kind.** Once every part is held and no refusal applies, the skill asks the Operator one round, in one message: the four scoping questions, then the kind question, in `/roadwork-intentify`'s round form (its "Format each round"). Nothing is written until the Operator has answered every question of the round: no folder, no file. A refused call asks nothing. The set of scoping questions is open to more; this skill asks these four.
+**Validating, before the round.** Once every part is held and no refusal applies, and before the round, the skill validates the three documents held, as §4e says: the folder's charter is `charter.md` at the roadwork folder's root, the atlas's own is the charter given in the call. A refused call validates nothing.
+- Its result is printed in the reply above the round's questions, in §4e's printed form.
+- Nothing is written yet: the result becomes the record's validated line when the atlas is written (§4).
+- A finding refuses nothing and changes nothing else of the making: the round, the kind and the atlas follow as written, the atlas pending.
+
+**The round — four scoping questions and the kind.** Once every part is held, no refusal applies and validating has run, the skill asks the Operator one round, in one message: the four scoping questions, then the kind question, in `/roadwork-intentify`'s round form (its "Format each round"). Nothing is written until the Operator has answered every question of the round: no folder, no file. A refused call asks nothing. The set of scoping questions is open to more; this skill asks these four.
 
 The agent's part, before the round is printed:
 - For each scoping question, it recommends an answer from the documents given, marked `(the agent's reading of the documents)`.
@@ -169,6 +175,7 @@ _Atlas, made <date> by /roadwork-atlas; its intent.md read as the intent it serv
 **charter.md:** <the same, for its own source> | none given at creation
 **Kind:** <kind> (the Operator, <date>)
 **Status:** pending (set at making, <date>)
+**Validated:** <date> — clean | <n> findings: <finding>; <finding>[; charter boundaries not checked]
 
 _Description derived from vision.md by /roadwork-atlas, <date>; the Operator may rewrite it._
 <the description: at most two sentences>
@@ -202,6 +209,15 @@ The status line, as the constitution's bullet "Atlases" states it:
 - The record holds one status line; it holds the current status, and no history of earlier ones.
 - The record's first line, its dated making line ending "open until retired", dates the making and is no status; no call rewrites it.
 - An earlier atlas, made before the status, has no status line and reads as active; only a status call that changes its status writes one.
+
+The validated line, the latest result of validating (§4e):
+- Clean: `**Validated:** <date> — clean`.
+- With findings: `**Validated:** <date> — <n> findings: <finding>; <finding>`, each finding in its printed form, joined by `; `.
+- Where neither charter exists, the line ends `; charter boundaries not checked`.
+- It stands directly after the status line; a record without one takes it after the kind line; a record without both, after its last source line.
+- A making writes it with the result validating printed before the round (§3).
+- The record holds one validated line, rewritten in place; it holds the latest result and no history.
+- A record without the line has never been validated; it reads as before, and no call but those §4e names writes one.
 
 One atlas per call; the three documents, the charter where given, made by `/roadwork-charter` or placed by hand, and `atlas.md`, and nothing else in the folder. A charter made by `/roadwork-charter` or placed by hand later leaves the `**charter.md:**` line reading `none given at creation`; no call rewrites it, and the Operator may edit it by hand.
 
@@ -250,14 +266,14 @@ How a change is kept:
 
 ## 4d. The status call — active, pending or suspended
 
-`/roadwork-atlas <atlas-slug> status <active | pending | suspended>` sets an open atlas's status, on the Operator's word alone; what each status allows is the constitution's bullet "Atlases". Any change between the three is allowed at any time. The call is taken under every status, suspended included. It writes the record's status line and nothing else: no other line changes, no suggestion is derived, no document is touched. Step by step:
+`/roadwork-atlas <atlas-slug> status <active | pending | suspended>` sets an open atlas's status, on the Operator's word alone; what each status allows is the constitution's bullet "Atlases". Any change between the three is allowed at any time. The call is taken under every status, suspended included. It writes the record's status line and nothing else — after the checklist, the status line and the validated line: no other line changes, no suggestion is derived, no document is touched. A call for pending or suspended does not validate. Step by step:
 1. Resolve the call: a slug of no open atlas (`atlases/`, `archive/` excluded), or another word than the three after `status`, is refused in one line, nothing written.
 2. Read the current status as the constitution's bullet "Atlases" says: no status line reads active.
 3. A status line whose value is none of the three reads as pending, and the skill says so in one line: `The atlas <atlas-slug> has an unreadable status line; it reads as pending.`
 4. A call naming the status the atlas already has writes nothing and says so in one line: `The atlas <atlas-slug> is already <status>; nothing is written.` An unreadable status line is not a status the atlas has: a call for pending on it writes the line.
 5. An earlier atlas already reads as active, so a call for active on it writes nothing and says so in that same line.
 6. A call for pending or suspended writes the status line in that call; no checklist and no second word are asked.
-7. A call for active shows the checklist below before anything is written, then asks one word by two boxes.
+7. A call for active validates the three documents as §4e says, then shows the checklist below before anything is written, then asks one word by two boxes.
 
 **The status line it writes.** Its form and place are §4's:
 - The form: `**Status:** <status> (the Operator, <date>: "<their words>")`, the date the day of the write.
@@ -266,8 +282,8 @@ How a change is kept:
 - After the checklist, the line holds the call and the word, joined by ` — `: `"/roadwork-atlas <atlas-slug> status active — activate"`.
 - A record holding a status line has it rewritten in place, the first where it holds two; a record without one gains it where §4 places it.
 
-**The checklist.** A call for active shows the checklist before anything is written, from pending and from suspended alike. Each line reads met or unmet:
-- `core documents present` — met when the folder holds `vision.md`, `intent.md` and `architecture.md`, none of them empty.
+**The checklist.** A call for active validates, then shows the checklist before anything is written, from pending and from suspended alike. Each line reads met or unmet:
+- `core documents present and validated` — met when the folder holds `vision.md`, `intent.md` and `architecture.md`, none of them empty, and validating finds nothing.
 - `kind recorded` — met when the record holds a kind line.
 - `scoping answers recorded` — met when the record's `## Scope` section holds an answer under each of its questions.
 - `folder charter read` — met where the folder's charter was read at the call, or the folder holds none; the call reads `charter.md` at the roadwork folder's root for this line, its presence deciding.
@@ -276,11 +292,13 @@ The questions are those §4 writes into the scope section, four today; "not know
 
 ```
 Checklist for the atlas <atlas-slug>, now <status>:
-- core documents present: <met | unmet>
+- core documents present and validated: <met | unmet>
 - kind recorded: <met | unmet>
 - scoping answers recorded: <met | unmet>
 - folder charter read: <met | unmet>
 ```
+
+Where the first line is unmet, the findings are printed under the checklist, one line each in §4e's forms. Where neither charter exists, the line `Charter boundaries not checked: no charter exists.` follows, met or unmet; it is no finding, and leaves the line met.
 
 Then two boxes, each after one sentence: typing the first activates the atlas as it stands; typing the second writes nothing and ends the call.
 
@@ -293,11 +311,75 @@ stop
 ```
 
 The answer:
-- `activate` writes the status active, whatever lines are unmet; `stop` writes nothing.
+- `activate` writes the status active and the validated line, whatever lines are unmet; `stop` writes neither, and nothing else.
+- The validated line holds the result validating printed before the checklist, in §4's form and place.
+- So a suspended atlas's record gains its validated line only with the word that activates it.
 - The checklist never blocks and never refuses: the Operator decides, knowing what is missing.
 - The record is unchanged until the word; a session that ends before it leaves nothing written.
 
 The status call replies with the status line as written, or the one line saying why nothing was written, then the offers of §5 that apply to it: the folder's charter offer where the folder holds none, the back offers and the fact suffix.
+
+## 4e. Validating — the core documents read for their parts
+
+Validating reads the three core documents — `vision.md`, `intent.md`, `architecture.md` — for presence, for text, and for their parts; it reads the vision against the charters, and the documents against each other. It reads only whether each part is there: it never grades quality, and it gives no score, grade or rank. It changes no core document and no charter. A finding refuses nothing and changes no atlas's status.
+
+**When it runs**, and at no other time:
+- At every making, once every part is held, before the round (§3).
+- On the validating call, `/roadwork-atlas <atlas-slug> validate`, below.
+- At a call for active, before the checklist is printed (§4d).
+- At once after a core document is made or re-made by interview.
+- The slug call, the scope call and a status call for pending or suspended do not validate, and print no result.
+
+**What it reads, in order:** the three documents — those held at a making, the folder's files otherwise — then the folder's charter, `charter.md` at the roadwork folder's root, then the atlas's own, `atlases/<atlas-slug>/charter.md` (at a making, the charter given in the call). A charter's presence decides; each charter is read whole.
+
+**The parts**, by document:
+
+| Document | Part | Read for |
+|---|---|---|
+| `vision.md` | the problem | what is wrong or missing |
+| `vision.md` | the target user | whom the work serves |
+| `vision.md` | the desired future outcome | the state wanted when the work is done |
+| `intent.md` | the design principles | the convictions made specific to this work |
+| `intent.md` | the trade-offs | technical or creative choices and what each gives up |
+| `intent.md` | the explicit non-goals | what the work will not do |
+| `architecture.md` | languages | what the work is written or made in |
+| `architecture.md` | frameworks | the structures it is built on |
+| `architecture.md` | hosting | where it runs or is kept |
+| `architecture.md` | data layers | where its data lives |
+| `architecture.md` | operational baselines | how it is kept running |
+
+**How a part is read** — the session agent's reading, by meaning, with no threshold and no script:
+- A part is found where the document says something on it, under any heading or none.
+- A part the document says does not apply is found, and is no finding.
+- A missing or empty document is one finding; its parts are not listed.
+- A contradiction is plain where one document states a thing and another states its opposite; nothing subtler is looked for.
+- The vision is outside a charter's boundaries where it conflicts with a term that charter states; a charter's boundaries are its terms as written.
+- Where only one charter exists, the vision is read against that one.
+- Where neither charter exists, the boundaries are not checked.
+
+**The findings**, one line each, the reason after the dash:
+- `<document>: missing — <where it was looked for>`
+- `<document>: empty — it holds no text`
+- `<document>: <part> not found — it says nothing on <what the part is read for>`
+- `<document> against <document>: <the contradiction, one clause>`
+- `vision.md against <the folder's charter | the atlas's charter>: <the term and what conflicts, one clause>`
+
+Where neither charter exists, one more line, which is no finding:
+
+```
+Charter boundaries not checked: no charter exists.
+```
+
+**The printed result:** first `Validated <date>: clean` or `Validated <date>: <n> findings`, then the findings, one per line, then the not-checked line where it applies. The record's validated line (§4) holds the same result.
+
+**The validating call**, `/roadwork-atlas <atlas-slug> validate`, step by step:
+1. Resolve the slug: an atlas in `atlases/`, `archive/` excluded; any other slug is refused with one line (§1), nothing written.
+2. Read the atlas's status as the constitution's bullet "Atlases" says.
+3. Validate, reading as above, and print the result.
+4. Write the record's validated line, in §4's form and place, and nothing else: no other line changes, no suggestion is derived, no document is touched.
+5. Under a suspended atlas, print the same result, write nothing, and say so in one line: `The atlas <atlas-slug> is suspended; nothing is written.`
+
+The validating call replies with its result and the validated line as written, or the line saying nothing is written, then the back offers and the fact suffix.
 
 ## 5. Save and hand back
 
@@ -335,4 +417,4 @@ Then the back offers as `/roadwork-ingest` §5b computes them — up to five, mo
 
 ## Never
 
-Never interview (the three documents and the charter are the Operator's, taken as given; the round of scoping questions and the kind, at a making and at a scope call, is the one exception, and it changes no document); never update an atlas, except the scope call's kind line and scope section and the status call's status line (a changed document is replaced by hand, a charter also through `/roadwork-charter`; the scope call writes those two and nothing else); never write the status line but at a making, which writes it pending, or on the Operator's status call (§4d), and never into an earlier atlas but by a status call that changes its status; never interview, rewrite, edit or move a charter, the folder's or the atlas's; never archive or move an atlas (retirement to `atlases/archive/` is by hand); never write a destination or its `atlas` key (that is `/roadwork-destination`'s); never a second atlas in one call; never write anything on a refusal.
+Never interview (the three documents and the charter are the Operator's, taken as given; the round of scoping questions and the kind, at a making and at a scope call, is the one exception, and it changes no document); never update an atlas, except the scope call's kind line and scope section, the status call's status line and the validated line where §4e says (a changed document is replaced by hand, a charter also through `/roadwork-charter`; the scope call writes those two and nothing else); never write the status line but at a making, which writes it pending, or on the Operator's status call (§4d), and never into an earlier atlas but by a status call that changes its status; never interview, rewrite, edit or move a charter, the folder's or the atlas's; never archive or move an atlas (retirement to `atlases/archive/` is by hand); never write a destination or its `atlas` key (that is `/roadwork-destination`'s); never a second atlas in one call; never write anything on a refusal.
