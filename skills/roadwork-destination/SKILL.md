@@ -1,8 +1,8 @@
 ---
 name: roadwork-destination
-description: Makes, updates or receives a destination — its intent and its product requirements document, the pair a group of items is navigated from; proposes an atlas's destinations on the Operator's call.
+description: Makes, updates or receives a destination — its intent and its product requirements document, the pair a group of items is navigated from; proposes an atlas's destinations on the Operator's call; records a waypoint's acceptance on the Operator's call.
 when_to_use: Use when the user says /roadwork-destination, "new destination", "where are we going", "here is a PRD", "update the destination".
-argument-hint: "[<new-slug> [pre-mapped] <description> | <new-slug> job of <pre-mapped-slug> <description> | <existing-slug> [approve | withdraw | archive] | <atlas-slug> propose | <path>]"
+argument-hint: "[<new-slug> [pre-mapped] <description> | <new-slug> job of <pre-mapped-slug> <description> | <existing-slug> [approve | withdraw | archive | waypoint <name> accepted: <words>] | <atlas-slug> propose | <path>]"
 ---
 
 ## Prerequisites
@@ -36,6 +36,10 @@ receives the two files; on a proposing call it writes an atlas's suggested
 destinations section (§8). A done destination — built, or never navigated —
 has its files moved together to `destinations/archive/` by the archive call,
 `/roadwork-destination <destination-slug> archive`, on the Operator's word (§9).
+A waypoint, an arrival point within a destination, once reached, may be
+accepted by the acceptance call,
+`/roadwork-destination <destination-slug> waypoint <name> accepted: <words>`,
+a record only (§10; the constitution's bullet "Waypoints").
 A pre-mapped destination is repeating work defined once: its intent, its
 requirements and its map, approved together by the Operator's word (§7),
 never navigated or built itself (the Destinations bullet, its group
@@ -75,6 +79,12 @@ A batch (`ref && ref`) is refused here: one destination at a time.
   in second place is never read as an update's words or as a new destination's
   description: any slug before it goes to §9, whose step 2 refuses a slug that
   names no open destination.
+- **`<existing-slug> waypoint <name> accepted: <words>`**: the acceptance
+  call of §10, resolved before any update. The word `waypoint` in second
+  place is never read as an update's words or as a new destination's
+  description: the name runs from after `waypoint ` to ` accepted:`, the
+  words are everything after `accepted:`. Its refusals are §10's, each one
+  line.
 - **`<new-slug> job of <pre-mapped-slug> <description>`**: a new job — the
   slug tested as for `<new-slug>` above, then the job's tests below, the
   interview of §3 in the job's form and the two files of §4 in the job's form.
@@ -788,9 +798,43 @@ No step overwrites or deletes a file. The call changes nothing else: the map sta
 
 **The hand-back.** It names each moved file by its new path, `destinations/archive/<destination-slug>.<intent | prd | source>.md`. Then `Still pointing at it: <pointers>.`, the pointers as read before the move, where a pointer exists. Where the map exists, one line says the map stays and is retired separately, by hand. One line says an archived destination returns only by moving its files back by hand: this call offers no way back. It ends with the back offers and the fact suffix, as §6 says.
 
+## 10. Accept a waypoint — a record only
+
+`/roadwork-destination <destination-slug> waypoint <name> accepted: <words>` records the acceptance of one reached waypoint, on the Operator's word: the call as typed is the word, and no second word is asked. A waypoint is an arrival point within the destination, a named state where part of it is usable or checkable; the acceptance is a record, and nothing waits on it (the constitution's bullet "Waypoints").
+
+**The tests, in this order.** On a refusal the reply is that one line and nothing is written.
+1. A batch is refused, by §1's batch line, unchanged: one acceptance per call.
+2. The route: the destination's sanity todo, `todo/<destination-slug>/<destination-slug>-sanity/todo.md` or the same under `archive/`, carries the `- **Waypoints:**` part with at least one line. Where it does not:
+
+   ```
+   Refused: <destination-slug> has no route; nothing is written.
+   ```
+3. The name, compared exact after trimming, is a line of that part. Where it is not:
+
+   ```
+   Refused: <name> is not a waypoint of <destination-slug>; nothing is written.
+   ```
+4. The waypoint is reached: every work item under the destination's two folders, `archive/` included, whose `**Waypoint:** <name>` line names it is archived, whatever the disposition, and at least one does. Where it is not:
+
+   ```
+   Refused: <name> of <destination-slug> is not reached; nothing is written.
+   ```
+
+**The line.** Append one line at the end of the sanity todo, wherever it sits, archived or not, and write nothing else — no header key, no other file:
+
+```
+**Waypoint accepted (<YYYY-MM-DD>, the Operator):** "<their words>" — <name>
+```
+
+- The date is today's; `<their words>` are the words after `accepted:`, whole, with one pair of surrounding quotes taken off.
+- Where those words say they are a client's, relayed by the Operator, the client's quoted words alone go between the quotes, followed by `, the client's as relayed`: `**Waypoint accepted (<YYYY-MM-DD>, the Operator):** "<their words>", the client's as relayed — <name>`.
+- A second acceptance of one waypoint adds a second line; none is rewritten or removed.
+
+**The hand-back.** It prints the line written. Nothing is offered for the waypoint; it ends with the back offers and the fact suffix, as §6 says. The call refuses, delays or blocks no step of any work item.
+
 ## Never
 
 Never decompose a destination into items (that is
 `/roadwork-nav-to-destination`); never navigate; never build; never write a
 destination the Operator did not confirm; never renumber a requirement;
-never write into an item, a spark or another destination; never archive without the Operator's call; never archive over an open work item; never archive a pre-mapped destination; never move a destination's files but by §9's call; never a frontmatter key on any item; never copy a source into the intent; never a sweep over existing destinations — each gains its intent on the Operator's invocation, one at a time; never a pre-mapped key on an ordinary destination; never a write into a version folder after its approval; never a write by a job into its pre-mapped destination; never propose unasked; never make a destination, a map or a work item at a proposing; never validate at a proposing.
+never write into an item, a spark or another destination, save §10's one acceptance line in the sanity todo; never accept a waypoint not reached, and never ask for, remind of or wait on an acceptance; never archive without the Operator's call; never archive over an open work item; never archive a pre-mapped destination; never move a destination's files but by §9's call; never a frontmatter key on any item; never copy a source into the intent; never a sweep over existing destinations — each gains its intent on the Operator's invocation, one at a time; never a pre-mapped key on an ordinary destination; never a write into a version folder after its approval; never a write by a job into its pre-mapped destination; never propose unasked; never make a destination, a map or a work item at a proposing; never validate at a proposing.
