@@ -39,7 +39,7 @@ paths:
   - `destinations/`: per destination `destinations/<destination-slug>.intent.md`, written first, and `destinations/<destination-slug>.prd.md`, written from it; `destinations/<destination-slug>.source.md` where a document was given. A destination is built when every item of it is archived; then all its files move together to `destinations/archive/`, as `destinations/archive/<destination-slug>.intent.md`, `destinations/archive/<destination-slug>.prd.md` and `destinations/archive/<destination-slug>.source.md`. Destinations made before the intent step have no intent file; the destination skill's update writes one. A pre-mapped destination's approved versions sit in `destinations/pre-mapped/<destination-slug>/<n>/`, each holding `intent.md`, `prd.md` and `map.md`, copied at its approval and never written again.
   - `maps/`: one `maps/<destination-slug>.md` per destination, `maps/<map-slug>.source.md` where a document was given; `maps/archive/` for the retired, as `maps/archive/<destination-slug>.md` and `maps/archive/<map-slug>.source.md`.
   - `guidebooks/`: one `guidebooks/<guidebook-slug>.md`, `guidebooks/<guidebook-slug>.source.md` where a document was given or a template was copied; `guidebooks/outgoing/` for what leaves the project — a template made in the project and every converted guidebook — as `guidebooks/outgoing/<name>.md`, drawn on by nothing (the Guidebooks bullet); `guidebooks/archive/` for the retired, as `guidebooks/archive/<guidebook-slug>.md` and `guidebooks/archive/<guidebook-slug>.source.md`.
-  - `atlases/`: one `atlases/<atlas-slug>/` holding the Operator's `vision.md`, `intent.md`, `architecture.md` verbatim, their `charter.md` where one is given or made, and the skill's `atlas.md`; `atlases/archive/` for the retired, as `atlases/archive/<atlas-slug>/`.
+  - `atlases/`: one `atlases/<atlas-slug>/` holding the Operator's `vision.md`, `intent.md`, `architecture.md` verbatim, their `charter.md` where one is given or made, the skill's `atlas.md`, and `earlier/`, where a document a re-make replaced is kept, dated; `atlases/archive/` for the retired, as `atlases/archive/<atlas-slug>/`.
 - **The register.**
   - One per project, a copy of the Roadwork repository's `skeleton/`, made once by hand.
   - The Roadwork repository ships the skeleton with its anchors, the three docs — `docs/teachme.md`, `docs/facts.md` and `docs/settings.md` — and the settings file with every key empty; the rule, the skills and the agent files are copied into the project's `.claude/` folders by hand and refreshed by copying again.
@@ -222,13 +222,13 @@ paths:
   - Validating the core documents:
     - The atlas skill validates the vision, the intent and the architecture: each present, not empty, and holding its parts.
     - The vision's parts: the problem, the target user, the desired future outcome.
-    - The intent's parts: the design principles, the technical or creative trade-offs, the explicit non-goals.
+    - The intent's parts: the design principles, the trade-offs (technical or creative), the explicit non-goals.
     - The architecture's parts, its foundation: languages, frameworks, hosting, data layers, operational baselines.
     - A part is found where the document says something on it, under any heading or none.
     - A part the document says does not apply is found, and is no finding.
     - Validating reads only whether each part is there; it never grades quality.
   - What validating finds:
-    - The vision is read against the folder's charter and the atlas's own; a conflict with a term of either is outside its boundaries.
+    - The vision is read against the folder's charter and the atlas's own; a conflict with a term of either is outside its boundaries, and is a finding.
     - Where neither charter exists, the boundaries are not checked, and the reply says so.
     - A plain contradiction between two core documents is a finding; nothing subtler is looked for.
     - Each finding is named on one line with its reason.
@@ -238,13 +238,13 @@ paths:
     - At every making, once every part is held, before the round.
     - On the Operator's call `/roadwork-atlas <atlas-slug> validate`, on an open atlas.
     - At the checklist, before a call for active prints it.
-    - A core document made or re-made by interview is validated at once.
+    - A core document made or re-made by interview is validated at once, on the interview call; at a making, the validating before the round is that one, run once, after every part is held.
     - At no other time: the slug call, the scope call and a status call for pending or suspended do not validate.
-    - Under a suspended atlas the validating call prints its findings and writes nothing.
+    - Under a suspended atlas the validating call prints its result and writes nothing.
   - The validated line:
     - The record holds the latest result alone, on one line: `**Validated:** <date> — clean`, or `— <n> findings: <finding>; <finding>`.
     - Where no charter exists, the line ends `; charter boundaries not checked`.
-    - It stands directly after the status line, and is rewritten in place.
+    - It stands directly after the status line; without one, after the kind line; without both, after the last source line; it is rewritten in place.
     - A record without the line has never been validated, and reads as before.
   - Core documents made by interview:
     - The atlas skill makes a core document by interview when the Operator asks, and only then.

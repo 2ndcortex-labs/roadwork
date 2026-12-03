@@ -67,7 +67,7 @@ One fact per numbered line, in plain words, ending with the term `/roadwork-help
 64. A job is refused at its making where its pre-mapped destination is not approved or is withdrawn; nothing is written. — Job
 65. A job has no map of its own: its navigation holds a verbatim copy of its version's map, marked with the version and the date. — Job
 66. A job keeps its version when a new one is approved; taking the new version is a new job. — Job
-67. The atlas skill validates an atlas's three documents for their parts — the vision's problem, target user and desired future outcome; the intent's design principles, trade-offs and non-goals; the architecture's languages, frameworks, hosting, data layers and operational baselines — and never grades them. — Atlas
+67. The atlas skill validates an atlas's three documents for their parts — the vision's problem, target user and desired future outcome; the intent's design principles, the trade-offs and the explicit non-goals; the architecture's languages, frameworks, hosting, data layers and operational baselines — and never grades them. — Atlas
 68. Validating runs at every making, on /roadwork-atlas <atlas-slug> validate, and before the checklist; a finding refuses nothing and changes no status, and atlas.md keeps the latest result on its validated line. — Atlas
 69. Only when you ask, the atlas skill makes the vision, the intent or the architecture with you by interview, one question per part, and writes it in your words on your confirm. — Atlas
 70. /roadwork-atlas <atlas-slug> interview <vision | intent | architecture> re-makes one document, whole or one passage; the one it replaces is kept, dated, under earlier/, and the new one is validated at once. — Atlas

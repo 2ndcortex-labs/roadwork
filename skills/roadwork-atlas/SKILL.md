@@ -1,7 +1,7 @@
 ---
 name: roadwork-atlas
-description: Makes one atlas from the Operator's vision, intent and architecture, and their charter where given, the highest-order thing above a destination.
-when_to_use: Use when the user says /roadwork-atlas, "new atlas", "here are the vision, the intent and the architecture".
+description: Makes one atlas from the Operator's vision, intent and architecture, and their charter where given, the highest-order thing above a destination; validates its core documents, and makes one by interview when asked.
+when_to_use: Use when the user says /roadwork-atlas, "new atlas", "here are the vision, the intent and the architecture", "validate the atlas", "interview the vision".
 argument-hint: "[<atlas-slug> <vision> <intent> <architecture> [<charter>] | <atlas-slug> scope | <atlas-slug> status <active | pending | suspended> | <atlas-slug> validate | <atlas-slug> interview <vision | intent | architecture> [passage: <words naming it>]]"
 ---
 ## Prerequisites
@@ -87,7 +87,7 @@ Refused: vision missing; nothing is written.
 - Each `confirm` holds that document; nothing is written until every part is held and the round is answered, as for any part.
 - Each confirmed document is held, and printed whole in the reply, until every part is held; a lost session loses no answer the Operator can paste back.
 - An interview ended by the Operator ends the making: nothing is written, and the reply says so in one line.
-- Once every part is held, validating and the round follow as at any making, then the kind and the atlas.
+- Once every part is held, validating, then the round with its kind question, then the atlas, follow as at any making.
 - The record's source line for such a part reads `made by interview, <date>`.
 
 **Validating, before the round.** Once every part is held and no refusal applies, and before the round, the skill validates the three documents held, as §4e says: the folder's charter is `charter.md` at the roadwork folder's root, the atlas's own is the charter given in the call. A refused call validates nothing.
@@ -322,7 +322,7 @@ Checklist for the atlas <atlas-slug>, now <status>:
 - folder charter read: <met | unmet>
 ```
 
-Where the first line is unmet, the findings are printed under the checklist, one line each in §4e's forms. Where neither charter exists, the line `Charter boundaries not checked: no charter exists.` follows, met or unmet; it is no finding, and leaves the line met.
+Above the checklist, §4e's result line is printed, `Validated <date>: clean` or `Validated <date>: <n> findings`; where the first line is unmet, the findings are printed under the checklist, one line each in §4e's forms. Where neither charter exists, the line `Charter boundaries not checked: no charter exists.` follows, met or unmet; it is no finding, and leaves the line met.
 
 Then two boxes, each after one sentence: typing the first activates the atlas as it stands; typing the second writes nothing and ends the call.
 
@@ -341,7 +341,7 @@ The answer:
 - The checklist never blocks and never refuses: the Operator decides, knowing what is missing.
 - The record is unchanged until the word; a session that ends before it leaves nothing written.
 
-The status call replies with the status line as written, or the one line saying why nothing was written, then the offers of §5 that apply to it: the folder's charter offer where the folder holds none, the back offers and the fact suffix.
+The status call replies with the status line and, after `activate`, the validated line as written, or the one line saying why nothing was written, then the offers of §5 that apply to it: the folder's charter offer where the folder holds none, the back offers and the fact suffix.
 
 ## 4e. Validating — the core documents read for their parts
 
@@ -351,7 +351,7 @@ Validating reads the three core documents — `vision.md`, `intent.md`, `archite
 - At every making, once every part is held, before the round (§3).
 - On the validating call, `/roadwork-atlas <atlas-slug> validate`, below.
 - At a call for active, before the checklist is printed (§4d).
-- At once after a core document is made or re-made by interview.
+- On the interview call, at once after a core document is made or re-made by interview; at a making, the validating before the round is that one, run once, after every part is held.
 - The slug call, the scope call and a status call for pending or suspended do not validate, and print no result.
 
 **What it reads, in order:** the three documents — those held at a making, the folder's files otherwise — then the folder's charter, `charter.md` at the roadwork folder's root, then the atlas's own, `atlases/<atlas-slug>/charter.md` (at a making, the charter given in the call). A charter's presence decides; each charter is read whole.
@@ -375,6 +375,7 @@ Validating reads the three core documents — `vision.md`, `intent.md`, `archite
 **How a part is read** — the session agent's reading, by meaning, with no threshold and no script:
 - A part is found where the document says something on it, under any heading or none.
 - A part the document says does not apply is found, and is no finding.
+- A part's heading with nothing under it says nothing on the part.
 - A missing or empty document is one finding; its parts are not listed.
 - A contradiction is plain where one document states a thing and another states its opposite; nothing subtler is looked for.
 - The vision is outside a charter's boundaries where it conflicts with a term that charter states; a charter's boundaries are its terms as written.
@@ -400,7 +401,7 @@ Charter boundaries not checked: no charter exists.
 1. Resolve the slug: an atlas in `atlases/`, `archive/` excluded; any other slug is refused with one line (§1), nothing written.
 2. Read the atlas's status as the constitution's bullet "Atlases" says.
 3. Validate, reading as above, and print the result.
-4. Write the record's validated line, in §4's form and place, and nothing else: no other line changes, no suggestion is derived, no document is touched.
+4. Under a pending or an active atlas — or one with no status line — write the record's validated line, in §4's form and place, and nothing else: no other line changes, no suggestion is derived, no document is touched.
 5. Under a suspended atlas, print the same result, write nothing, and say so in one line: `The atlas <atlas-slug> is suspended; nothing is written.`
 
 The validating call replies with its result and the validated line as written, or the line saying nothing is written, then the back offers and the fact suffix.
@@ -413,8 +414,8 @@ The skill makes a core document by interview when the Operator asks, and only th
 1. Read first: the folder's charter, `charter.md` at the roadwork folder's root, then the atlas's own, then every core document there or held in the call — at a making, the parts held and the documents confirmed before this one; at the interview call, the atlas's folder.
 2. The read-back: the Operator's words of the call; for a re-make, the document as it stands, whole and verbatim. Name by path what step 1 read, with your reading of it marked as yours. The read-back asks no question; the first round follows it in the same reply.
 3. The rounds ask the document's parts, one question a part, in the order of §4e's table, in `/roadwork-intentify`'s round form (its "Format each round"): a ❓ line per question, naming its part, then exactly one ➡️ recommendation.
-4. Each recommendation is drawn from the charters and the documents already there — for a re-make, the document's current words on that part first — and marked `(the agent's reading)`. Where nothing read bears on a part, the recommendation says so and reads `does not apply`.
-5. "Does not apply" is an answer, and the document says so under that part.
+4. Each recommendation is drawn from the charters and the documents already there — for a re-make, the document's current words on that part first — and marked `(the agent's reading)`. Where nothing read bears on a part, the recommendation says so and proposes no words: the part is the Operator's to say.
+5. `does not apply` is written only when the Operator says so, and the document then says so under that part. A part the Operator leaves without words is written as its heading with no text under it, and validating reports it not found.
 6. Close each round as `/roadwork-intentify` closes an ordinary round, with `go with recos` and `go with recos except:`. A further round asks only what an answer left open.
 7. When no question is left, print the document whole, then one sentence and one word in its own box:
 
@@ -422,7 +423,7 @@ The skill makes a core document by interview when the Operator asks, and only th
 confirm
 ```
 
-8. On `confirm` the document is written — at a making, held until the atlas is written (§3).
+8. On `confirm` the document is written — at a making, held until the atlas is written, and validated with the others before the round, not at its confirm (§3).
 
 An answer other than `confirm`:
 - Words that change a part are taken; that part is asked again, and the document printed again with the same box.
@@ -432,7 +433,7 @@ An answer other than `confirm`:
 **An interviewed document's form:**
 - Its first line: `# Vision: <atlas-slug>`, or `# Intent: <atlas-slug>`, or `# Architecture: <atlas-slug>`.
 - Then one `## <part>` section per part, in the order of §4e's table, the part's name with its first letter capital, for example `## The target user` or `## Data layers`.
-- Under each heading, the Operator's answers, word for word; a recommendation the Operator took is their answer and is written as recommended, without its mark.
+- Under each heading, the Operator's answers, word for word; a recommendation the Operator took is their answer and is written as recommended, without its mark; a part left without words keeps its heading, with nothing under it.
 - Nothing else: no line of the skill's and no date.
 
 **The interview call — a re-make, whole:**
