@@ -89,8 +89,9 @@ A batch (`ref && ref`) is refused here: one destination at a time.
   Refused: no open atlas <slug>; nothing is written.
   ```
 
-  An atlas's slug followed by any other words stays refused as taken, as
-  `<new-slug>` says.
+  An atlas's slug followed by any other words but `archive` stays refused as
+  taken, as `<new-slug>` says; followed by `archive` alone it goes to §9, as any
+  slug does.
 
 **Making a job, the tests.** In this order; on a refusal nothing is written and nothing is asked. In the lines, `<slug>` is the slug after `job of`.
 1. Its requirements file, `destinations/<slug>.prd.md`, must carry the `pre-mapped-state` key; an ordinary destination or no file is refused:
