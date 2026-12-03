@@ -121,7 +121,7 @@ Then the PRD, `destinations/<destination-slug>.prd.md`, whole.
 Read it whole. Its requirements are its numbered list (the fixed form
 `/roadwork-destination` writes); where a destination made by hand lacks one,
 number them yourself and say so. A
-requirement is one thing the programme must deliver or must not do.
+requirement is one thing the programme must deliver.
 
 **The guidebooks the destination draws on.** Then, before anything is
 decomposed, run
