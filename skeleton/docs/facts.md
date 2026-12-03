@@ -60,3 +60,6 @@ One fact per numbered line, in plain words, ending with the term `/roadwork-help
 57. A new atlas starts pending; typing /roadwork-atlas <atlas-slug> status active shows its checklist — core documents present, kind recorded, scoping answers recorded, folder charter read — and activates it on your word, whatever is unmet. — Atlas
 58. Under a suspended atlas nothing new starts, setup included; a work item already in process still runs on to its archive. — Atlas
 59. /roadwork-charter makes a charter with you, for the roadwork folder or an atlas: it creates one by interview, receives a document you give as one, and changes one only when you invoke it; a charter placed by hand stays valid. — Charter
+60. A pre-mapped destination is repeating work defined once — an intent, requirements and a map — made with you by /roadwork-destination <new-slug> pre-mapped; it is never navigated or built itself. — Pre-mapped destination
+61. A pre-mapped destination's three documents are approved together by one word of yours, after /roadwork-destination <destination-slug> approve shows each with its date and any mismatch seen. — Pre-mapped destination
+62. An approved pre-mapped destination changes only as a new numbered version, approved again; every version is kept, and one you withdraw returns only as a new version. — Pre-mapped destination
