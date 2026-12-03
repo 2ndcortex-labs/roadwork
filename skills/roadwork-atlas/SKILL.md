@@ -107,12 +107,14 @@ Refused: vision missing; nothing is written.
 - Nothing is written yet: the result becomes the record's validated line when the atlas is written (§4).
 - A finding refuses nothing and changes nothing else of the making: the round, the kind and the atlas follow as written, the atlas pending.
 
-**The round — four scoping questions and the kind.** Once every part is held, no refusal applies and validating has run, the skill asks the Operator one round, in one message: the four scoping questions, then the kind question, in `/roadwork-intentify`'s round form (its "Format each round"). Nothing is written until the Operator has answered every question of the round: no folder, no file. A refused call asks nothing. The set of scoping questions is open to more; this skill asks these four.
+**The round — five scoping questions and the kind.** Once every part is held, no refusal applies and validating has run, the skill asks the Operator one round, in one message: the five scoping questions, then the kind question, in `/roadwork-intentify`'s round form (its "Format each round"). Nothing is written until the Operator has answered every question of the round: no folder, no file. A refused call asks nothing. The set of scoping questions is open to more; this skill asks these five.
 
 The agent's part, before the round is printed:
 - For each scoping question, it recommends an answer from the documents given, marked `(the agent's reading of the documents)`.
 - Where the documents do not say, it recommends `not known yet`.
 - For "Already housed?" it reads the `atlas.md` of every atlas in `atlases/` and `atlases/archive/` and names in its recommendation any whose work covers this one.
+- For "Repeating work expected?" it recommends `Yes` or `No` where the documents say, with its reading in one clause, and `not known yet` where they do not.
+- Where the record holds no answer to it and the kind reads `recurring-work`, it may recommend `Yes`.
 - For the kind, it may recommend one suggested kind, marked the same way; where none fits, it recommends none and says so.
 
 The round prints, in this order, each scoping question with its why on the line directly above it:
@@ -146,7 +148,14 @@ Why: an existing atlas may already cover this.
 
 ---
 
-❓ **Q5** - **Which kind?** One kind for this atlas, one line of text, any words. The suggested kinds: project-build, recurring-work, maintenance, dev-ops, audit, accounting. Any word of Operator is also valid.
+Why: repeating work is defined once, before any work starts.
+❓ **Q5** - **Repeating work expected?** Will this atlas hold work that repeats, done again as jobs? Answer Yes, No or not known yet, then any words.
+
+➡️ <Yes | No | not known yet>[ — <the reading, one clause>] (the agent's reading of the documents)
+
+---
+
+❓ **Q6** - **Which kind?** One kind for this atlas, one line of text, any words. The suggested kinds: project-build, recurring-work, maintenance, dev-ops, audit, accounting. Any word of Operator is also valid.
 
 ➡️ <one suggested kind> (the agent's reading of the documents) | none of the suggested kinds fits; type the kind (the agent's reading of the documents)
 ```
@@ -167,7 +176,16 @@ go with recos except:
 - `go with recos` takes each recommendation; where the agent recommended no kind, the kind stays unanswered and is asked again.
 - An answer the Operator typed is recorded as typed.
 - A recommendation taken is recorded as the Operator's word, then the recommendation's text marked as the agent's reading: `"go with recos" — <the recommendation's text> (the agent's reading)`.
-- A kind is one line of text, any words; an atlas carries one kind. The kind line holds the kind's text alone, typed or taken from a recommendation; the `"go with recos"` form records the four scoping answers only. The kind describes only: no skill acts on the kind, and nothing behaves differently by it.
+- A kind is one line of text, any words; an atlas carries one kind. The kind line holds the kind's text alone, typed or taken from a recommendation; the `"go with recos"` form records the five scoping answers only. The kind describes only: no skill acts on the kind, and nothing behaves differently by it.
+- "Repeating work expected?" is answered `Yes`, `No` or `not known yet`, then any words. An answer opening with none of the three is asked again, for that question alone; nothing is written meanwhile.
+- The kind decides nothing on repeating work: the answer alone does.
+
+**Reading the answer to "Repeating work expected?"** One reading, used everywhere:
+- The answer's own text is the text after its `"go with recos" — ` opening, where it has one; otherwise the answer whole.
+- Repeating work is expected only where that text's first word is `Yes`, in any case; a comma, a full stop or a dash after the word changes nothing.
+- `not known yet` reads as not expected, as `No` does.
+- A record with no answer to the question — an earlier record, with four bullets — reads as not expected.
+- The checklist (§4d), the scope call (§4c) and the hand-backs (§5) read the answer this way and in no other.
 
 **Two atlases, or already housed.** Once every answer is in, and before anything is written, the agent reads the answers by meaning, with no threshold and no script.
 - If it reads the answers as pointing to two atlases, it says so in one line and recommends a split into two atlases, each made by its own call.
@@ -216,6 +234,7 @@ _Asked by /roadwork-atlas, <date>; the Operator's answers, in their words._
 - **One way of working?** <the answer>
 - **One job or several?** <the answer>
 - **Already housed?** <the answer>
+- **Repeating work expected?** <the answer>
 
 Changes:
 - <date>: <kind | the question's short name> — before: <the earlier value>
@@ -226,9 +245,10 @@ The kind and the scope section, as the round of §3 answered them:
 - The kind line stands directly after the `**charter.md:**` line; a record without that line takes the kind line after its last source line. Its date is the day the current kind was given.
 - The section `## Scope` stands after the description; the section `## Suggested destinations`, where one exists, follows it.
 - A making writes no `## Suggested destinations` section.
-- Its first line carries the date of the atlas's first round; then the four bullets, `- **<the question's short name>** <the answer>`, in the round's order, each answer as §3 records it.
-- The kind line and the four bullets always hold the current values.
-- The list headed `Changes:` is absent until the first change (§4c); at a making the section ends after the four bullets.
+- Its first line carries the date of the atlas's first round; then the five bullets, `- **<the question's short name>** <the answer>`, in the round's order, each answer as §3 records it.
+- The kind line and the five bullets always hold the current values.
+- The list headed `Changes:` is absent until the first change (§4c); at a making the section ends after the five bullets.
+- An earlier record, made with four bullets, reads as not expected (§3) and gains the fifth bullet only at a scope call (§4c), directly after "Already housed?".
 - The round and the kind change no document of the Operator's: the three documents and the charter are saved as given, or as confirmed at an interview (§4f), and never touched by the round.
 - An earlier atlas, made before the kind, has no kind line and no scope section; it reads unchanged until a scope call names it (§4c).
 
@@ -265,15 +285,23 @@ One atlas per call; the three documents, the charter where given, made by `/road
 6. "Already housed?" leaves the atlas itself out of the atlases it reads.
 7. Take the answers as §3 takes them: a question left out is asked again, nothing written meanwhile.
 8. Say the lines on two atlases and on an atlas that covers the work as at a making, with two differences, since the atlas exists: the already-housed line reads `Already housed: <atlas-slug> covers this work — <the reading, one clause>.`, with no recommendation against a new atlas; the two-atlases line reads `Two atlases: <the reading, one clause>. The split is yours to make — the new atlas by its own `/roadwork-atlas` call, a changed document replaced by hand: <the two atlases, one clause>.`; each ends `In doubt: <why>.` where the agent is in doubt. Print no `make the atlas` and no `stop` boxes, and ask no second word: step 9 follows the round's answers.
-9. On the answer, write the kind line and the scope section of §4 into the record, and nothing else: no other line changes, the status line included, no suggestion is derived, no document is touched. An earlier atlas gains no status line by a scope call.
+9. On the answer, write the kind line and the scope section of §4 into the record, its five bullets with it, and nothing else: no other line changes, the status line included, no suggestion is derived, no document is touched. An earlier atlas gains no status line by a scope call. A record with four bullets gains the fifth directly after "Already housed?".
+10. After the write, read the answer as §3 reads it, and count the pre-mapped destinations as §4d counts them. Where the atlas is active, its record did not read as expected before the call, it reads as expected now, and none counts, print this one line; the status is not changed:
+
+```
+The atlas <atlas-slug> is active and expects repeating work; no pre-mapped destination naming it is approved. Its status is unchanged.
+```
+
+11. Where the atlas is pending, reads as expected after the write, and none counts, the hand-back prints the pre-mapped offer of §5.
 
 How a change is kept:
 - A current value taken again — by `go with recos`, or left out of a `go with recos except:` list — is unchanged and stays as the record holds it.
 - A new value is recorded as §3 records it, and the value it replaces gains one line at the end of the list headed `Changes:`, in this form: `- <date>: <kind | the question's short name> — before: <the earlier value>`.
-- A change to the kind is named `kind`; a change to an answer by the question's short name, for example `One outcome?`.
-- The list opens, after a blank line below the four bullets, at the first change; it grows by one line per change, and no line is ever removed.
+- A change to the kind is named `kind`; a change to an answer by the question's short name, for example `One outcome?` or `Repeating work expected?`.
+- The list opens, after a blank line below the five bullets, at the first change; it grows by one line per change, and no line is ever removed.
 - An unchanged kind or answer gains no line.
 - An earlier atlas's first scope call has no earlier value, so it writes no `Changes:` line.
+- The fifth question's first answer on a record with four bullets replaces no earlier value either, so it writes no `Changes:` line.
 - The scope section's first line keeps the date of the first round; the kind line takes the date of the kind's latest change.
 
 ## 4d. The status call — active, pending or suspended
@@ -285,7 +313,7 @@ How a change is kept:
 4. A call naming the status the atlas already has writes nothing and says so in one line: `The atlas <atlas-slug> is already <status>; nothing is written.` An unreadable status line is not a status the atlas has: a call for pending on it writes the line.
 5. An earlier atlas already reads as active, so a call for active on it writes nothing and says so in that same line.
 6. A call for pending or suspended writes the status line in that call; no checklist and no second word are asked.
-7. A call for active validates the three documents as §4e says, then shows the checklist below before anything is written, then asks one word by two boxes.
+7. A call for active validates the three documents as §4e says, then shows the checklist below before anything is written, then asks one word by two boxes; where the checklist's fifth line reads unmet, it refuses instead, as below.
 
 **The status line it writes.** Its form and place are §4's:
 - The form: `**Status:** <status> (the Operator, <date>: "<their words>")`, the date the day of the write.
@@ -297,10 +325,15 @@ How a change is kept:
 **The checklist.** A call for active validates, then shows the checklist before anything is written, from pending and from suspended alike. Each line reads met or unmet:
 - `core documents present and validated` — met when the folder holds `vision.md`, `intent.md` and `architecture.md`, none of them empty, and validating finds nothing.
 - `kind recorded` — met when the record holds a kind line.
-- `scoping answers recorded` — met when the record's `## Scope` section holds an answer under each of its questions.
+- `scoping answers recorded` — met when the record's `## Scope` section holds an answer under each of the first four questions; a record with four bullets meets it as before.
 - `folder charter read` — met where the folder's charter was read at the call, or the folder holds none; the call reads `charter.md` at the roadwork folder's root for this line, its presence deciding.
+- `repeating work defined` — met where repeating work is not expected, the answer read as §3 says, or where a pre-mapped destination counts; unmet where it is expected and none counts.
 
-The questions are those §4 writes into the scope section, four today; "not known yet" is an answer there and counts as one. The checklist's lines are open to more; this skill shows these four. It prints:
+The questions `scoping answers recorded` counts are the first four §4 writes into the scope section; "not known yet" is an answer there and counts as one. The fifth question is read by the fifth line alone. The checklist's lines are open to more; this skill shows these five.
+
+**What counts.** The fifth line is read from the requirements files in `destinations/`, `archive/` left out, at the call. A pre-mapped destination counts where its requirements file's `atlas` key names this atlas and its `pre-mapped-state` key reads `approved`. One reading `not approved` or `withdrawn` does not count; nor does one whose `atlas` key names another atlas, or none; nor one under `destinations/archive/`.
+
+It prints:
 
 ```
 Checklist for the atlas <atlas-slug>, now <status>:
@@ -308,11 +341,22 @@ Checklist for the atlas <atlas-slug>, now <status>:
 - kind recorded: <met | unmet>
 - scoping answers recorded: <met | unmet>
 - folder charter read: <met | unmet>
+- repeating work defined: <met | unmet> — <its reason, in one of the forms below>
+```
+
+The fifth line takes one of these forms: the first where an answer is recorded and reads as not expected, its own text not opening `not known yet`; the second where it opens so; the third where the record holds no answer; the fourth where repeating work is expected and one or more count, each named; the last where it is expected and none counts.
+
+```
+- repeating work defined: met — not expected
+- repeating work defined: met — not known yet; reads as not expected
+- repeating work defined: met — no answer recorded; reads as not expected
+- repeating work defined: met — <destination-slug>[, <destination-slug>] approved
+- repeating work defined: unmet — expected; no pre-mapped destination naming <atlas-slug> is approved
 ```
 
 Above the checklist, §4e's result line is printed, `Validated <date>: clean` or `Validated <date>: <n> findings`; where the first line is unmet, the findings are printed under the checklist, one line each in §4e's forms. Where neither charter exists, the line `Charter boundaries not checked: no charter exists.` follows, met or unmet; it is no finding, and leaves the line met.
 
-Then two boxes, each after one sentence: typing the first activates the atlas as it stands; typing the second writes nothing and ends the call.
+Where the fifth line reads met, two boxes follow, each after one sentence: typing the first activates the atlas as it stands; typing the second writes nothing and ends the call.
 
 ```
 activate
@@ -323,13 +367,45 @@ stop
 ```
 
 The answer:
-- `activate` writes the status active and the validated line, whatever lines are unmet; `stop` writes neither, and nothing else.
+- `activate` writes the status active and the validated line, whatever other lines are unmet; `stop` writes neither, and nothing else.
 - The validated line holds the result validating printed before the checklist, in §4's form and place.
 - So a suspended atlas's record gains its validated line only with the word that activates it.
-- The checklist never blocks and never refuses: the Operator decides, knowing what is missing.
+- The checklist refuses on the fifth line alone: on every other line the Operator decides, knowing what is missing.
 - The record is unchanged until the word; a session that ends before it leaves nothing written.
 
-The status call replies with the status line and, after `activate`, the validated line as written, or the one line saying why nothing was written, then the offers of §5 that apply to it: the folder's charter offer where the folder holds none, the back offers and the fact suffix.
+**The refusal.** Where the fifth line reads unmet, from pending and from suspended alike, the result line, the checklist and any findings stand as printed above; neither box is printed, nothing is written — no status line, no validated line — and then, in a code box:
+
+```
+Refused: the atlas <atlas-slug> expects repeating work and no pre-mapped destination naming it is approved; the atlas's record is not changed.
+```
+
+From pending, these offers follow, in this order, each a sentence and a box, their ids from **O1** on. First, one per pre-mapped destination whose requirements file in `destinations/` names the atlas by its `atlas` key and reads `not approved`, **O<n>** — Typing this approves the pre-mapped destination `<destination-slug>` on your word:
+
+```
+/roadwork-destination <destination-slug> approve
+```
+
+Then, **O<n+1>** — Typing this makes a pre-mapped destination with you:
+
+```
+/roadwork-destination <new-slug> pre-mapped <description>
+```
+
+Then, **O<n+2>** — Typing this asks the scoping round again; the answer may be changed there:
+
+```
+/roadwork-atlas <atlas-slug> scope
+```
+
+From suspended, neither way runs, so one offer follows in their place, **O1** — A pre-mapped destination is made, and the answer changed, only under a pending atlas. Typing this sets the atlas pending:
+
+```
+/roadwork-atlas <atlas-slug> status pending
+```
+
+An approval activates nothing: after one, the atlas is activated only by a call for active and the word `activate`.
+
+The status call replies with the status line and, after `activate`, the validated line as written, or the one line saying why nothing was written, or the refusal and its offers, then the offers of §5 that apply to it: the folder's charter offer where the folder holds none, the back offers and the fact suffix.
 
 ## 4e. Validating — the core documents read for their parts
 
@@ -468,7 +544,15 @@ Then one line with one box, **O<n+2>**: guidebooks for this atlas may be made be
 /roadwork-guidebook <guidebook-slug> <description>
 ```
 
-Then, at a making, one line with one box, **O<n+3>**: the atlas is pending, and only the Operator's status call activates it — "The atlas `<atlas-slug>` is pending; nothing is filed or built under it until it is active. Typing this shows the atlas's checklist, then activates it on your word:":
+Then, at a making where repeating work is expected, the answer read as §3 says, one line with one box, **O<n+3>**: no pre-mapped destination can name a new atlas yet, so the offer names the condition — "The atlas `<atlas-slug>` expects repeating work; activating it is refused until one pre-mapped destination naming it is approved. Typing this makes one with you:":
+
+```
+/roadwork-destination <new-slug> pre-mapped <description>
+```
+
+A scope call prints the same offer, after the guidebook offer, where §4c's step 11 says.
+
+Then, at a making, one line with one box, **O<n+3>**, or **O<n+4>** after the pre-mapped offer: the atlas is pending, and only the Operator's status call activates it — "The atlas `<atlas-slug>` is pending; nothing is filed or built under it until it is active. Typing this shows the atlas's checklist, then activates it on your word:":
 
 ```
 /roadwork-atlas <atlas-slug> status active
@@ -486,4 +570,4 @@ Then the back offers as `/roadwork-ingest` §5b computes them — up to five, mo
 
 ## Never
 
-Never interview, except the round of scoping questions and the kind, at a making and at a scope call, which changes no document, and a core document made by interview on the Operator's asking (§4f), which changes no other document; never make a core document by interview on the agent's own initiative; never update an atlas, except the scope call's kind line and scope section, the status call's status line, the validated line where §4e says, and a core document re-made by interview, its source line and its kept copy under `earlier/` (a changed document may still be replaced by hand, a charter also through `/roadwork-charter`; the scope call writes those two and nothing else); never delete or overwrite a kept copy, or any document of the Operator's but by a re-make that keeps it first; never grade a document; never write the status line but at a making, which writes it pending, or on the Operator's status call (§4d), and never into an earlier atlas but by a status call that changes its status; never interview, rewrite, edit or move a charter, the folder's or the atlas's; never archive or move an atlas (retirement to `atlases/archive/` is by hand); never write a destination or its `atlas` key (that is `/roadwork-destination`'s); never derive or write a suggestion; never a second atlas in one call; never write anything on a refusal.
+Never interview, except the round of scoping questions and the kind, at a making and at a scope call, which changes no document, and a core document made by interview on the Operator's asking (§4f), which changes no other document; never make a core document by interview on the agent's own initiative; never update an atlas, except the scope call's kind line and scope section, the status call's status line, the validated line where §4e says, and a core document re-made by interview, its source line and its kept copy under `earlier/` (a changed document may still be replaced by hand, a charter also through `/roadwork-charter`; the scope call writes those two and nothing else); never delete or overwrite a kept copy, or any document of the Operator's but by a re-make that keeps it first; never grade a document; never write the status line but at a making, which writes it pending, or on the Operator's status call (§4d), and never into an earlier atlas but by a status call that changes its status; never interview, rewrite, edit or move a charter, the folder's or the atlas's; never archive or move an atlas (retirement to `atlases/archive/` is by hand); never write a destination or its `atlas` key (that is `/roadwork-destination`'s); never activate an atlas whose fifth line reads unmet; never propose a pre-mapped destination: the hand-back and the refusal offer the call that makes one with the Operator; never derive or write a suggestion; never a second atlas in one call; never write anything on a refusal.
