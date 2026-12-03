@@ -50,7 +50,7 @@ Until you approve it, it is a draft that reads not approved. The three are appro
 
 An approved pre-mapped destination changes only as a new version. You update its documents as you would any destination's or map's; the update changes the draft alone, and the earlier version stays current until you approve again, which makes the next numbered version. Every approved version is kept and never rewritten. `/roadwork-destination <destination-slug> withdraw` withdraws one on your word, recorded with its date; its versions stay, and it returns only as a new version, approved again. No job is made from one not approved or withdrawn.
 
-A pre-mapped destination is setup of its atlas. Under a pending atlas it is made and approved; under a suspended one it is neither made, changed nor approved, an approval already given stands, and a withdrawal is still taken. Under an atlas is strongly preferred; under none is allowed. It is never navigated or built itself, and it holds no work items. The bare destination list and the inventory page name it as pre-mapped, with its state and current version, and leave it out of the open destinations.
+A pre-mapped destination is setup of its atlas. Under a pending atlas it is made and approved; under a suspended one it is neither made, changed nor approved, an approval already given stands, and a withdrawal is still taken. Under an atlas is strongly preferred; under none is allowed. It is never navigated or built itself, and it holds no work items. The bare destination list and the inventory page name it as pre-mapped, with its state and current version. On the inventory page, an atlas's counts leave pre-mapped destinations out of its open destinations and count them apart.
 
 ## Guidebooks
 

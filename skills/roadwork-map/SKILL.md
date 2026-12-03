@@ -48,7 +48,9 @@ A batch (`ref && ref`) is refused here: one map at a time.
   `maps/archive/` of any home (a slug is never reused), followed by the
   Operator's words — the interview of §3, the file of §4. A slug that is not an open destination's, or whose destination already has a map, is refused with the reason printed; `the-lifecycle` is the one map that keeps a name of its own, `dogfood-roadmap`'s. A destination
   already has a map when `maps/<destination-slug>.md` exists or its
-  **Map:** line names one.
+  **Map:** line names one. A pre-mapped destination's slug is taken, for the
+  making of its map and its update, as any open destination's: it is never
+  navigated, yet its map is one of its three, made by this skill's own call.
 - **`<existing-slug>`**: a slug already in `maps/` — the update of §4.
 - **`<new-slug>` with a document** — a pasted document in the message, or a
   path to one: the entrance of §5, then the interview shortened.
