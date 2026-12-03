@@ -180,6 +180,9 @@ Refusals, each one line, writing nothing — no file changes and no change line:
 - An add that moves no work item, a move or strike that would take a waypoint's last work item without striking it, or a strike leaving a work item under no waypoint, is refused, saying what is missing.
 - A name holding a backtick or ` — `, or already in the list, is refused, saying why.
 
+A waypoint change writes the `- **Waypoints:**` part, the Waypoint lines it
+names and its change line, and nothing else: no `**Cross-items**` line, and
+the Group line and the requirement and item mappings are not touched.
 No waypoint change writes `blocked-by`, `blocking` or `external`, and none
 rewrites the order file: the block's order is the order of reading, kept by
 the re-order above where the Operator asks.
@@ -209,7 +212,8 @@ top-most unblocked item in `ordering.md` with its skill. Then the fact suffix, b
 
 ## Never
 
-Never delete, withdraw, or strike; never act without the Operator's
+Never delete, withdraw, or strike a work item or an order line — a waypoint
+is struck only by §5's change, on the Operator's word; never act without the Operator's
 word; never build; never archive (that is `/roadwork-verify-and-archive`); never touch
 `spark/`; never a second interview beyond the ten questions; never rename or
 strike a reached waypoint, or move a work item into or out of one; never a `blocked-by`, `blocking` or

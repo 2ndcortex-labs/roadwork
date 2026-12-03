@@ -190,14 +190,14 @@ items (title, kind, home, requirement numbers, dependencies); the
 proposed order; every "home: ask" as a question with your
 recommendation; then the two questions — anything to add to the notes?
 any comments on the reading? Wait once. Fold what comes back ("answers
-not required"); a "no" or silence means proceed as proposed. A waypoint the
-Operator strikes is dropped, its work items moved to the waypoint the
-Operator names for them, else to the next waypoint in the order, or the one
-before where it was last; a waypoint
-they name is placed where they say; waypoints they name for a destination
-with no map make a route, the session agent assigning the work items unless
-they do. What is written follows their answer; every waypoint keeps at
-least one work item.
+not required"); a "no" or silence means proceed as proposed. What is
+written follows their answer, folded in this order:
+1. A strike first: the struck waypoint is dropped, its work items moved to the waypoint the Operator names for them, else to the next waypoint in the order, or the one before where it was last.
+2. Then each waypoint the Operator names, with a map or without, placed where they say: it receives the work items whose state it names, by the session agent's assignment unless the Operator assigns them, at least one, taken from any waypoint.
+3. A named waypoint for which no work item fits is not written; the hand-back says so in one line.
+4. No waypoint is left without a work item; waypoints named for a destination with no map make a route as any.
+
+The hand-back of §7 says which work items moved between waypoints, and why.
 
 Close with three blocks in this order: `go with recos` — nothing to add,
 proceed as proposed; `go with recos except:` — proceed except as listed
@@ -306,7 +306,9 @@ it. Nothing in the group starts before it is verified and archived.
 
 Save in the register. Reply with: the destination's path; the group name; the group list
 with kinds and homes; the route — each waypoint in order, by name, with its
-work items — or the words `plain breakdown`; the requirement → item mapping's gaps, if any; the
+work items — or the words `plain breakdown`; where the Operator's corrections
+moved work items between waypoints, which moved and why, and any named
+waypoint not written for want of a fitting work item, in one line; the requirement → item mapping's gaps, if any; the
 block's place in `ordering.md`; the sanity todo's reference. End with the
 offer, one invocation in its own code block, preceded by its sentence (offer form), never invoked: `/roadwork-navsanity <group>` (until that
 skill exists: the Operator reads the sanity todo and archives it by

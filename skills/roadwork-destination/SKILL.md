@@ -815,7 +815,7 @@ No step overwrites or deletes a file. The call changes nothing else: the map sta
    ```
    Refused: <destination-slug> has no route; nothing is written.
    ```
-4. The name, compared exact after trimming, is a line of that part. Where it is not:
+4. The name, compared exact after trimming, matches the name of a line of that part — the text between `<n>. ` and ` — `. Where it does not:
 
    ```
    Refused: <name> is not a waypoint of <destination-slug>; nothing is written.
@@ -833,7 +833,7 @@ No step overwrites or deletes a file. The call changes nothing else: the map sta
 ```
 
 - The date is today's; `<their words>` are the words after `accepted:`, whole, with one pair of surrounding quotes taken off.
-- Where those words say they are a client's, relayed by the Operator, the client's quoted words alone go between the quotes, followed by `, the client's as relayed`: `**Waypoint accepted (<YYYY-MM-DD>, the Operator):** "<their words>", the client's as relayed — <name>`.
+- Where those words say they are a client's, relayed by the Operator — the client's words in quotes, with the Operator's own words beside them outside the quotes — the quoted words alone are recorded between the quotes, followed by `, the client's as relayed`: `**Waypoint accepted (<YYYY-MM-DD>, the Operator):** "<their words>", the client's as relayed — <name>`.
 - A second acceptance of one waypoint adds a second line; none is rewritten or removed.
 
 **The hand-back.** It prints the line written. Nothing is offered for the waypoint; it ends with the back offers and the fact suffix, as §6 says. The call refuses, delays or blocks no step of any work item.
