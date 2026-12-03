@@ -326,7 +326,7 @@ The atlas <atlas-slug> is active and expects repeating work; no pre-mapped desti
 ```
 
 11. Where the atlas is pending, reads as expected after the write, and none counts, the hand-back prints the pre-mapped offer of §5.
-12. Read the checklist's sixth line as §4d reads it. Where it would read unmet, under a pending or an active atlas, the hand-back prints the three guidebook offers of §5; otherwise it prints §5's one guidebook offer for an answered offer. The scope call writes no offer line and no answer line.
+12. Read the checklist's sixth line as §4d reads it. Where it would read unmet, under a pending or an active atlas, the hand-back prints the guidebook offers of §5, in its order and form; otherwise it prints §5's one guidebook offer for an answered offer. The scope call writes no offer line and no answer line.
 
 How a change is kept:
 - A current value taken again — by `go with recos`, or left out of a `go with recos except:` list — is unchanged and stays as the record holds it.
@@ -423,6 +423,7 @@ Above the checklist, §4e's result line is printed, `Validated <date>: clean` or
 The guidebook offer is answered only under a pending or an active atlas.
 ```
 
+- That line speaks of a skip and a naming, which the guidebooks call records: a guidebook written for the atlas counts under whatever status it is made, since no status touches a guidebook.
 - A call for active on an active atlas prints as step 4 says, no checklist and so no guidebook offers: under an active atlas the offer is answered by the guidebooks call (§4g), offered by the scope call's hand-back (§4c).
 
 Where the fifth line reads met, two boxes follow, each after one sentence: typing the first activates the atlas as it stands; typing the second writes nothing and ends the call.

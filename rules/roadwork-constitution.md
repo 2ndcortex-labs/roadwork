@@ -307,7 +307,7 @@ paths:
     - The checklist's sixth line, `guidebook offer answered`, is met where a guidebook is written for the atlas, a naming is recorded or a skip is recorded, with its reason; the sixth line informs only, and never refuses.
     - A guidebook written for the atlas decides the sixth line whatever answer lines exist; otherwise the latest answer line does.
     - An earlier atlas, one whose record holds no offer line, reads met on the sixth line, never offered; its first answer writes the offer line with it.
-    - Where the sixth line reads unmet under a pending atlas, the call for active offers the three ways again; from suspended, one line says the offer is answered only under a pending or an active atlas.
+    - Where the sixth line reads unmet under a pending atlas, the call for active offers the three ways again; from suspended, one line says the offer is answered only under a pending or an active atlas — it speaks of a skip and a naming; a guidebook written for the atlas counts under whatever status it is made.
     - No answer line is removed or rewritten; the guidebooks call is refused by status under a suspended atlas.
   - What a status allows:
     - Work under an atlas is a work item whose destination names that atlas by its `atlas` key.
@@ -541,7 +541,7 @@ paths:
     - A seeming difference between them is put to the Operator; the ruling is a dated `**Standards ruling (<date>, the Operator):**` line on the item file, for that item alone, and neither source is changed.
   - Nothing enforces a guidebook:
     - A step that departs from a guidebook it read says so in one line, with its reason; no gate, script or skill blocks on one.
-    - No step blocks, refuses or warns because no guidebook exists or none is drawn on.
+    - No step blocks, refuses or warns because no guidebook exists or none is drawn on; the atlas checklist's sixth line only informs whether the guidebook offer is answered, and refuses nothing.
     - Drawing on a guidebook written for another atlas is no departure: no reason and no line is asked.
     - Making one early is optional: a guidebook is made whenever guidance is settled.
     - A retired guidebook moves to `guidebooks/archive/` by hand.
