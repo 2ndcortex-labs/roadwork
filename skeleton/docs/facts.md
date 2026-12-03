@@ -71,3 +71,4 @@ One fact per numbered line, in plain words, ending with the term `/roadwork-help
 68. Validating runs at every making, on /roadwork-atlas <atlas-slug> validate, and before the checklist; a finding refuses nothing and changes no status, and atlas.md keeps the latest result on its validated line. — Atlas
 69. Only when you ask, the atlas skill makes the vision, the intent or the architecture with you by interview, one question per part, and writes it in your words on your confirm. — Atlas
 70. /roadwork-atlas <atlas-slug> interview <vision | intent | architecture> re-makes one document, whole or one passage; the one it replaces is kept, dated, under earlier/, and the new one is validated at once. — Atlas
+71. /roadwork-destination <atlas-slug> propose proposes an atlas's destinations in its atlas.md; a section the atlas skill derived before stays as it stands until the next proposing replaces it. — Atlas
