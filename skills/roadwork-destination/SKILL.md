@@ -617,7 +617,7 @@ Otherwise, in this order:
 A withdrawn one is approved as a new version even where the three are unchanged. Earlier version folders are never touched.
 
 **The withdraw call**, `/roadwork-destination <destination-slug> withdraw`:
-- It is taken under every atlas status, suspended included; no status is read.
+- It is taken under every atlas status, suspended included; no status refuses it, and the atlas's status is read only after the write, below.
 - On one never approved — its state reads not approved — it is refused, and nothing is written:
 
   ```
@@ -637,6 +637,11 @@ A withdrawn one is approved as a new version even where the three are unchanged.
   ```
 - On the word: `pre-mapped-state: withdrawn` is written, and `- withdrawn <date>, the Operator: "<their words>"` added at the end of `## Approvals`.
 - `pre-mapped-current` is kept, and no version folder changes.
+- After the write, where the `atlas` key names an open atlas that reads active, whose record expects repeating work, and for which no pre-mapped destination counts now — each read as the atlas skill reads it, its §3 and §4d — this one line follows; no status changes:
+
+  ```
+  The atlas <atlas-slug> is active and expects repeating work; no pre-mapped destination naming it is approved now. Its status is unchanged.
+  ```
 - Any other reply writes nothing; the skill says so in one line, as at the approve call.
 
 **The hand-back.** After either call, written or not, the reply names the
