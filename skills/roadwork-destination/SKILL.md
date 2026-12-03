@@ -72,7 +72,9 @@ A batch (`ref && ref`) is refused here: one destination at a time.
   pre-mapped destination only.
 - **`<existing-slug> archive`**: the archive call of §9, on one open
   destination; its refusals are §9's, each one line. The word `archive` alone
-  in second place is never read as an update's words.
+  in second place is never read as an update's words or as a new destination's
+  description: any slug before it goes to §9, whose step 2 refuses a slug that
+  names no open destination.
 - **`<new-slug> job of <pre-mapped-slug> <description>`**: a new job — the
   slug tested as for `<new-slug>` above, then the job's tests below, the
   interview of §3 in the job's form and the two files of §4 in the job's form.
