@@ -52,6 +52,20 @@ An approved pre-mapped destination changes only as a new version. You update its
 
 A pre-mapped destination is setup of its atlas. Under a pending atlas it is made and approved; under a suspended one it is neither made, changed nor approved, an approval already given stands, and a withdrawal is still taken. Under an atlas is strongly preferred; under none is allowed. It is never navigated or built itself, and it holds no work items. The bare destination list and the inventory page name it as pre-mapped, with its state and current version. On the inventory page, an atlas's counts leave pre-mapped destinations out of its open destinations and count them apart.
 
+## Jobs
+
+A job [Job] is one use of a pre-mapped destination. This part explains what a job is, when one is refused, and what its navigation holds.
+
+A job is a destination that points at one pre-mapped destination and the version it started from. You make one with `/roadwork-destination <new-slug> job of <pre-mapped-slug> <description>`; it takes the version current at its making. Its requirements file names the pre-mapped destination and that version [the keys `job-of` and `job-of-version`]; a destination without both is ordinary, as every one made before is.
+
+A job holds only what differs: its own facts, such as the client, the dates, the inputs and its priority. Its interview quotes each part of the version's intent and asks what differs for this job. A job changes no requirement and adds none. An answer that would is not written; the session agent names the requirement and the two ways on: an ordinary destination of its own, or a new version of the pre-mapped destination.
+
+A job is refused at its making where its pre-mapped destination is not approved or is withdrawn, or where the slug names no pre-mapped destination. The refusal is one line, and nothing is written. Under a suspended atlas a job is refused as any destination is.
+
+A job has no map of its own: its map is the version's, and a map called for a job is refused. Its work items name the pre-mapped destination's map, read at the job's version. A job is navigated as any destination is, with its group check item made and nothing started before your word. Its navigation holds a copy of the version's map, verbatim, marked with the version and the date, in the group check item; then it files work items under the copied map's steps, with the job's own facts on them. Nothing changes the copy after it is written.
+
+A job keeps its version when a new one is approved; taking the new version is a new job. No job writes into its pre-mapped destination, which stays usable for further jobs. Where the pre-mapped destination is withdrawn, an open job runs on with its own version. The bare destination list and the inventory page name a job as a job, with its pre-mapped destination and version.
+
 ## Guidebooks
 
 A guidebook [Guidebook, one file in `guidebooks/`] is a building block for architecture: guidance you settle once — where things are hosted, which tools the agents call, how code is written — so that every later step of the work it applies to builds on it. This part explains what a guidebook holds, whose it is, what each step reads, when to make one, how it meets your own standards, and how it leaves the project.

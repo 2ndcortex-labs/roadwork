@@ -63,3 +63,7 @@ One fact per numbered line, in plain words, ending with the term `/roadwork-help
 60. A pre-mapped destination is repeating work defined once — an intent, requirements and a map — made with you by /roadwork-destination <new-slug> pre-mapped; it is never navigated or built itself. — Pre-mapped destination
 61. A pre-mapped destination's three documents are approved together by one word of yours, after /roadwork-destination <destination-slug> approve shows each with its date and any mismatch seen. — Pre-mapped destination
 62. An approved pre-mapped destination changes only as a new numbered version, approved again; every version is kept, and one you withdraw returns only as a new version. — Pre-mapped destination
+63. A job is a destination that points at one pre-mapped destination and the version it started from, holding only what differs. — Job
+64. A job is refused at its making where its pre-mapped destination is not approved or is withdrawn; nothing is written. — Job
+65. A job has no map of its own: its navigation holds a verbatim copy of its version's map, marked with the version and the date. — Job
+66. A job keeps its version when a new one is approved; taking the new version is a new job. — Job
