@@ -82,9 +82,10 @@ A batch (`ref && ref`) is refused here: one destination at a time.
 - **`<existing-slug> waypoint <name> accepted: <words>`**: the acceptance
   call of §10, resolved before any update. The word `waypoint` in second
   place is never read as an update's words or as a new destination's
-  description: the name runs from after `waypoint ` to ` accepted:`, the
-  words are everything after `accepted:`. Its refusals are §10's, each one
-  line.
+  description: any slug before it goes to §10, an archived destination's
+  included, its files in `destinations/` or `destinations/archive/`; the name
+  runs from after `waypoint ` to ` accepted:`, the words are everything after
+  `accepted:`. Its refusals are §10's, each one line.
 - **`<new-slug> job of <pre-mapped-slug> <description>`**: a new job — the
   slug tested as for `<new-slug>` above, then the job's tests below, the
   interview of §3 in the job's form and the two files of §4 in the job's form.
@@ -804,17 +805,22 @@ No step overwrites or deletes a file. The call changes nothing else: the map sta
 
 **The tests, in this order.** On a refusal the reply is that one line and nothing is written.
 1. A batch is refused, by §1's batch line, unchanged: one acceptance per call.
-2. The route: the destination's sanity todo, `todo/<destination-slug>/<destination-slug>-sanity/todo.md` or the same under `archive/`, carries the `- **Waypoints:**` part with at least one line. Where it does not:
+2. The words: the text after `accepted:`, trimmed, with one pair of surrounding quotes taken off, is not empty. Where it is:
+
+   ```
+   Refused: no words after accepted:; nothing is written.
+   ```
+3. The route: the destination's sanity todo, found wherever it sits — `todo/<destination-slug>/<destination-slug>-sanity/todo.md` or the same under `archive/`, whether the destination's files are in `destinations/` or `destinations/archive/` — carries the `- **Waypoints:**` part with at least one line. Where it does not:
 
    ```
    Refused: <destination-slug> has no route; nothing is written.
    ```
-3. The name, compared exact after trimming, is a line of that part. Where it is not:
+4. The name, compared exact after trimming, is a line of that part. Where it is not:
 
    ```
    Refused: <name> is not a waypoint of <destination-slug>; nothing is written.
    ```
-4. The waypoint is reached: every work item under the destination's two folders, `archive/` included, whose `**Waypoint:** <name>` line names it is archived, whatever the disposition, and at least one does. Where it is not:
+5. The waypoint is reached: every work item under the destination's two folders, `archive/` included, whose `**Waypoint:** <name>` line names it is archived — its folder under `archive/` — whatever the disposition, and at least one does. Where it is not:
 
    ```
    Refused: <name> of <destination-slug> is not reached; nothing is written.

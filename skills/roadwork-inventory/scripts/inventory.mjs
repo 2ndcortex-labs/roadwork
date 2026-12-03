@@ -415,7 +415,7 @@ const pointersOf = (slug) => [
 // A route: the destination's sanity todo, todo/<slug>/<slug>-sanity/todo.md or the same under archive/, carries the line
 // `- **Waypoints:**` followed by numbered lines `<n>. <name> — <references>`. A waypoint's work items: every work item under
 // todo/<slug>/ and feature/<slug>/, archive/ included, whose `**Waypoint:** <name>` line names it, exact after trimming.
-// Reached: at least one such work item, and every one archived (its folder under archive/, or its disposition set).
+// Reached: at least one such work item, and every one archived: its folder under archive/, whatever its disposition key.
 // Returns { r, m }, or null for a plain breakdown (no sanity todo, no part, or a part with no line).
 function waypointsOf(slug) {
   const check = [join(root, 'todo', slug, `${slug}-sanity`, 'todo.md'), join(root, 'todo', slug, 'archive', `${slug}-sanity`, 'todo.md')].find((p) => existsSync(p));
@@ -442,7 +442,7 @@ function waypointsOf(slug) {
         const wl = text.split('\n').find((l) => l.startsWith('**Waypoint:**'));
         if (!wl) continue;
         const w = wl.slice('**Waypoint:**'.length).trim();
-        if (under.has(w)) under.get(w).push(archived || !!frontmatter(text).disposition);
+        if (under.has(w)) under.get(w).push(archived);
       }
     }
   }
@@ -721,18 +721,19 @@ function selftest() {
   put3('ordering.md', '# Ordering\n\n- made-up-route-2026-01-01 — made up — destination: made-up-route\n  - todo/made-up-route-open — made up\n- made-up-plain-2026-01-01 — made up — destination: made-up-plain\n  - todo/made-up-plain-open — made up\n');
   put3('destinations/made-up-route.prd.md', prd('the route one'));
   put3('destinations/made-up-plain.prd.md', prd('the plain one'));
-  put3('todo/made-up-route/archive/made-up-route-sanity/todo.md', sanity3('- **Waypoints:**\n1. Made up reached — todo/made-up-route-shipped, todo/made-up-route-withdrawn\n2. Made up open — todo/made-up-route-open\n3. Made up empty — none\n'));
+  put3('todo/made-up-route/archive/made-up-route-sanity/todo.md', sanity3('- **Waypoints:**\n1. Made up reached — todo/made-up-route-shipped, todo/made-up-route-withdrawn\n2. Made up open — todo/made-up-route-open\n3. Made up empty — none\n4. Made up unmoved — todo/made-up-route-unmoved\n'));
   item3('todo/made-up-route/archive/made-up-route-shipped', 'shipped', 'Made up reached');
   item3('todo/made-up-route/archive/made-up-route-withdrawn', 'withdrawn', 'Made up reached');
   item3('todo/made-up-route/archive/made-up-route-unnamed', 'shipped', null);
   item3('todo/made-up-route/made-up-route-open', '', 'Made up open');
+  item3('todo/made-up-route/made-up-route-unmoved', 'shipped', 'Made up unmoved'); // a disposition set, its folder not under archive/
   put3('todo/made-up-plain/archive/made-up-plain-sanity/todo.md', sanity3(''));
   item3('todo/made-up-plain/made-up-plain-open', '', null);
   const r3 = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--root', reg3, '--date', '2026-01-01'], { encoding: 'utf8' });
   ok(r3.status === 0, `the route page: exit ${r3.status}: ${(r3.stderr || '').trim()}`);
   const L3 = (r3.stdout || '').split('\n');
   const under3 = (h) => { const i = L3.indexOf(h); return i >= 0 ? L3[i + 1] : null; };
-  ok(under3('### made-up-route — the route one') === 'navigated 2026-01-01 · 1 open item · 1 ready · 1 of 3 waypoints reached', 'A32: a route ends its line with ` · <r> of <m> waypoints reached`: a waypoint whose work items are all archived, a withdrawn one among them, is reached; one with an open work item is not; one no work item names is not');
+  ok(under3('### made-up-route — the route one') === 'navigated 2026-01-01 · 1 open item · 1 ready · 1 of 4 waypoints reached', 'A32: a route ends its line with ` · <r> of <m> waypoints reached`: a waypoint whose work items are all archived, a withdrawn one among them, is reached; one with an open work item is not; one no work item names is not; one whose work item carries a disposition but sits outside archive/ is not');
   ok(under3('### made-up-plain — the plain one') === 'navigated 2026-01-01 · 1 open item · 1 ready', 'A33: a plain breakdown, no Waypoints part, prints its line as before, with no waypoint count');
   for (const f of failures) process.stdout.write(`FAIL selftest: ${f}\n`);
   if (failures.length) process.exit(1);

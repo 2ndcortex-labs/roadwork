@@ -107,7 +107,7 @@ itself is yours):
    `**Waypoint:** <name>` line names it, compared exact after trimming; the
    sanity todo and a cohortmeister count under none.
    - Each waypoint no work item names is reported by its name, as an empty waypoint.
-   - Each open work item of the destination with no Waypoint line, or naming a waypoint not in the list, is reported by its reference, as uncovered.
+   - Each open work item of the destination, not the sanity todo and not a cohortmeister, with no Waypoint line, or naming a waypoint not in the list, is reported by its reference, as uncovered; the sanity todo and a cohortmeister are never reported uncovered.
    - An archived work item with no Waypoint line is not reported and counts under no waypoint.
    - A work item whose dependency sits under a later waypoint is noted in one bullet, `<reference> (<its waypoint>) waits on <reference> (<the later waypoint>); noted, nothing changes`.
    - The note changes nothing: no dependency is rewritten and no order is enforced from a waypoint.
@@ -170,7 +170,7 @@ not reached (the constitution's bullet "Waypoints").
 - **Rename** — the part's line and the Waypoint line of every work item naming it, archived ones included, rewritten to the new name.
 - **Reorder** — the part's lines and numbers change; no work item's line changes.
 - **Strike** — its line leaves the part, the numbers re-run; its work items move to the waypoints the Operator names, their Waypoint lines rewritten; an empty waypoint moves nothing.
-- **Move** — one work item's Waypoint line changes to another listed waypoint, written directly under its Destination line where it had none; the part's references follow.
+- **Move** — one work item's Waypoint line, not the sanity todo's and not a cohortmeister's, which are never given one, changes to another listed waypoint, written directly under its Destination line where it had none; the part's references follow.
 - A work item filed after the navigation is named into the route by a move; until then this check reports it uncovered.
 - Striking the last waypoint removes the part and every Waypoint line: the navigation is then a plain breakdown.
 

@@ -250,8 +250,10 @@ execution."
 
 On a route the block runs: the sanity todo's line first, heading it as
 above; then the work items waypoint by waypoint, in the route's order; inside
-each waypoint, dependencies first, then `road-level`, then your judgment;
-cohortmeisters, where a later step files them, stay last. The listing is an
+each waypoint, dependencies first, then `road-level`, then your judgment.
+Cohorts, where a later step files them, sit last in the block, as the
+constitution's bullet "Cohorts" says: each cohortmeister with its members
+under it; the waypoint-by-waypoint order covers the rest. The listing is an
 order of reading and enforces nothing: a work item whose dependency sits
 under a later waypoint is listed under its own waypoint, its `blocked-by`
 unchanged. A plain breakdown's block is ordered as the paragraph above says.

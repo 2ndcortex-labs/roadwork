@@ -503,7 +503,7 @@ paths:
   - A route or a plain breakdown:
     - A navigation is a route of waypoints or a plain breakdown; both are whole navigations, and waypoints are optional.
     - In a route every waypoint has at least one work item, and every work item has exactly one waypoint.
-    - The navigation reads the destination's map first and proposes waypoints from its process, or the waypoints the map lists.
+    - The navigation reads the destination's map first and proposes the waypoints the map lists, else waypoints drawn from its process.
     - Without a map it proposes a plain breakdown; the Operator may name waypoints in its read-back, with a map or without.
   - The forms on files:
     - Each work item of a route carries `**Waypoint:** <name>`, directly under its Destination line.
@@ -511,7 +511,7 @@ paths:
     - A name is the Operator's words: one line, no backtick and no ` — `; names are compared exact after trimming.
     - A plain breakdown writes no Waypoint line and no Waypoints part.
     - The sanity todo and a cohortmeister carry no Waypoint line and count under no waypoint.
-    - The group's block in `ordering.md` lists its work items waypoint by waypoint, then by dependencies and levels inside each; the listing is an order of reading and enforces nothing.
+    - The group's block in `ordering.md` opens with the sanity todo, then lists its work items waypoint by waypoint, then by dependencies and levels inside each; cohort members sit under their cohortmeister, last in the block, as the bullet "Cohorts" says; the listing is an order of reading and enforces nothing.
   - Changes, on the Operator's word only:
     - `/roadwork-navsanity` adds, renames, reorders or strikes a waypoint, and moves a work item between waypoints, one change at a time.
     - Each change writes one line in the sanity todo, wherever it sits, archived or not: `**Waypoint change (<YYYY-MM-DD>, the Operator):** "<their words>" — <what changed>`.

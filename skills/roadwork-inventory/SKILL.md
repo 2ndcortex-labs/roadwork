@@ -45,7 +45,7 @@ The navigation state is the test the bare `/roadwork-destination` applies (its �
 **A route's progress.** A destination navigated as a route — its sanity todo, `todo/<destination-slug>/<destination-slug>-sanity/todo.md` or the same under `archive/`, carries the `- **Waypoints:**` part with at least one line — ends its line with ` · <r> of <m> waypoints reached`, last on the line.
 - m is the count of the part's lines, its waypoints; r those of them reached.
 - A waypoint's work items: every work item under `todo/<destination-slug>/` and `feature/<destination-slug>/`, `archive/` included, open and archived alike, whose `**Waypoint:** <name>` line names it, exact after trimming.
-- A waypoint is reached when every one of them is archived, whatever the disposition; one no work item names is not reached.
+- A waypoint is reached when every one of them is archived — its folder under `archive/` — whatever the disposition; one no work item names is not reached.
 - An archived work item with no Waypoint line counts under no waypoint.
 - A destination with no Waypoints part, a plain breakdown, prints its line as before, byte for byte; a pre-mapped destination's line is unchanged.
 - The count is read live and asks for nothing: no waypoint is offered, and no acceptance.
