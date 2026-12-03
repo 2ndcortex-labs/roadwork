@@ -2,7 +2,7 @@
 name: roadwork-destination
 description: Makes, updates or receives a destination — its intent and its product requirements document, the pair a group of items is navigated from.
 when_to_use: Use when the user says /roadwork-destination, "new destination", "where are we going", "here is a PRD", "update the destination".
-argument-hint: "[<new-slug> <description> | <existing-slug> | <path>]"
+argument-hint: "[<new-slug> [pre-mapped] <description> | <existing-slug> [approve | withdraw] | <path>]"
 ---
 
 ## Prerequisites
@@ -34,6 +34,10 @@ it, in a fixed form; `/roadwork-nav-to-destination <destination-slug>` later
 turns the pair into a group of items. This skill only makes, updates or
 receives the two files. A built destination's two files move to
 `destinations/archive/` by hand, together; there is no archive skill.
+A pre-mapped destination is repeating work defined once: its intent, its
+requirements and its map, approved together by the Operator's word (§7),
+never navigated or built itself (the Destinations bullet, its group
+"Pre-mapped destinations").
 
 ## 1. Resolve the invocation
 
@@ -51,6 +55,32 @@ A batch (`ref && ref`) is refused here: one destination at a time.
   a path to one: the entrance of §5, then the interview shortened.
 - **a document with no slug**, or a path alone: propose a slug in the
   Operator's words and ask once; on their word proceed as above.
+- **`<new-slug> pre-mapped <initial description>`**: a new pre-mapped
+  destination — the slug tested as for `<new-slug>` above, then the interview
+  of §3 and the two files of §4 in the pre-mapped form. The word `pre-mapped`
+  in second place is never read as the description's first word.
+- **`<new-slug> pre-mapped` with a document**: the entrance of §5, then as
+  the line above.
+- **`<existing-slug> approve`**: the approve call of §7, on a pre-mapped
+  destination only.
+- **`<existing-slug> withdraw`**: the withdraw call of §7, on an approved
+  pre-mapped destination only.
+
+**The two calls on an ordinary destination.** A requirements file without
+the `pre-mapped-state` key is an ordinary destination's. On one, the approve
+call and the withdraw call are each refused, nothing is written, and the
+reply reads, naming the call's word:
+
+```
+Refused: <destination-slug> is not a pre-mapped destination; nothing is <approved | withdrawn>.
+```
+
+An update of an ordinary destination never adds the pre-mapped keys. Asked
+to add them, the skill says this one line and writes nothing:
+
+```
+An ordinary destination is not turned into a pre-mapped one; make a new one with pre-mapped.
+```
 
 **At an update, the atlas's status.** Before anything is read back, read
 the status of the atlas the destination's `atlas` key names, as the
@@ -87,6 +117,21 @@ with its sanity todo:", and the invocation in its own fenced code block
 
 ```
 /roadwork-nav-to-destination <slug>
+```
+
+A pre-mapped destination — its requirements file carries the
+`pre-mapped-state` key (§4) — prints, in place of the navigation state,
+`pre-mapped · <state>`, the state `not approved`, `approved` or `withdrawn`.
+Where `pre-mapped-current` holds a number, the line continues
+`, version <n>`. Where the state is approved and the draft differs from the
+current version, compared as §7 says (a draft file missing counts as
+differing), the line ends ` · draft changed`. No item counts follow: it
+holds no work items. A pre-mapped destination is never offered the navigation. A state value that
+is none of the three reads as not approved, and the list says so in one line
+under it:
+
+```
+The pre-mapped destination <destination-slug> has an unreadable state; it reads as not approved.
 ```
 
 With no destination in any home — the empty case — print the counts and
@@ -144,6 +189,14 @@ nodes for a destination, in that order:
   ```
 
   Under a pending or an active atlas the interview goes on.
+
+  **A pre-mapped destination under no atlas.** At a pre-mapped making, where
+  the answer is none, or no atlas exists to ask about, the skill says this
+  one line and goes on; nothing is refused:
+
+  ```
+  A pre-mapped destination under an atlas is strongly preferred; <destination-slug> is made under none.
+  ```
 - **Problem** — what is wrong or missing, for whom, how often, at what
   cost; evidenced.
 - **Proposed outcome** — the state of the world when the destination is
@@ -166,10 +219,12 @@ nodes for a destination, in that order:
   this one touches; read, never written into.
 - **Map** — is a map wanted for this destination? "no" always an answer.
   A yes makes no map here: §6 offers `/roadwork-map <destination-slug>`.
+  At a pre-mapped making it is not asked: its map is one of its three, made
+  by `/roadwork-map`'s own call, which §6 offers.
 
 A requirement or a stack change that departs from a guidebook read is said in one line, with its reason, in the round where it arises. Drawing on a guidebook written for another atlas is no departure: no reason and no line is asked. A guidebook is enforced by nothing: no step blocks, refuses or warns because no guidebook exists or none is drawn on.
 
-Stop when the frontier is empty; say so and ask the Operator to confirm. Where the destination departs from the atlas's charter or the folder's, the confirm message says so in one line per departure, with its reason; nothing is refused for it, and no question is added for it. Offer `/roadwork-nav-to-destination <destination-slug> given confirm` in its own block and `confirm` in another; on the pair, write both files as on `confirm` alone, then run the navigation skill in the same turn. The confirm message also carries one line with one box, the line saying guidebooks for this destination may be made before it is navigated, once its files are written, and that nothing waits on it — "Guidebooks for this destination may be made before it is navigated; nothing waits on it. Typing this makes one with you:":
+Stop when the frontier is empty; say so and ask the Operator to confirm. Where the destination departs from the atlas's charter or the folder's, the confirm message says so in one line per departure, with its reason; nothing is refused for it, and no question is added for it. Offer `/roadwork-nav-to-destination <destination-slug> given confirm` in its own block and `confirm` in another; on the pair, write both files as on `confirm` alone, then run the navigation skill in the same turn. A pre-mapped destination is never navigated: its confirm message offers `confirm` alone, and carries no guidebook line. Any other confirm message also carries one line with one box, the line saying guidebooks for this destination may be made before it is navigated, once its files are written, and that nothing waits on it — "Guidebooks for this destination may be made before it is navigated; nothing waits on it. Typing this makes one with you:":
 
 ```
 /roadwork-guidebook <guidebook-slug> <description>
@@ -249,11 +304,54 @@ The Stack section is written from the Stack node; the frontmatter gains no key f
 
 The `atlas` key holds the slug of the one open atlas the destination serves, or stays empty (`""`); it is written by this skill alone, from the **Atlas** answer of §3.
 
+**A pre-mapped destination's requirements file.** At a pre-mapped making the
+requirements file gains two header keys after `atlas` and an empty
+`## Approvals` part before `## Changelog`; nothing else differs, and the
+intent gains no key:
+
+```
+---
+bucket-list-priority: <1–10, 10 the highest>
+atlas: ""
+pre-mapped-state: not approved
+pre-mapped-current: ""
+---
+…
+## Approvals
+
+## Changelog
+- <date>: made, from <destination-slug>.intent.md.
+```
+
+- `pre-mapped-state` holds one of three states:
+  - `not approved` — a draft; no job is made from it. Written `pre-mapped-state: not approved` at the making.
+  - `approved` — its current version is approved.
+  - `withdrawn` — withdrawn by the Operator's word; no job is made from it.
+- `pre-mapped-current` holds the current version's number; it stays empty (`""`) until the first approval.
+- A requirements file without the `pre-mapped-state` key is an ordinary destination's.
+- A state value that is none of the three reads as not approved; the skill says so in §2's one line.
+- `## Approvals` holds one line per act, oldest first, written by §7's two calls alone:
+  - an approval: `- version <n> — approved <date>, the Operator: "<their words>"`
+  - a withdrawal: `- withdrawn <date>, the Operator: "<their words>"`
+- The making writes the two header keys; after it, §7's two calls alone change them and write `## Approvals`, never an update.
+
 **An update** (`<existing-slug>`): it runs on the Operator's invocation or as a step of a work item's plan. Words that say what should change, and name no skill and no trigger phrase, are an instruction to do work: they are filed as a work item, never answered by running this skill on the agent's own initiative, because a change to a made thing is work by default (the constitution's bullets "How work enters" and "Steps and tools"). A skill's name or trigger phrase inside an instruction to change something does not invoke this skill: words invoke it only when they ask for the skill's own act, and in doubt the agent asks once. Read both files back whole. On every update, whether or not the Stack round is held, run `node <guidebook skill>/scripts/guidebooks.mjs drawn --destination <destination-slug>` and read every file it prints, whole; an `archived` or `no such guidebook` line is said in one line, and that guidebook is not read. Where the update holds the Stack round, and there alone, the `Guidebooks read:` line in the requirements file's Stack section is written from the guidebooks read whole at it, with the update's rewrite on confirm. The update reads the folder's charter again, first, where the roadwork folder's root holds `charter.md`; on confirm, the rewritten intent's Destination line ends with the folder's part, with the date of that reading, or `Folder charter: none.` Where the destination names an atlas whose folder holds `charter.md`, given at its creation or placed by hand since, the update reads the charter again. On confirm, where the destination names an atlas (the one this update sets, if it sets the key), it rewrites the Atlas line's charter part with the date of that reading, or `; charter: none` where that atlas's folder holds none; a destination naming no atlas keeps its Atlas line `none`. Then ask what
 changes and interview only that — the intent revisited as well as the PRD; the **Atlas** question asked only when the key is empty, the **Map** question only when the file carries no Map line; the **Stack** node asked when the Operator names the stack among what changes, when the update sets or changes the `atlas` key — the architecture read then as at creation — and when the file carries no Stack section, "none" an answer each time, the section written from its answers. A destination that has a PRD and no intent (one made before this form) is interviewed for its intent first — the intent's five nodes, the atlas's intent read as above where the PRD's `atlas` key names one — and its intent written; the PRD is left as it is unless the Operator changes it. Then rewrite the changed file whole on confirm
 and append one dated line under the PRD's `## Changelog` that names what changed in each file; the intent's status line gains `; updated <date>` when the intent changed. The
 requirements keep their numbers; a dropped one is struck ("~~n.~~ dropped
 <date>: <why>"), never renumbered, so that items citing numbers stay true.
+
+**An update of a pre-mapped destination** changes its draft, as for any
+destination; a new version is made by this update, the map skill's update,
+and then §7's approve call.
+- An update writes neither header key, no `## Approvals` line and no version folder; the requirements file is rewritten with both kept as they stand.
+- An update of one not approved, or withdrawn, leaves its state as it is.
+- After an update of an approved one, the reply says in one line that the draft differs from the current version, which stays current until the approve call's word:
+
+  ```
+  <destination-slug>: the draft differs from version <n>, which stays current until you approve the draft.
+  ```
+- Under a suspended atlas the update is refused by §1's refusal, unchanged.
 
 ## 5. A document arrives
 
@@ -266,7 +364,9 @@ back your reading of the source into the four parts and, where the source names 
 questions, then only the rounds the gaps need — the intent's nodes among
 them. The intent is written from the shortened interview, never copied from the source; the `.prd.md` is written as
 §4, from the intent; its first changelog line names the intent and the source; the source file stays as it is
-beside them and moves with them to `archive/`.
+beside them and moves with them to `archive/`. With `<new-slug> pre-mapped`
+and a document, the same entrance; the requirements file takes §4's
+pre-mapped form, and the atlas answer none takes §3's preference line.
 
 ## 6. Save and hand back
 
@@ -286,7 +386,18 @@ Then, always, the navigation offer:
 /roadwork-nav-to-destination <destination-slug>
 ```
 
-Then one line with one box: guidebooks for this destination may be made before it is navigated; nothing waits on it — "Guidebooks for this destination may be made before it is navigated; nothing waits on it. Typing this makes one with you:":
+A pre-mapped destination takes other offers in this place: never the
+navigation offer. Where its map, `maps/<destination-slug>.md`, does not exist
+yet, the map offer above comes first, whatever the **Map** answer. Once the
+three exist — the intent, the requirements and the map — the approve call is
+offered: "Typing this shows the three with their dates and any mismatch seen,
+then approves them together on your word:":
+
+```
+/roadwork-destination <destination-slug> approve
+```
+
+Then, except for a pre-mapped destination, which is never navigated, one line with one box: guidebooks for this destination may be made before it is navigated; nothing waits on it — "Guidebooks for this destination may be made before it is navigated; nothing waits on it. Typing this makes one with you:":
 
 ```
 /roadwork-guidebook <guidebook-slug> <description>
@@ -303,10 +414,92 @@ Where the folder holds a charter, this offer is not printed. Over a missing char
 Then the back offers as `/roadwork-ingest` §5b computes them — up to
 five, most recent first, as offers only. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
 
+## 7. Approve and withdraw — a pre-mapped destination
+
+The making writes a pre-mapped destination's two header keys (§4). After
+it, two calls alone change those keys and write its `## Approvals` part. On an ordinary destination each
+is refused as §1 says. A batch is refused, as §1 says.
+
+**What is kept, and how two are compared.**
+- The draft is the destination's own three files: `destinations/<destination-slug>.intent.md`, `destinations/<destination-slug>.prd.md` and `maps/<destination-slug>.md`.
+- Each approved version is a folder, `destinations/pre-mapped/<destination-slug>/<n>/`, holding `intent.md`, `prd.md` and `map.md`.
+- Those are copies of the three, taken byte for byte at the approval; no skill writes into a version folder after it.
+- The draft equals a version only where all three are equal: the intent and the map byte for byte, and the requirements by their body.
+- Two requirements files are compared by their body: the file less its header block and its `## Approvals` part.
+- So an update changing the requirements alone makes the draft differ from the version.
+- The header block runs between the two `---` lines that open the file; `## Approvals` runs to the next `## ` heading.
+
+**The approve call**, `/roadwork-destination <destination-slug> approve`, in this order:
+
+1. The atlas's status, where the `atlas` key names an open atlas, read as the constitution's bullet "Atlases" says. Under a suspended atlas the call is refused with §1's refusal and its **O1** box, unchanged; nothing is written. Under a pending or an active atlas, or under none, go on.
+2. The three tested, in the order intent, requirements, map. One missing: the call is refused, nothing is written, and the reply names the first part missing:
+
+   ```
+   Refused: the pre-mapped destination <destination-slug> lacks its <intent | requirements | map>; nothing is approved.
+   ```
+3. The three shown, one line each: the file's path and the date of its last change. For the requirements file and the map, that date is the newest dated line of its `## Changelog` part; for the intent, the date of its `accepted` status.
+4. The mismatches the agent sees, read by meaning, one line each, or `none seen`. A mismatch is one of four:
+   - A requirement no fact of the intent supports.
+   - A fact of the intent no requirement serves.
+   - A requirement no step of the map's Process serves.
+   - A step of the map's Process that serves no requirement.
+
+   A mismatch never blocks the word: the Operator decides, knowing it.
+5. The word asked, in a box, with its sentence: "Typing this approves the three together as the next version:"
+
+   ```
+   approve
+   ```
+
+   Any other reply writes nothing; the skill says so in one line, `Nothing is approved; the approve call may be made again.`, and the call may be made again.
+
+On the word `approve`, first the no-write case: where the state is approved
+and the three equal the current version's, all three as compared above,
+nothing is written, and the reply is this one line:
+
+```
+<destination-slug> is already approved as version <n>; nothing is written.
+```
+
+Otherwise, in this order:
+1. The version number: the last approved number plus one — the highest `version <n>` of `## Approvals` — or 1 where there is none.
+2. The header written: `pre-mapped-state: approved`, `pre-mapped-current: <n>`.
+3. The approval line added at the end of `## Approvals`: `- version <n> — approved <date>, the Operator: "<their words>"`, their words the whole message that gave the word.
+4. The three then copied, byte for byte, into `destinations/pre-mapped/<destination-slug>/<n>/`, as `intent.md`, `prd.md` and `map.md`; the copy of the requirements file carries steps 2 and 3.
+
+A withdrawn one is approved as a new version even where the three are unchanged. Earlier version folders are never touched.
+
+**The withdraw call**, `/roadwork-destination <destination-slug> withdraw`:
+- It is taken under every atlas status, suspended included; no status is read.
+- On one never approved — its state reads not approved — it is refused, and nothing is written:
+
+  ```
+  Refused: <destination-slug> has no approved version; nothing is withdrawn.
+  ```
+- On one already withdrawn, nothing is written, and the reply is this one line:
+
+  ```
+  <destination-slug> is already withdrawn; nothing is written.
+  ```
+- On an approved one, the skill restates what a withdrawal does, then asks the word.
+- The restatement: the state becomes withdrawn, and no job is made from it; its versions stay as they are; it returns only as a new version, approved again.
+- The word, in a box, with its sentence: "Typing this withdraws the pre-mapped destination:"
+
+  ```
+  withdraw
+  ```
+- On the word: `pre-mapped-state: withdrawn` is written, and `- withdrawn <date>, the Operator: "<their words>"` added at the end of `## Approvals`.
+- `pre-mapped-current` is kept, and no version folder changes.
+- Any other reply writes nothing; the skill says so in one line, as at the approve call.
+
+**The hand-back.** After either call, written or not, the reply names the
+destination, its state and its current version; then the back offers and the
+fact suffix, as §6 says.
+
 ## Never
 
 Never decompose a destination into items (that is
 `/roadwork-nav-to-destination`); never navigate; never build; never write a
 destination the Operator did not confirm; never renumber a requirement;
 never write into an item, a spark or another destination; never archive
-or move a destination; never a frontmatter key on any item; never copy a source into the intent; never a sweep over existing destinations — each gains its intent on the Operator's invocation, one at a time.
+or move a destination; never a frontmatter key on any item; never copy a source into the intent; never a sweep over existing destinations — each gains its intent on the Operator's invocation, one at a time; never a pre-mapped key on an ordinary destination; never a write into a version folder after its approval.

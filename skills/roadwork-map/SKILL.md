@@ -48,7 +48,9 @@ A batch (`ref && ref`) is refused here: one map at a time.
   `maps/archive/` of any home (a slug is never reused), followed by the
   Operator's words — the interview of §3, the file of §4. A slug that is not an open destination's, or whose destination already has a map, is refused with the reason printed; `the-lifecycle` is the one map that keeps a name of its own, `dogfood-roadmap`'s. A destination
   already has a map when `maps/<destination-slug>.md` exists or its
-  **Map:** line names one.
+  **Map:** line names one. A pre-mapped destination's slug is taken, for the
+  making of its map and its update, as any open destination's: it is never
+  navigated, yet its map is one of its three, made by this skill's own call.
 - **`<existing-slug>`**: a slug already in `maps/` — the update of §4.
 - **`<new-slug>` with a document** — a pasted document in the message, or a
   path to one: the entrance of §5, then the interview shortened.
@@ -107,7 +109,7 @@ The root nodes for a map:
 - **Crossings** — open items, destinations and other maps this one
   touches; read, never written into.
 
-Stop when the frontier is empty; say so and ask the Operator to confirm. Offer `/roadwork-intentify <ref> given confirm` in its own block — the reference §6 would offer — and `confirm` in another, or `confirm` alone when §6 would offer none; on the pair, write the file as on `confirm` alone, then run the interview skill in the same turn.
+Stop when the frontier is empty; say so and ask the Operator to confirm. Offer `/roadwork-intentify <ref> given confirm` in its own block — the reference §6 would offer — and `confirm` in another, or `confirm` alone when §6 would offer none or the destination is pre-mapped; on the pair, write the file as on `confirm` alone, then run the interview skill in the same turn.
 Do not write the file until they confirm.
 
 ## 4. Write the map — the fixed form
@@ -169,6 +171,15 @@ The Stack node is asked when the Operator names the stack among what changes, an
 The Process keeps its numbers; a dropped step is struck ("~~n.~~ dropped
 <date>: <why>"), never renumbered, so that plans citing steps stay true.
 
+The map of a pre-mapped destination — its requirements file carries the
+`pre-mapped-state` key — is its draft map, changed by an update as any map.
+- The update writes nothing in the requirements file and no version folder; the state stays as it is.
+- After an update where the state is approved, the reply says in one line that the draft differs from the current version, which stays current until the approve call's word:
+
+  ```
+  <destination-slug>: the draft differs from version <n>, which stays current until you approve the draft.
+  ```
+
 ## 5. A document arrives
 
 When the Operator pastes a document or names a path — a procedure written
@@ -195,7 +206,16 @@ opening paragraph names —
 /roadwork-intentify <ref>
 ```
 
-— else no offer. Then the back offers as `/roadwork-ingest` §5b computes
+— else no offer. Where the map's destination is pre-mapped, the offer is
+instead its approve call, once the three exist — the destination's intent,
+its requirements and this map — "Typing this shows the three with their
+dates and any mismatch seen, then approves them together on your word:":
+
+```
+/roadwork-destination <destination-slug> approve
+```
+
+Then the back offers as `/roadwork-ingest` §5b computes
 them — up to five, most recent first, as offers only. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
 
 ## Never

@@ -41,6 +41,15 @@ creates a sanity todo … to allow operater to validate prd group"
 A batch (`ref && ref`) is refused here: one destination at a time; a
 non-slug argument refused as above.
 
+**A pre-mapped destination, before anything else.** A destination whose
+requirements file carries the `pre-mapped-state` key is pre-mapped: it is
+never navigated, and holds no work items. The navigation is refused, nothing
+is written — no work item, no line in `ordering.md` — and the reply reads:
+
+```
+Refused: <destination-slug> is a pre-mapped destination; only its jobs are navigated.
+```
+
 **The atlas's status, before any decomposing.** Read the status of the
 atlas the destination's `atlas` key names, as the constitution's bullet
 "Atlases" says. A destination under no atlas, or under an atlas that is not
