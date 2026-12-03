@@ -2,7 +2,7 @@
 name: roadwork-destination
 description: Makes, updates or receives a destination — its intent and its product requirements document, the pair a group of items is navigated from.
 when_to_use: Use when the user says /roadwork-destination, "new destination", "where are we going", "here is a PRD", "update the destination".
-argument-hint: "[<new-slug> [pre-mapped] <description> | <existing-slug> [approve | withdraw] | <path>]"
+argument-hint: "[<new-slug> [pre-mapped] <description> | <new-slug> job of <pre-mapped-slug> <description> | <existing-slug> [approve | withdraw] | <path>]"
 ---
 
 ## Prerequisites
@@ -38,6 +38,9 @@ A pre-mapped destination is repeating work defined once: its intent, its
 requirements and its map, approved together by the Operator's word (§7),
 never navigated or built itself (the Destinations bullet, its group
 "Pre-mapped destinations").
+A job is a destination that points at one pre-mapped destination and the
+version it started from, and holds only what differs (the Destinations
+bullet, its group "Jobs").
 
 ## 1. Resolve the invocation
 
@@ -65,6 +68,33 @@ A batch (`ref && ref`) is refused here: one destination at a time.
   destination only.
 - **`<existing-slug> withdraw`**: the withdraw call of §7, on an approved
   pre-mapped destination only.
+- **`<new-slug> job of <pre-mapped-slug> <description>`**: a new job — the
+  slug tested as for `<new-slug>` above, then the job's tests below, the
+  interview of §3 in the job's form and the two files of §4 in the job's form.
+  The words `job of` in second place are never read as the description's first words.
+
+**Making a job, the tests.** In this order; on a refusal nothing is written and nothing is asked. In the lines, `<slug>` is the slug after `job of`.
+1. Its requirements file, `destinations/<slug>.prd.md`, must carry the `pre-mapped-state` key; an ordinary destination or no file is refused:
+
+   ```
+   Refused: <slug> is not a pre-mapped destination; the job <new-slug> is not made.
+   ```
+2. Its state must read `approved`; `not approved` or `withdrawn` is refused, the state in the line:
+
+   ```
+   Refused: the pre-mapped destination <slug> is <state>; the job <new-slug> is not made.
+   ```
+
+   A state that is none of the three is named not approved in that line.
+3. The version `<n>` is the number in its `pre-mapped-current` key: the version current at its making, kept for good.
+4. The version's folder, `destinations/pre-mapped/<slug>/<n>/`, must hold `intent.md`, `prd.md` and `map.md`; the first lacking is named:
+
+   ```
+   Refused: version <n> of <slug> lacks <file>; the job <new-slug> is not made.
+   ```
+5. The job's atlas is the `atlas` key of the version's `prd.md`; its status is read as at the **Atlas** answer (§3).
+   - Under a suspended atlas a job is refused like any destination: the suspended-atlas line below, the job's slug in it, with its **O1** box.
+   - Under a pending or an active atlas, or under none, the interview of §3 goes on.
 
 **The two calls on an ordinary destination.** A requirements file without
 the `pre-mapped-state` key is an ordinary destination's. On one, the approve
@@ -132,6 +162,16 @@ under it:
 
 ```
 The pre-mapped destination <destination-slug> has an unreadable state; it reads as not approved.
+```
+
+A job — its requirements file's `job-of` and `job-of-version` both set (§4) — prints as any destination, then:
+- After its navigation state, the line adds ` · job of <pre-mapped-slug>, version <n>`, from those two keys.
+- It is offered the navigation as any destination not navigated.
+- One key set without the other, one absent or empty, reads as an ordinary destination.
+- Such a destination prints as ordinary, with no job words, and the list says so in one line under it:
+
+```
+<slug> names half a job pointer; it reads as an ordinary destination.
 ```
 
 With no destination in any home — the empty case — print the counts and
@@ -231,6 +271,30 @@ Stop when the frontier is empty; say so and ask the Operator to confirm. Where t
 ```
 
 Do not write either file until they confirm.
+
+**A job's interview — only what differs.** A job is interviewed in this form alone, in place of the read-back's questions, the rounds and the nodes above.
+- Read the version's three documents in `destinations/pre-mapped/<pre-mapped-slug>/<n>/`, never the draft.
+- Read back the Operator's description verbatim and your reading of it, marked as yours; ask nothing about them.
+- Then one round. Each part of the version's intent is quoted: its heading and every bullet, in its words.
+- The parts, in the intent's order: Problem, Proposed outcome, Affected users and systems, Constraints, Open questions.
+- Under each quoted part, ask "What differs for this job?", with your recommendation from the description.
+- The answer "no difference" leaves the part out of the job's intent; "nothing" does the same.
+
+Two more questions close the round:
+- The priority is one question of the round; the recommendation is the `bucket-list-priority` of the version's `prd.md`.
+- Last, ask "Is there a fact of this job that fits no part above?"; such a fact is kept under Constraints.
+- Nothing else is asked: not the atlas, the map, the stack, the crossings or the requirements.
+- No charter decides anything here; a job's terms are its version's.
+
+**Telling a fact from a changed requirement.** Read each answer against the version's numbered requirements, by meaning.
+- An answer changes a requirement where it contradicts one or removes one.
+- An answer adds a requirement where it states an outcome the product must meet that none of them states.
+- Such an answer is not written: name the requirement by its number and words, say the two ways on, then ask again.
+- The two ways on, in one sentence: "A change to the requirements is an ordinary destination of its own, or a new version of `<pre-mapped-slug>`."
+- In doubt, say so in one line; the Operator decides.
+- An answer still changing or adding a requirement at the confirm is left out of both files; the rest is written.
+
+When every question is answered, ask the Operator to confirm. Offer `/roadwork-nav-to-destination <job-slug> given confirm` in its own block and `confirm` in another, as above; the confirm message carries no guidebook line.
 
 ## 4. Write the destination — two files, the fixed forms
 
@@ -335,6 +399,53 @@ pre-mapped-current: ""
   - a withdrawal: `- withdrawn <date>, the Operator: "<their words>"`
 - The making writes the two header keys; after it, §7's two calls alone change them and write `## Approvals`, never an update.
 
+**A job's two files.** On confirm, the intent first. Both hold the pointer line, exactly:
+
+```
+Job of <pre-mapped-slug>, version <n>; all else is as that version says.
+```
+
+`destinations/<job-slug>.intent.md`, the pointer line opening it under its title, then only the parts that differ:
+
+```
+# Intent: <title in the Operator's words>
+Job of <pre-mapped-slug>, version <n>; all else is as that version says.
+Author: the Operator, interviewed by the session agent. Status: accepted <date> (<the confirm as typed>).
+Destination: <job-slug> (`destinations/<job-slug>.prd.md`). Interview: <date>.
+
+## <a part of the version's intent, under its own heading, only where it differs>
+<bullets: what differs for this job, in the Operator's words>
+```
+
+- A part answered "no difference" or "nothing" has no heading.
+- A fact fitting no part stands under `## Constraints`.
+
+Then `destinations/<job-slug>.prd.md`, in this form and no other:
+
+```
+---
+bucket-list-priority: <1–10, 10 the highest>
+atlas: "<the atlas key of the version's prd.md>"
+job-of: <pre-mapped-slug>
+job-of-version: <n>
+---
+# Destination: <title in the Operator's words>
+Job of <pre-mapped-slug>, version <n>; all else is as that version says.
+
+## What differs
+- <one fact of the job, one line each, written from the job's intent>
+
+## Changelog
+- <date>: made, from <job-slug>.intent.md, as a job of version <n> of <pre-mapped-slug>.
+```
+
+- `job-of` holds the pre-mapped destination's slug; `job-of-version` holds the version's number.
+- The `atlas` key is copied from the version's prd.md, `""` where it is empty; it is never asked.
+- A job's header never carries pre-mapped-state or pre-mapped-current.
+- It holds no Requirements, Out, Success or Stack part, and no Map line: it repeats nothing of the version.
+- Its requirements are its version's; its map is its version's `map.md`.
+- Nothing is written into the pre-mapped destination or its version folder.
+
 **An update** (`<existing-slug>`): it runs on the Operator's invocation or as a step of a work item's plan. Words that say what should change, and name no skill and no trigger phrase, are an instruction to do work: they are filed as a work item, never answered by running this skill on the agent's own initiative, because a change to a made thing is work by default (the constitution's bullets "How work enters" and "Steps and tools"). A skill's name or trigger phrase inside an instruction to change something does not invoke this skill: words invoke it only when they ask for the skill's own act, and in doubt the agent asks once. Read both files back whole. On every update, whether or not the Stack round is held, run `node <guidebook skill>/scripts/guidebooks.mjs drawn --destination <destination-slug>` and read every file it prints, whole; an `archived` or `no such guidebook` line is said in one line, and that guidebook is not read. Where the update holds the Stack round, and there alone, the `Guidebooks read:` line in the requirements file's Stack section is written from the guidebooks read whole at it, with the update's rewrite on confirm. The update reads the folder's charter again, first, where the roadwork folder's root holds `charter.md`; on confirm, the rewritten intent's Destination line ends with the folder's part, with the date of that reading, or `Folder charter: none.` Where the destination names an atlas whose folder holds `charter.md`, given at its creation or placed by hand since, the update reads the charter again. On confirm, where the destination names an atlas (the one this update sets, if it sets the key), it rewrites the Atlas line's charter part with the date of that reading, or `; charter: none` where that atlas's folder holds none; a destination naming no atlas keeps its Atlas line `none`. Then ask what
 changes and interview only that — the intent revisited as well as the PRD; the **Atlas** question asked only when the key is empty, the **Map** question only when the file carries no Map line; the **Stack** node asked when the Operator names the stack among what changes, when the update sets or changes the `atlas` key — the architecture read then as at creation — and when the file carries no Stack section, "none" an answer each time, the section written from its answers. A destination that has a PRD and no intent (one made before this form) is interviewed for its intent first — the intent's five nodes, the atlas's intent read as above where the PRD's `atlas` key names one — and its intent written; the PRD is left as it is unless the Operator changes it. Then rewrite the changed file whole on confirm
 and append one dated line under the PRD's `## Changelog` that names what changed in each file; the intent's status line gains `; updated <date>` when the intent changed. The
@@ -352,6 +463,15 @@ and then §7's approve call.
   <destination-slug>: the draft differs from version <n>, which stays current until you approve the draft.
   ```
 - Under a suspended atlas the update is refused by §1's refusal, unchanged.
+
+**An update of a job** (`<existing-slug>`, its requirements file carrying both keys) reads back what differs and changes only that.
+- Read both files back whole, and the version's intent in `destinations/pre-mapped/<pre-mapped-slug>/<n>/intent.md`.
+- Ask what changes, in the job interview's form (§3), quoting the version's intent for each part asked.
+- Each answer is tested against the version's requirements as §3 says; one changing or adding a requirement is not written.
+- It never tests the pre-mapped destination's state: an open job runs on, the pre-mapped destination withdrawn or not.
+- Under a suspended atlas a job's update is refused by §1's refusal, as any update.
+- The two keys and the pointer line never change by an update; the atlas, map, stack and charter questions are not asked.
+- On confirm, rewrite the changed parts and `## What differs`; add one dated `## Changelog` line, and `; updated <date>` to the intent's status.
 
 ## 5. A document arrives
 
@@ -397,7 +517,9 @@ then approves them together on your word:":
 /roadwork-destination <destination-slug> approve
 ```
 
-Then, except for a pre-mapped destination, which is never navigated, one line with one box: guidebooks for this destination may be made before it is navigated; nothing waits on it — "Guidebooks for this destination may be made before it is navigated; nothing waits on it. Typing this makes one with you:":
+A job takes the navigation offer alone in this place: never the map offer, since none is made for a job, and no guidebook line.
+
+Then, except for a pre-mapped destination, which is never navigated, and a job, one line with one box: guidebooks for this destination may be made before it is navigated; nothing waits on it — "Guidebooks for this destination may be made before it is navigated; nothing waits on it. Typing this makes one with you:":
 
 ```
 /roadwork-guidebook <guidebook-slug> <description>
@@ -502,4 +624,4 @@ Never decompose a destination into items (that is
 `/roadwork-nav-to-destination`); never navigate; never build; never write a
 destination the Operator did not confirm; never renumber a requirement;
 never write into an item, a spark or another destination; never archive
-or move a destination; never a frontmatter key on any item; never copy a source into the intent; never a sweep over existing destinations — each gains its intent on the Operator's invocation, one at a time; never a pre-mapped key on an ordinary destination; never a write into a version folder after its approval.
+or move a destination; never a frontmatter key on any item; never copy a source into the intent; never a sweep over existing destinations — each gains its intent on the Operator's invocation, one at a time; never a pre-mapped key on an ordinary destination; never a write into a version folder after its approval; never a write by a job into its pre-mapped destination.
