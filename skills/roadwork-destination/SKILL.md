@@ -366,7 +366,7 @@ On confirm, two files in the owning home, the intent first.
 
 ```
 # Intent: <title in the Operator's words>
-Author: the Operator, interviewed by the AIR (the seat). Status: accepted <date> (<the confirm as typed>).
+Author: the Operator, interviewed by the session agent. Status: accepted <date> (<the confirm as typed>).
 Destination: <destination-slug> (`destinations/<destination-slug>.prd.md`). Interview: <date>. Atlas: <atlas-slug> — its intent (`atlases/<atlas-slug>/intent.md`) read <date> as the level above[; its charter (`atlases/<atlas-slug>/charter.md`) read <date> | ; charter: none] | none. Map: <map-slug> | none. Folder charter: charter.md read <date>.
 [Departs from the charter: <what> — <the reason>]
 [Departs from the folder's charter: <what> — <the reason>]

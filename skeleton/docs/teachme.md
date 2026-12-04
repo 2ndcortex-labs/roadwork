@@ -1,6 +1,6 @@
 # Teach me the road plans
 
-This file is a walk-through of how work is planned and recorded in this project, written for a person first. It uses plain names; the word the session agent [Session agent — the agent running the session in which you typed the command] uses for the same thing follows in brackets the first time. When you type `/roadwork-help` with nothing after it, this file is what the session agent reads to answer you. If you want one thing explained, type `/roadwork-help <thing>`.
+This file is a walk-through of how work is planned and recorded in this project, written for a person first. It uses plain names; the word the session agent [Session agent — the agent running the session in which you typed the command, named Fore] uses for the same thing follows in brackets the first time. When you type `/roadwork-help` with nothing after it, this file is what the session agent reads to answer you. If you want one thing explained, type `/roadwork-help <thing>`.
 
 ## Where work is recorded
 
