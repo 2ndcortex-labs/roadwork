@@ -51,6 +51,7 @@ paths:
   - Two keys of the schema place the register in its project: `project-root`, the project's root as a path relative to the register (default `..`); `standards-folders`, the project's standards folders, relative to the project's root (default empty, none); both set with `/roadwork-config`, or by hand.
   - One key names a store of guidebook templates: `guidebook-templates`, a folder's full path or a repository's address (default empty, none); the guidebook skill's two scripts read it and nothing else does, and nothing writes to the store: a template made in the project waits in `guidebooks/outgoing/` until the Operator places it there.
   - Four keys serve the model cue (the section "Offers", its part "The model cue"): `model-heavy`, `model-some` and `model-routine`, the model family the Operator ties to each rating level (default empty, none tied); `task-ratings`, the project's re-ratings of tasks (default empty, none).
+  - One key says how a hand-back shows a written document (the section "Offers", its part "The document before the offers"): `review-mode`, `file` or `chat` (default `file`).
   - **Every roadwork skill must read `config.json` before it acts** — a mandate, not a convenience: the register's `roadwork/config.json`, read once per run through the config skill's script with no argument, `node <config skill>/scripts/config.mjs`, and its lines held in the working context for the run — every key of the schema with its value, a secret as "set, <n> characters" or "empty", never its value. A skill that has not read it does not act, as a skill without the constitution in context does not act: the constitution read and `config.json` read are the two preconditions of every run. The file is read by the script and by nothing else — never opened, parsed or printed directly.
   - A key the run needs that reads empty takes the default the schema names for it, or the run does without it; no setting is asked for while every key is optional, and a key that is not optional is asked of the Operator by the config skill's empty-keys prompt, never by the running skill.
   - `docs/settings.md`, shipped with the skeleton, explains every key of the schema for people: what it is for, when set, when empty, how to set it, an example; it is copied from Roadwork and never changed by the project.
@@ -833,7 +834,7 @@ paths:
 - One sentence: the id in bold; "typing this …"; the parenthetical "(to …)" saying what will happen and or exist afterwards.
 - Then the invocation line, then the box.
 - A word-bearing offer: its restatement bullet directly above its sentence.
-- The restatement: one bullet per concern, gate, finding or section the word answers, the question in plain words, the options with the recommended one first and its reason, two sentences at most; a gate's bullet says what is approved and where it was shown; a courtesy copy that replaces nothing printed above it; offered as choices to tick, the restatement is each choice's description.
+- The restatement: one bullet per concern, gate, finding or section the word answers, the question in plain words, the options with the recommended one first and its reason, two sentences at most; a gate's bullet says what is approved and where it is read, in the reply or at its path; a courtesy copy that replaces nothing printed above it; offered as choices to tick, the restatement is each choice's description.
 
 #### The fact suffix
 - By the clock, after the last offer.
@@ -850,7 +851,7 @@ paths:
   - Nothing waits on it: no step is refused, delayed or asked about because of a cue.
 - **Where it stands:**
   - Directly above the first offer: above its sentence, or above its restatement bullets where it has them.
-  - After any document printed before the offers.
+  - After any document, or any document's path line, standing before the offers.
   - Where the offers are put as choices to tick: as text directly before the list.
   - In no box, with no id; never part of an offer's sentence.
 - **The ratings:**
@@ -917,8 +918,39 @@ paths:
 8. On the Operator's reply: an id → the full offer; run; record "typed as O<n>".     
 
 #### The document before the offers
-- A document a skill writes and then asks the Operator's word on — an intent, a spec and plan, a destination, a map, a guidebook, a demo a review gate names — is printed whole and verbatim in the reply, after the hand-back's summary and before the offers, regardless of length, never folded or cut.
-- A document not yet shown is printed before its word is offered, never folded into an offer, the restatement bullet (the part "The sentence before each box") between them.
+- **Written or not:**
+  - A document is written when its file is on disk at the hand-back.
+  - A written document is shown as the project's review mode says.
+  - A document not yet written is printed whole and verbatim, in either mode.
+  - Not yet written: a read-back, a draft saved only on `confirm`, a demo saved to no file.
+- **The review mode:**
+  - The setting `review-mode` holds it: `file` or `chat`; empty reads as `file`.
+  - `file`: the hand-back names each written document by its path and prints nothing of its body.
+  - `chat`: the hand-back prints each written document whole and verbatim, regardless of length, never folded or cut.
+  - The mode is read from the settings at each run; a change holds from the next hand-back.
+- **In `file` mode:**
+  - Each written file has one line: its path from the project's root, then what it holds.
+  - The lines stand where the documents would: after the hand-back's summary, before the offers.
+  - The summary and the offers stand as in `chat` mode; nothing else is left out.
+- **A build's changed lines:**
+  - A build's changed lines, its diff, shown for a review gate, are written.
+  - In `file` mode: the branch, the commit and the files, with a summary of the change; no diff.
+  - In `chat` mode: the diff, whole.
+  - A change with no branch or commit is named by where it is kept, in the project's terms.
+- **A request to print:**
+  - The Operator may ask for a written document in chat, in words such as "print it in chat".
+  - The request may name a document of an earlier hand-back or of the coming one.
+  - The documents asked for are then printed whole and verbatim, once, in `file` mode too.
+  - The request holds for those documents alone; the next hand-back names paths again.
+- **Which documents:**
+  - Every document a skill writes and hands back, whether or not a word is asked on it.
+  - Among them: an intent, a spec and plan, a destination, a map, a guidebook, a charter, an atlas's record.
+  - Among them too: the insights, a demo saved to a file, and a document a build rewrote.
+  - A hand-back's own text is no document: its summary, findings, lists and refusal lines.
+  - A skill added later follows this part; it restates nothing.
+- **Before a word:**
+  - A document whose word is offered is shown before the offer, never folded into one.
+  - The restatement bullet stands between them (the part "The sentence before each box").
 
 ### Output style — every reply and every document a skill composes
 
@@ -1033,7 +1065,7 @@ To archive the item:
 | the item's folder name | Item name | The kebab-case name chosen when the item is filed, in your words, never reused. |
 | several at once | Batch invocation | Several references on one line joined with ` && `, run as one command where the skill allows it. Nothing to do with a shipment (Batch): this batch is of references. |
 | a list-only call | Bare call | A skill typed with nothing after it lists instead of acting and writes nothing; the help skill prints its overview, the config skill lists every setting and asks only for an empty one that is not optional, today none. |
-| how offers look | Offer form | Anything you are invited to type is printed on a line of its own, with one sentence saying what typing it does and its number alone in a code box under it, or offered as a choice to tick; an offer you must complete keeps its text in the box; a document you are asked to accept is printed whole before its offer; a word of the step before rides the invocation after `given`. |
+| how offers look | Offer form | Anything you are invited to type is printed on a line of its own, with one sentence saying what typing it does and its number alone in a code box under it, or offered as a choice to tick; an offer you must complete keeps its text in the box; a document already saved is named by its path before the offers, for you to read in its file, or printed whole where the setting `review-mode` reads `chat`; one not yet saved is printed whole; a word of the step before rides the invocation after `given`. |
 | the fact at the end | Fact suffix | Now and then a hand-back ends with one fact about the system and a box holding the command that explains it. |
 | the model cue | Model cue | One line above the first offer of a hand-back saying which model the next step suits: the task's rating — heavy, some or routine, by the judgement it asks — and the model you tied to that level, or that none is set; it says "stay" where that model already runs. Only you switch models, and nothing waits on the cue. |
 | a list into todos | Tasksplit | Any document or list turned into a dated group of todos, one per unit, the source's words kept. |
