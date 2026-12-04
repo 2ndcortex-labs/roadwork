@@ -455,7 +455,7 @@ The answer:
 Refused: the atlas <atlas-slug> expects repeating work and no pre-mapped destination naming it is approved; the atlas's record is not changed.
 ```
 
-From pending, these offers follow, in this order, each a sentence, an invocation line and a box, their ids from **O1** on. First, one per pre-mapped destination whose requirements file in `destinations/` names the atlas by its `atlas` key and reads `not approved`,
+From pending, these offers follow, in this order, each a sentence, an invocation line and a box — the second a sentence and its box holding its text, being one the Operator completes — their ids from **O1** on. First, one per pre-mapped destination whose requirements file in `destinations/` names the atlas by its `atlas` key and reads `not approved`,
 **O<n>** — Typing this approves the pre-mapped destination `<destination-slug>` on your word:
 
 `/roadwork-destination <destination-slug> approve`
@@ -466,10 +466,8 @@ O<n>
 
 Then, **O<n+1>** — Typing this makes a pre-mapped destination with you:
 
-`/roadwork-destination <new-slug> pre-mapped <description>`
-
 ```
-O<n+1>
+/roadwork-destination <new-slug> pre-mapped <description>
 ```
 
 Then, **O<n+2>** — Typing this asks the scoping round again; the answer may be changed there:
@@ -670,7 +668,7 @@ Then the listing offer, **O<n+1>** — "Typing this lists the destinations; upda
 O<n+1>
 ```
 
-Then the guidebook offers: up to three, in this order, each a sentence, an invocation line and a box, each the next id from **O<n+2>** on. The held guidebooks are those `node <guidebook skill>/scripts/guidebooks.mjs list` prints under `guidebooks: <n>`, run at the hand-back, each named by its slug; one under `guidebooks/archive/` or `guidebooks/outgoing/` is not held, and is never named. The offer is answered three ways: a guidebook written for the atlas, made with the first offer or already held; a naming, by the second; a skip, by the third. The making writes the offer line alone (§4); the agent answers none of the three, and silence is never a skip.
+Then the guidebook offers: up to three, in this order — the first two each a sentence and its box holding its text, being offers the Operator completes; the third a sentence, an invocation line and a box — each the next id from **O<n+2>** on. The held guidebooks are those `node <guidebook skill>/scripts/guidebooks.mjs list` prints under `guidebooks: <n>`, run at the hand-back, each named by its slug; one under `guidebooks/archive/` or `guidebooks/outgoing/` is not held, and is never named. The offer is answered three ways: a guidebook written for the atlas, made with the first offer or already held; a naming, by the second; a skip, by the third. The making writes the offer line alone (§4); the agent answers none of the three, and silence is never a skip.
 
 The first, always; its sentence where one or more guidebooks are held, then where none is:
 
@@ -678,20 +676,16 @@ The roadwork folder holds these guidebooks: `<guidebook-slug>`[, `<guidebook-slu
 
 The roadwork folder holds no guidebooks: none yet. One written for the atlas `<atlas-slug>` answers this offer. Typing this makes one with you:
 
-`/roadwork-guidebook <guidebook-slug> <description>`
-
 ```
-O<n+2>
+/roadwork-guidebook <guidebook-slug> <description>
 ```
 
-The second, only where one or more guidebooks are held; its invocation line keeps the placeholder for the Operator to fill with the held guidebooks that cover the atlas, the agent naming none:
+The second, only where one or more guidebooks are held; its box keeps its text, being one the Operator completes, the placeholder for the Operator to fill with the held guidebooks that cover the atlas, the agent naming none:
 
 Typing this names the guidebooks the folder already holds that cover the atlas `<atlas-slug>`, on your word:
 
-`/roadwork-atlas <atlas-slug> guidebooks <guidebook-slug>[ <guidebook-slug>]`
-
 ```
-O<next>
+/roadwork-atlas <atlas-slug> guidebooks <guidebook-slug>[ <guidebook-slug>]
 ```
 
 The third, always:
@@ -704,14 +698,12 @@ Typing this skips guidebook making for the atlas `<atlas-slug>`, on your word; t
 O<next>
 ```
 
-A scope call prints these three where the checklist's sixth line would read unmet (§4c, step 12); where it would read met, it prints in their place one offer — its sentence, its invocation line and its box, the next id — "Guidebooks for this atlas may be made before its destinations. Typing this makes one with you:" — and the offer `/roadwork-guidebook <guidebook-slug> <description>`.
+A scope call prints these three where the checklist's sixth line would read unmet (§4c, step 12); where it would read met, it prints in their place one offer — its sentence and its box holding its text, being one the Operator completes, the next id — "Guidebooks for this atlas may be made before its destinations. Typing this makes one with you:" — and the offer `/roadwork-guidebook <guidebook-slug> <description>`.
 
-Then, at a making where repeating work is expected, the answer read as §3 says, one offer — its sentence, its invocation line and its box, the next id: no pre-mapped destination can name a new atlas yet, so the offer names the condition — "The atlas `<atlas-slug>` expects repeating work; activating it is refused until one pre-mapped destination naming it is approved. Typing this makes one with you:":
-
-`/roadwork-destination <new-slug> pre-mapped <description>`
+Then, at a making where repeating work is expected, the answer read as §3 says, one offer — its sentence and its box holding its text, being one the Operator completes, the next id: no pre-mapped destination can name a new atlas yet, so the offer names the condition — "The atlas `<atlas-slug>` expects repeating work; activating it is refused until one pre-mapped destination naming it is approved. Typing this makes one with you:":
 
 ```
-O<next>
+/roadwork-destination <new-slug> pre-mapped <description>
 ```
 
 A scope call prints the same offer, after the guidebook offers, where §4c's step 11 says.

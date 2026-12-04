@@ -765,8 +765,8 @@ paths:
 #### The code box
 - Every offer — next step, back, batch — is printed in its own fenced code box.
 - The box: a line of three backticks, no language tag; the offer's id alone; a line of three backticks.
-- The offer's text stands on the invocation line: a line of its own between the sentence and the box, the text alone, as inline code.
-- An offer the Operator must complete, its text ending with a colon, keeps its text in its box and has no invocation line.
+- The offer's text stands on the invocation line: a line of its own between the sentence and the box, a blank line above it and below it, the text alone, as inline code.
+- An offer the Operator must complete, its text ending with a colon or holding a blank only the Operator can fill, keeps its text in its box and has no invocation line.
 - Nothing else in the box.
 - One offer per box.
 - No offer's text is printed indented or in prose; the invocation line is its one place outside a box.
@@ -816,12 +816,12 @@ paths:
 - `O1`, `O2`, … in printing order.
 - One sequence per hand-back.
 - Bold, at the start of the sentence before the box.
-- The box holds the id, so the host's copy control gives the id alone.
+- The box holds the id, so the host's copy control gives the id alone; an offer to complete keeps its text.
 - The Operator may type the id alone.
   - The agent reads it as the whole offer, word and invocation together, as its invocation line prints it.
   - The agent names the offer in full before acting.
   - The agent records "typed as O<n>" with the offer's text verbatim.
-- An id with text after it: that offer with the text as completion.
+- An id with text after it: that offer with the text as completion, after its colon or in place of its blanks, in order.
 - Refused, with the offers re-listed:
   - an id matching no offer of the last hand-back
   - two ids in one message

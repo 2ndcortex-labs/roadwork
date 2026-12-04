@@ -193,7 +193,7 @@ first, no heading and no label: for each, one plain sentence — the item,
 what is waiting on it (the state, in plain words), what typing the offer
 does — then its invocation line, `/<skill> <ref>`, and its fenced code block
 (three backticks, no language tag) holding its id, using the reference forms
-of the rule. Related offers combine
+of the rule; a blank line stands above and below the invocation line. Related offers combine
 into one invocation with ` && ` — one sentence for the combined invocation,
 every item named: related means the same skill, the same state, the same batch
 (for verify-and-archive, changes that shipped in the same batch; for
