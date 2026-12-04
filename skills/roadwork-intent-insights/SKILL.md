@@ -52,7 +52,7 @@ Print the day's section whole — `## <date>` and its bullets — then this skil
 
 ## 5. Write and save
 
-On the confirm, append the section to `docs/intent-insights.md` in the register — the file created with the title `# Intent insights` and one line, `_What the interviews taught about how the Operator decides; read by /roadwork-intentify before every read-back; appended by /roadwork-intent-insights, one section per day, never rewritten._`, when it does not exist — saved in the register. No bullet carries a key, a token, a URL or any secret value: the Operator's words are quoted as the record carries them, and a record that carries such a value is cited by reference, never quoted. Reply with the section printed whole and verbatim, then the back offers as `/roadwork-ingest` §5b computes them, then the fact suffix, by the clock.
+On the confirm, append the section to `docs/intent-insights.md` in the register — the file created with the title `# Intent insights` and one line, `_What the interviews taught about how the Operator decides; read by /roadwork-intentify before every read-back; appended by /roadwork-intent-insights, one section per day, never rewritten._`, when it does not exist — saved in the register. No bullet carries a key, a token, a URL or any secret value: the Operator's words are quoted as the record carries them, and a record that carries such a value is cited by reference, never quoted. Reply with the section, shown as the constitution's part "The document before the offers" states, then the back offers as `/roadwork-ingest` §5b computes them, then the fact suffix, by the clock.
 
 ## Never
 

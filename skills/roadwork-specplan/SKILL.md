@@ -462,7 +462,7 @@ authorization."
 
 Reply with the areas of concern first, each with its owner and the
 decision it needs; then the requirements in one line each; then where
-the files are; then `spec.md` and `plan.md` printed whole and verbatim, before the offers. In a reconsideration run, name the mode, the changelog
+the files are; then `spec.md` and `plan.md`, shown as the constitution's part "The document before the offers" states, before the offers. In a reconsideration run, name the mode, the changelog
 and every **requirement change** before the concerns. Ask the owner to review the spec against the idea: does
 it solve the stated problem, and are the intent's open questions
 answered or carried forward? **Do not build. Do not start `/unlazy` on

@@ -705,12 +705,12 @@ intent accepted <date>
 
 ## Step 8 — Present the accepted intent and offer the next step
 
-### Print the accepted file
+### Show the accepted file
 
-- Print `intent.md` whole and verbatim in the reply:
-  - Include the frontmatter, description, every section, every fact, and every description.
-  - The compact facts-only read-back does not replace this full-file reply.
-- Place the file before the offers.
+- Show `intent.md` as the constitution's part "The document before the offers" states.
+- Where it is printed, include the frontmatter, description, every section, every fact, and every description.
+- The compact facts-only read-back does not replace it.
+- Place it before the offers.
 - If an existing intent was replaced, say what changed.
 
 ### Surface item-file corrections explicitly

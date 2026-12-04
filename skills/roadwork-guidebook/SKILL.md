@@ -461,8 +461,7 @@ this skill never writes to it during a conversion.
 ## 6. Save and hand back
 
 Save in the register. Reply with: the file's path (and the source's, if
-any); its title; what it was written for; the crossings found; then the file
-printed whole and verbatim, before the offers.
+any); its title; what it was written for; the crossings found; then the file, shown as the constitution's part "The document before the offers" states, before the offers.
 
 For a file under `guidebooks/outgoing/`, say where it is, and that placing
 it — in the store, or in the other project's `guidebooks/` — is the

@@ -146,7 +146,7 @@ On `confirm`, rewrite the file whole. The reply says what changed; the file keep
 
 ## 6. Save and hand back
 
-Save in the register. Reply with the charter's path, then the charter printed whole and verbatim; after a change, one line saying what changed. Then the offers, each one offer — its sentence, its invocation line and its box (offer form), never invoked.
+Save in the register. Reply with the charter's path, then the charter, shown as the constitution's part "The document before the offers" states; after a change, one line saying what changed. Then the offers, each one offer — its sentence, its invocation line and its box (offer form), never invoked.
 
 The next-step offer, **O1**:
 - After the folder's charter, where an open atlas has no charter and is not suspended, the first such atlas by slug — "Typing this makes the charter of the atlas `<atlas-slug>` with you (to state what differs from the folder's charter):"

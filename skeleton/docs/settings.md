@@ -19,6 +19,7 @@ The settings matter only when your project needs what they serve:
 - **Helpers and their models:** when a helper should run on another model than its default.
   - A helper is an agent that the agent in your session sends for one task.
 - **The model cue:** when a hand-back should name the model that suits the next step.
+- **How written documents are shown:** when a saved document should be printed in the reply, not named by its path.
 - **Where the roadwork folder sits:** when the roadwork folder is not directly under your project's root.
 
 ## How a setting is set
@@ -249,6 +250,23 @@ These settings tie each rating level to a model, so a hand-back can say which mo
 - **How to set it:** `/roadwork-config task-ratings <skill>=<level> [<skill>=<level> …]`, the level `heavy`, `some` or `routine`.
   - Any other form, or a skill rated twice, is refused, and nothing is written.
 - **Example:** `roadwork-ingest=routine`
+
+## How written documents are shown
+
+This setting says where you read a document a skill has saved: in its file, or printed in the reply.
+
+- A document not yet saved, such as a draft awaiting your confirm, is printed in the reply either way.
+- To have one saved document printed once, ask in words such as "print it in chat".
+
+### `review-mode`
+
+- **What it is for:** how a hand-back shows a document a skill has already saved.
+- **When set:** `file` names each saved document by its path, with one line on what it holds.
+  - `chat` prints each saved document whole in the reply.
+- **When empty:** it reads as `file`.
+- **How to set it:** `/roadwork-config review-mode <value>`, the value `file` or `chat`.
+  - Any other value is refused, and nothing is written.
+- **Example:** `chat`
 
 ## Where the roadwork folder sits
 
