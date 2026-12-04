@@ -358,7 +358,7 @@ How a change is kept:
 **The status line it writes.** Its form and place are §4's:
 - The form: `**Status:** <status> (the Operator, <date>: "<their words>")`, the date the day of the write.
 - "Their words" is the Operator's whole message, as typed, the call included.
-- An offer's id typed alone records the offer's box, then `typed as O<n>`: `"<the box's text>, typed as O<n>"`.
+- An offer's id typed alone records the offer's text, then `typed as O<n>`: `"<the offer's text>, typed as O<n>"`.
 - After the checklist, the line holds the call and the word, joined by ` — `: `"/roadwork-atlas <atlas-slug> status active — activate"`.
 - A record holding a status line has it rewritten in place, the first where it holds two; a record without one gains it where §4 places it.
 
@@ -455,7 +455,7 @@ The answer:
 Refused: the atlas <atlas-slug> expects repeating work and no pre-mapped destination naming it is approved; the atlas's record is not changed.
 ```
 
-From pending, these offers follow, in this order, each a sentence and a box, their ids from **O1** on. First, one per pre-mapped destination whose requirements file in `destinations/` names the atlas by its `atlas` key and reads `not approved`,
+From pending, these offers follow, in this order, each a sentence, an invocation line and a box, their ids from **O1** on. First, one per pre-mapped destination whose requirements file in `destinations/` names the atlas by its `atlas` key and reads `not approved`,
 **O<n>** — Typing this approves the pre-mapped destination `<destination-slug>` on your word:
 
 `/roadwork-destination <destination-slug> approve`
@@ -632,7 +632,7 @@ Refused: <guidebook-slug> is no guidebook the roadwork folder holds; nothing is 
 
 The lines it writes, in §4's form and place:
 - The offer line, where the record lacks it — an earlier atlas — is `**Guidebook offer:** not made at the making`, with the answer line directly under it.
-- The answer line's date is the day of the write; "their words" are the Operator's whole message, as typed, the call included; an offer's id typed alone records the offer's box, then `typed as O<n>`, as the status line does (§4d).
+- The answer line's date is the day of the write; "their words" are the Operator's whole message, as typed, the call included; an offer's id typed alone records the offer's text, then `typed as O<n>`, as the status line does (§4d).
 - The answer line stands at the end of the answer lines, or directly under the offer line where none is there.
 - An answer may be given again, under a pending or an active atlas: each call gives one more answer line, and no answer line is ever removed or rewritten.
 
@@ -648,7 +648,7 @@ Recorded: <guidebook-slug>[, <guidebook-slug>] named for the atlas <atlas-slug>.
 3. The next-step offer, **O1**: under a pending atlas it is the call for active, in §5's words for that offer, the offer `/roadwork-atlas <atlas-slug> status active`; under an active atlas, or one with no status line, it is the listing offer, in §5's words, the offer `/roadwork-destination`.
 4. Then the back offers and the fact suffix, as §5 ends.
 
-A refused call replies with its line, and with its sentence and box where §1 gives them, then the back offers and the fact suffix.
+A refused call replies with its line, and with its sentence, invocation line and box where §1 gives them, then the back offers and the fact suffix.
 
 ## 5. Save and hand back
 
@@ -670,7 +670,7 @@ Then the listing offer, **O<n+1>** — "Typing this lists the destinations; upda
 O<n+1>
 ```
 
-Then the guidebook offers: up to three, in this order, each a sentence and a box, each the next id from **O<n+2>** on. The held guidebooks are those `node <guidebook skill>/scripts/guidebooks.mjs list` prints under `guidebooks: <n>`, run at the hand-back, each named by its slug; one under `guidebooks/archive/` or `guidebooks/outgoing/` is not held, and is never named. The offer is answered three ways: a guidebook written for the atlas, made with the first box or already held; a naming, by the second; a skip, by the third. The making writes the offer line alone (§4); the agent answers none of the three, and silence is never a skip.
+Then the guidebook offers: up to three, in this order, each a sentence, an invocation line and a box, each the next id from **O<n+2>** on. The held guidebooks are those `node <guidebook skill>/scripts/guidebooks.mjs list` prints under `guidebooks: <n>`, run at the hand-back, each named by its slug; one under `guidebooks/archive/` or `guidebooks/outgoing/` is not held, and is never named. The offer is answered three ways: a guidebook written for the atlas, made with the first offer or already held; a naming, by the second; a skip, by the third. The making writes the offer line alone (§4); the agent answers none of the three, and silence is never a skip.
 
 The first, always; its sentence where one or more guidebooks are held, then where none is:
 
@@ -704,9 +704,9 @@ Typing this skips guidebook making for the atlas `<atlas-slug>`, on your word; t
 O<next>
 ```
 
-A scope call prints these three where the checklist's sixth line would read unmet (§4c, step 12); where it would read met, it prints in their place one line with one box, the next id — "Guidebooks for this atlas may be made before its destinations. Typing this makes one with you:" — and the offer `/roadwork-guidebook <guidebook-slug> <description>`.
+A scope call prints these three where the checklist's sixth line would read unmet (§4c, step 12); where it would read met, it prints in their place one offer — its sentence, its invocation line and its box, the next id — "Guidebooks for this atlas may be made before its destinations. Typing this makes one with you:" — and the offer `/roadwork-guidebook <guidebook-slug> <description>`.
 
-Then, at a making where repeating work is expected, the answer read as §3 says, one line with one box, the next id: no pre-mapped destination can name a new atlas yet, so the offer names the condition — "The atlas `<atlas-slug>` expects repeating work; activating it is refused until one pre-mapped destination naming it is approved. Typing this makes one with you:":
+Then, at a making where repeating work is expected, the answer read as §3 says, one offer — its sentence, its invocation line and its box, the next id: no pre-mapped destination can name a new atlas yet, so the offer names the condition — "The atlas `<atlas-slug>` expects repeating work; activating it is refused until one pre-mapped destination naming it is approved. Typing this makes one with you:":
 
 `/roadwork-destination <new-slug> pre-mapped <description>`
 
@@ -716,7 +716,7 @@ O<next>
 
 A scope call prints the same offer, after the guidebook offers, where §4c's step 11 says.
 
-Then, at a making, one line with one box, the next id: the atlas is pending, and only the Operator's status call activates it — "The atlas `<atlas-slug>` is pending; nothing is filed or built under it until it is active. Typing this shows the atlas's checklist, then activates it on your word:":
+Then, at a making, one offer — its sentence, its invocation line and its box, the next id: the atlas is pending, and only the Operator's status call activates it — "The atlas `<atlas-slug>` is pending; nothing is filed or built under it until it is active. Typing this shows the atlas's checklist, then activates it on your word:":
 
 `/roadwork-atlas <atlas-slug> status active`
 
@@ -724,7 +724,7 @@ Then, at a making, one line with one box, the next id: the atlas is pending, and
 O<next>
 ```
 
-Then, where the roadwork folder holds no charter — no `charter.md` at its root — one line with one box, the next id: nothing waits on a charter, and the offer runs nothing — "The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:":
+Then, where the roadwork folder holds no charter — no `charter.md` at its root — one offer — its sentence, its invocation line and its box, the next id: nothing waits on a charter, and the offer runs nothing — "The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:":
 
 `/roadwork-charter folder`
 
