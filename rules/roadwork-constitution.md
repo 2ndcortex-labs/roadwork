@@ -943,7 +943,7 @@ paths:
   - The documents asked for are then printed whole and verbatim, once, in `file` mode too.
   - The request holds for those documents alone; the next hand-back names paths again.
 - **Which documents:**
-  - Every document a skill writes and hands back, whether or not a word is asked on it.
+  - Every document a skill's reply step shows before the offers, whether or not a word is asked on it.
   - Among them: an intent, a spec and plan, a destination, a map, a guidebook, a charter, an atlas's record.
   - Among them too: the insights, a demo saved to a file, and a document a build rewrote.
   - A hand-back's own text is no document: its summary, findings, lists and refusal lines.
