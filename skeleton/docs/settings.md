@@ -250,6 +250,23 @@ These settings tie each rating level to a model, so a hand-back can say which mo
   - Any other form, or a skill rated twice, is refused, and nothing is written.
 - **Example:** `roadwork-ingest=routine`
 
+## How written documents are shown
+
+This setting says where you read a document a skill has saved: in its file, or printed in the reply.
+
+- A document not yet saved, such as a draft awaiting your confirm, is printed in the reply either way.
+- To have one saved document printed once, ask in words such as "print it in chat".
+
+### `review-mode`
+
+- **What it is for:** how a hand-back shows a document a skill has already saved.
+- **When set:** `file` names each saved document by its path, with one line on what it holds.
+  - `chat` prints each saved document whole in the reply.
+- **When empty:** it reads as `file`.
+- **How to set it:** `/roadwork-config review-mode <value>`, the value `file` or `chat`.
+  - Any other value is refused, and nothing is written.
+- **Example:** `chat`
+
 ## Where the roadwork folder sits
 
 This setting tells the skills where your project's root is, seen from the roadwork folder.
