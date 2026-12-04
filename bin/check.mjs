@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // check — the Roadwork repository's own checks, the ones CI runs. Node only, no dependencies.
-// Usage: node bin/check.mjs [anchors | skills | terms | selftests | words | agents | settings | all]   (default: all)
+// Usage: node bin/check.mjs [anchors | skills | terms | selftests | words | agents | settings | ratings | all]   (default: all)
 // Prints "OK <mode>" for each passing mode and one "FAIL <mode> <what>" line per failure; exit 0 only when all pass,
 // 1 when any fails, 2 on a usage error. Reads the Roadwork repository's files wherever it is run from; writes only into folders it
 // makes under the system's temporary folder (the self-tests' working folder and the compiled Python files; the settings mode's file holding {}), never
@@ -197,7 +197,31 @@ function settings(fail) {
   }
 }
 
-const MODES = { anchors, skills, terms, selftests, words, agents, settings };
+// (8) ratings — the table under "#### The model cue" in the constitution, rows "| `<skill>` | <level> |" up to the next
+// heading, rates every skill folder under skills/ (unlazy left out) exactly once, each level one of heavy, some, routine,
+// and names no skill folder that does not exist.
+const LEVELS = ['heavy', 'some', 'routine'];
+function ratings(fail) {
+  const c = read(CONSTITUTION);
+  if (c === null) { fail('rules/roadwork-constitution.md missing'); return; }
+  const L = c.split('\n');
+  const pi = L.findIndex((l) => /^#### The model cue\s*$/.test(l));
+  if (pi < 0) { fail('the constitution has no "#### The model cue" part'); return; }
+  const next = L.findIndex((l, k) => k > pi && /^#/.test(l));
+  const rows = L.slice(pi + 1, next < 0 ? L.length : next).map((l) => l.match(/^\|\s*`([^`]+)`\s*\|\s*([^|]*?)\s*\|\s*$/)).filter(Boolean);
+  if (!rows.length) { fail('the part "The model cue" has no ratings table of "| `<skill>` | <level> |" rows'); return; }
+  const folders = subdirs(at('skills')).filter((n) => n !== 'unlazy');
+  const seen = new Map();
+  for (const [, skill, level] of rows) {
+    seen.set(skill, (seen.get(skill) || 0) + 1);
+    if (!LEVELS.includes(level)) fail(`the rating of ${skill} is "${level}", none of ${LEVELS.join(', ')}`);
+    if (!folders.includes(skill)) fail(`the ratings table names ${skill}, which has no folder under skills/`);
+  }
+  for (const [skill, n] of seen) if (n > 1) fail(`the ratings table rates ${skill} ${n} times, more than once`);
+  for (const f of folders) if (!seen.has(f)) fail(`the skill ${f} has no row in the ratings table`);
+}
+
+const MODES = { anchors, skills, terms, selftests, words, agents, settings, ratings };
 const arg = process.argv.slice(2);
 if (arg.includes('--help') || arg.includes('-h')) {
   process.stdout.write(`Usage: node bin/check.mjs [${Object.keys(MODES).join(' | ')} | all]   (default: all)\n`);
