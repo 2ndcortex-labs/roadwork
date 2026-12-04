@@ -331,7 +331,7 @@ paths:
   - A refusal by status:
     - A refusal by status writes nothing and names the atlas, its status and the call that would change it.
     - Its first line: `Refused: the atlas <atlas-slug> is <status>; <what is not started>.`, the clause each refusing skill's own.
-    - Then the sentence `Typing this shows the atlas's checklist, then activates it on your word:` and the box `/roadwork-atlas <atlas-slug> status active`.
+    - Then the sentence `Typing this shows the atlas's checklist, then activates it on your word:` and the offer `/roadwork-atlas <atlas-slug> status active`, on its invocation line, its id in its box.
   
 - **Charters.**
   - A charter is the terms work is held to, at two levels: the roadwork folder's and an atlas's.
@@ -414,7 +414,7 @@ paths:
     - Each reading of the folder's charter is recorded where the reader records an atlas's; an atlas with none is recorded as "none".
     - Where the folder holds no charter, the reader records none in one line, in its form below.
     - Where the folder holds none, the reader's hand-back offers the charter skill once, after its own next-step offer.
-    - The offer: the sentence `The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:` and the box `/roadwork-charter folder`.
+    - The offer: the sentence `The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:` and the offer `/roadwork-charter folder`, on its invocation line, its id in its box.
     - Over a missing charter, nothing is asked or refused.
     - A record with no folder part stays in form until the skill that owns it writes it whole again — the atlas skill's next derivation, the destination skill's update, the spec skill's reconsideration — which then writes the part; no skill rewrites a record for the folder part alone.
   - The records' forms:
@@ -453,7 +453,7 @@ paths:
     - Where a pointer exists, a thing still pointing at the destination, the line `Still pointing at it: <pointers>.` follows it, in the same message, before the offer.
     - A pointer is one of three kinds, read live: an open idea whose last Destination line names the destination, as the idea `spark/<item-name>`; the destination's map, as its map `maps/<destination-slug>.md`; a guidebook whose header says it was written for the destination, `archive/` and `outgoing/` left out, as the guidebook `<guidebook-slug>`.
     - The pointers are joined with `, `: ideas, then the map, then guidebooks, each kind by slug.
-    - Then the offer, each box under its own sentence and id: for one not navigated, the navigation first, `/roadwork-nav-to-destination <destination-slug>`, under the destination skill's own sentence; then `Typing this archives <destination-slug> (to move its intent, requirements document and source to the archive):` and its box, `/roadwork-destination <destination-slug> archive`, alone.
+    - Then the offer, each under its own sentence and id: for one not navigated, the navigation first, `/roadwork-nav-to-destination <destination-slug>`, under the destination skill's own sentence; then `Typing this archives <destination-slug> (to move its intent, requirements document and source to the archive):` and its offer, `/roadwork-destination <destination-slug> archive`, alone; in the offer form, the inventory page in its own boxes.
     - The offer is printed where pointers exist too; no pointer refuses the archive.
     - Roadwork runs neither offer itself, and no step is refused or blocked because a destination is done and unarchived.
     - No word keeps a done destination open; none is asked or recorded.
@@ -661,13 +661,13 @@ paths:
   - An accepted spec is not a go: only `/roadwork-make` or the Operator's word is.
   - **Every skill in the chain ends by offering the next logical skill and item**: the next step for this item, or, after archiving, the next item from `ordering.md`.
   - It is an offer in one line, never an invocation.
-  - It is printed as the invocation itself, in its own fenced code block (three backticks, no language tag), so the Operator may copy and run it.
-  - Every offered block is preceded by one plain sentence naming the item, what is waiting on it, and what typing the block does.
+  - It is printed as the invocation itself, on a line of its own, and its id alone in a fenced code block under it (three backticks, no language tag), so the Operator may copy the id and send it.
+  - Every offer is preceded by one plain sentence naming the item, what is waiting on it, and what typing the offer does.
   - The state is folded into the sentence, never a heading.
   - One sentence for a batch, every item named.
   - Related offers combine into one invocation with the separator ` && `; the skill still never invokes it.
   - The interrupting skills — `/roadwork-ingest`, `/roadwork-spark`, `/roadwork-verify-and-archive`, `/roadwork-specplan` — also end with the **back offers**, as do `/roadwork-atlas`, `/roadwork-destination`, `/roadwork-map`, `/roadwork-guidebook`, `/roadwork-charter`, `/roadwork-tasksplit`, `/roadwork-audit` and `/roadwork-intent-insights`.
-  - The back offers: up to five open lifecycle steps in flight, most recent first, read from the road plans at that moment, never from memory.
+  - The back offers: up to four open lifecycle steps in flight, most recent first, read from the road plans at that moment, never from memory.
   - A spark's exit is conversion only, on the Operator's word.
 
 - **Steps and tools.**
@@ -730,7 +730,7 @@ paths:
   3. One **batch offer**, or the sentence that none applies.
 - Every offer is printed in a code box.
 - Every offer carries an id.
-- An id typed alone is the Operator's word for its whole box.
+- An id typed alone is the Operator's word for its whole offer.
 
 #### Form of an invocation
 - Order: skill first, then its input, then the words, if any.
@@ -745,7 +745,7 @@ paths:
   - `/roadwork-verify-and-archive todo/x archive, shipped given G10 accepted` — both
 - Several words of one kind: joined with ` and `.
   - `/roadwork-make todo/x given G7 accepted and spec accepted`
-- A hand-back waiting on more than one word prints its first box answering all of it — the invocation, every word, those of one kind joined with ` and `, the prior words after one `given` — then its twin ending `except:`, the Operator listing after the colon what they answer differently, then one box per word. The set of boxes is the skill's, printed every time.
+- A hand-back waiting on more than one word prints its first offer answering all of it — the invocation, every word, those of one kind joined with ` and `, the prior words after one `given` — then its twin ending `except:`, the Operator listing after the colon what they answer differently, then one offer per word. The set of offers is the skill's, printed every time.
 - The skill reads every word from its own invocation.
 - A prior word the skill records where it belongs — the spec, the ledger, the intent, the run's section — dated, as the Operator's, before it acts, exactly as the step that asked for it would have; an own word as its own text says.
 - A directive phrase that is not a skill keeps its own wording; a prior word rides it the same way, after ` given `.
@@ -755,7 +755,7 @@ paths:
 - Order: the order they run, left to right.
 - Each unit is one invocation in the form the part "Form of an invocation" states.
   `/roadwork-make todo/a given spec accepted && /roadwork-verify-and-archive todo/b archive, shipped && /roadwork-specplan feature/c`
-- One box.
+- One offer.
 - A unit's words bind to its own unit only.
 - The chain is the session agent's sequence; each unit is one skill call.
 - A skill that refuses batches still sees one reference.
@@ -764,10 +764,12 @@ paths:
 
 #### The code box
 - Every offer — next step, back, batch — is printed in its own fenced code box.
-- The box: a line of three backticks, no language tag; the offer's text alone; a line of three backticks.
+- The box: a line of three backticks, no language tag; the offer's id alone; a line of three backticks.
+- The offer's text stands on the invocation line: a line of its own between the sentence and the box, a blank line above it and below it, the text alone, as inline code.
+- An offer the Operator must complete, its text ending with a colon or holding a blank only the Operator can fill, keeps its text in its box and has no invocation line.
 - Nothing else in the box.
 - One offer per box.
-- No offer is ever printed inline, indented or in prose.
+- No offer's text is printed indented or in prose; the invocation line is its one place outside a box.
 - Where the host has a question tool, the offers may be put as one list of choices instead: the next step first, then the rest in their order; each choice the invocation itself, its sentence as the description; "none of these" and the free-text choice always present.
 - A ticked choice is the Operator's word for that offer, run in the same turn; several ticks of a batch-accepting skill run as one batch; a batch-refusing skill takes one tick per turn; anything typed in the free-text choice is a message. The fact suffix follows the list as text.
 
@@ -794,15 +796,15 @@ paths:
 - **Count:** following the next offer, at most 4 back offers, plus the batch offer.
 
 #### The batch offer
-- **What it is:** one box joining, in run order, every offer above that can run through to its end without the Operator mid-run.
+- **What it is:** one offer joining, in run order, every offer above that can run through to its end without the Operator mid-run.
 - **A unit qualifies when all three hold:**
-  - it waits on no word, or its word is in the box;
+  - it waits on no word, or its word is in the offer;
   - its item is not blocked at the moment the unit would run: `blocked-by` empty or naming only built items, `external` empty, no open cohort holding it;
   - its skill would not refuse it at §0 for any other reason the agent can read now (a placeholder spec, `in-process` already set).
 - **Blocking across units:**
-  - A unit that clears another unit's block (a verify-and-archive of its blocker, a make that builds it) runs before the unit it unblocks; the box is ordered so.
-  - A unit still blocked after every unit before it has run is left out of the box and stays as its own offer above.
-  - A unit whose item would be blocked by a unit in the same box that has not yet run is placed after it, never before.
+  - A unit that clears another unit's block (a verify-and-archive of its blocker, a make that builds it) runs before the unit it unblocks; the offer is ordered so.
+  - A unit still blocked after every unit before it has run is left out of the offer and stays as its own offer above.
+  - A unit whose item would be blocked by a unit in the same offer that has not yet run is placed after it, never before.
 - **Stopping:** a unit that stops for the Operator's word, or that a skill refuses when run, ends the chain there; the units after it are re-offered in that hand-back, nothing skipped silently.
 - **Omitted** when fewer than two units qualify, with one sentence:
   - "No batch offer: every offer above waits on a word of its own."
@@ -814,11 +816,12 @@ paths:
 - `O1`, `O2`, … in printing order.
 - One sequence per hand-back.
 - Bold, at the start of the sentence before the box.
+- The box holds the id, so the host's copy control gives the id alone; an offer to complete keeps its text.
 - The Operator may type the id alone.
-  - The agent reads it as the whole box, word and invocation together.
+  - The agent reads it as the whole offer, word and invocation together, as its invocation line prints it.
   - The agent names the offer in full before acting.
-  - The agent records "typed as O<n>" with the verbatim box.
-- An id with text after it: that box with the text as completion.
+  - The agent records "typed as O<n>" with the offer's text verbatim.
+- An id with text after it: that offer with the text as completion, after its colon or in place of its blanks, in order.
 - Refused, with the offers re-listed:
   - an id matching no offer of the last hand-back
   - two ids in one message
@@ -826,7 +829,7 @@ paths:
 
 #### The sentence before each box
 - One sentence: the id in bold; "typing this …"; the parenthetical "(to …)" saying what will happen and or exist afterwards.
-- Then the box.
+- Then the invocation line, then the box.
 - A word-bearing offer: its restatement bullet directly above its sentence.
 - The restatement: one bullet per concern, gate, finding or section the word answers, the question in plain words, the options with the recommended one first and its reason, two sentences at most; a gate's bullet says what is approved and where it was shown; a courtesy copy that replaces nothing printed above it; offered as choices to tick, the restatement is each choice's description.
 
@@ -835,18 +838,18 @@ paths:
 - Never after `/roadwork-help`.
 
 #### Step by step
-1. Write the next-step offer the skill's text mandates, in its box. Id O1.
+1. Write the next-step offer the skill's text mandates, on its invocation line; its box holds its id, O1.
 2. Read `working.md` and every open item's four files and `GATES.md`; classify each into one of the six states or none.
 3. Drop the instant item and O1's item.
 4. Split: the instant item's destination first, the rest after; within each, `ordering.md` position; sparks last.
-5. Take the first four. Write each as `/<skill> <ref> [<own word>] [given <prior word>]` in its box with its sentence; ids O2 onward.
-6. Test every offer above against the part "The batch offer"; order the qualifying units so each unblocker runs before what it unblocks. Two or more: one box joined with ` && `, the last id. Fewer: the "No batch offer" sentence.
+5. Take the first four. Write each as `/<skill> <ref> [<own word>] [given <prior word>]` on its invocation line, its sentence above and its box below; ids O2 onward.
+6. Test every offer above against the part "The batch offer"; order the qualifying units so each unblocker runs before what it unblocks. Two or more: one offer joined with ` && `, the last id. Fewer: the "No batch offer" sentence.
 7. Fact suffix if the minute is a multiple of six.
-8. On the Operator's reply: an id → the full box; run; record "typed as O<n>".     
+8. On the Operator's reply: an id → the full offer; run; record "typed as O<n>".     
 
 #### The document before the offers
 - A document a skill writes and then asks the Operator's word on — an intent, a spec and plan, a destination, a map, a guidebook, a demo a review gate names — is printed whole and verbatim in the reply, after the hand-back's summary and before the offers, regardless of length, never folded or cut.
-- A document not yet shown is printed before its word is offered, never folded into an offer's box, the restatement bullet (the part "The sentence before each box") between them.
+- A document not yet shown is printed before its word is offered, never folded into an offer, the restatement bullet (the part "The sentence before each box") between them.
 
 ### Output style — every reply and every document a skill composes
 
@@ -957,11 +960,11 @@ To archive the item:
 | a building helper | builder | A helper that builds one deliverable inside its allowed files under the item's gates and reports every write. Runs on the family `subagent-builder` names. |
 | a checking helper | reviewer | A helper that checks a finished change against its brief and returns findings with evidence; it changes nothing. Runs on the family `subagent-reviewer` names. |
 | the helper's model | model family | The vendor's line a helper runs on — sonnet, opus, haiku, or another vendor's — never a release number; the newest release is assumed. Set per helper type with the config skill. |
-| the way-back offers | Back offers | After an interruption, up to five open steps offered, most recent first. |
+| the way-back offers | Back offers | After an interruption, up to four open steps offered, most recent first. |
 | the item's folder name | Item name | The kebab-case name chosen when the item is filed, in your words, never reused. |
 | several at once | Batch invocation | Several references on one line joined with ` && `, run as one command where the skill allows it. Nothing to do with a shipment (Batch): this batch is of references. |
 | a list-only call | Bare call | A skill typed with nothing after it lists instead of acting and writes nothing; the help skill prints its overview, the config skill asks its empty keys. |
-| how offers look | Offer form | Anything you are invited to type is printed in its own code box with one sentence saying what typing it does, or offered as a choice to tick; a document you are asked to accept is printed whole before its offer; a word of the step before rides the invocation after `given`. |
+| how offers look | Offer form | Anything you are invited to type is printed on a line of its own, with one sentence saying what typing it does and its number alone in a code box under it, or offered as a choice to tick; an offer you must complete keeps its text in the box; a document you are asked to accept is printed whole before its offer; a word of the step before rides the invocation after `given`. |
 | the fact at the end | Fact suffix | Now and then a hand-back ends with one fact about the system and a box holding the command that explains it. |
 | a list into todos | Tasksplit | Any document or list turned into a dated group of todos, one per unit, the source's words kept. |
 | your notes, word for word | Notes verbatim | Your words quoted exactly under a dated heading, never paraphrased; the agent's reading is marked as its own. |
@@ -1018,9 +1021,9 @@ To archive the item:
 - **Rubric** — the five pass/fail criteria a subgroup must meet to be a cohort: no dependency edge, disjoint ownership, accepted spec and plan with gates, no external and not in process, self-contained builds.
 - **Reconsideration** — `/roadwork-specplan`'s second mode: on an item whose accepted spec and plan already exist, re-read them against everything dated since; a dated `Reconsidered` changelog, proven gates carried, the previous go ended, the spec proposed again.
 - **Verification round** — `/roadwork-specplan`'s fresh-eyes check: eight predefined questions on the spec, seven on the plan, one fresh reader each — run as one workflow where the host runs workflows, each a reader on the model family the setting `subagent-reader` names at the effort the session agent judges for the documents, findings in one bounded shape (file, line, one sentence, an empty disposition slot; at most eight; "clean" as none), sub-agents the fallback — findings incorporated or rejected with a reason and recorded in the document by the session agent; one round per document.
-- **Back offers** — the second offer line of the four interrupting skills: up to five open lifecycle steps in flight, most recent first, read from the roadwork register; offers, never runs; each preceded by one sentence saying what typing it does.
+- **Back offers** — the second offer line of the four interrupting skills: up to four open lifecycle steps in flight, most recent first, read from the roadwork register; offers, never runs; each preceded by one sentence saying what typing it does.
 - **Item name** — the kebab-case folder name of an item, chosen at ingest in the Operator's words, the last part of its reference (`todo/<item-name>`, `main/<kind>/<item-name>`); never reused; never a skill name. "Slug" is a generic word, not the register's term; the register names its slugs by their bearer — `<destination-slug>`, `<map-slug>`, `<guidebook-slug>`, `<atlas-slug>`.
-- **Batch invocation** — one skill, many references on one line, separated by ` && `; accepted by `/roadwork-verify-and-archive` and `/roadwork-make`, and by `/roadwork-ingest` for a spark batch only (sparks of one home, converting into one item — the bare `/roadwork-spark` lists them grouped), refused by the rest with a reason; offers are printed as invocations in code blocks, related ones combined.
+- **Batch invocation** — one skill, many references on one line, separated by ` && `; accepted by `/roadwork-verify-and-archive` and `/roadwork-make`, and by `/roadwork-ingest` for a spark batch only (sparks of one home, converting into one item — the bare `/roadwork-spark` lists them grouped), refused by the rest with a reason; offers are printed in the offer form, related ones combined.
 - **Bare call** — a skill invoked with no argument lists instead of acting — `/roadwork-spark` the open sparks grouped for conversion, `/roadwork-destination` the destinations with their state — navigated, built or not navigated — and the telling under each done one, `/roadwork-make` the make-eligible items with their goes and the ineligible with their reasons; a bare call writes nothing.
 - **Sub-agent types** — the six helpers a skill may dispatch, defined in the bullet "Sub-agents and their models": **reader** (a document against one question), **finder** (one fact from the project), **explorer** (where a thing lives), **researcher** (outside sources), **builder** (a deliverable under a ledger), **reviewer** (a change against its brief); each runs on the model family its `subagent-<type>` setting names, the type chosen by the session agent at invocation unless a skill's step names it, the effort the session agent's judgement, the return evidence the session agent accepts or rejects.
 - **Model family** — a vendor's line of models named without a release — `haiku`, `sonnet`, `opus`, `fable`, or another vendor's; the value of a `subagent-<type>` setting; the newest release the host offers is assumed at dispatch.

@@ -60,11 +60,13 @@ each of its members count one each), then the eligible items in
 `ordering.md`'s order and groups (the order carries the levels and the priorities; nothing is re-sorted here), a group's members indented under its
 line: one bullet each with a short description in the session agent's
 words, never the notes re-quoted, the line ending with ` · <n> by command`, from `node <spec skill>/scripts/observed-by.mjs count --item-dir <item folder>` — the count of its externality entries whose observed-by part is a command; the bare call runs no test. Below each, one sentence — "Typing this
-puts `<ref>` in process and builds it under its gates:" — and the go in
-its own fenced code block (offer form):
+puts `<ref>` in process and builds it under its gates:" — and the go on
+its invocation line, its id alone in its box (offer form):
+
+`/roadwork-make <ref>`
 
 ```
-/roadwork-make <ref>
+O<n>
 ```
 
 Each eligible item is its own go, never combined.
@@ -119,8 +121,10 @@ Refuse, naming the reason, and stop when:
 
   **O1** — Typing this shows the atlas's checklist, then activates it on your word:
 
+  `/roadwork-atlas <atlas-slug> status active`
+
   ```
-  /roadwork-atlas <atlas-slug> status active
+  O1
   ```
 - `blocked-by` names a **cohortmeister** (`feature/cm-…`) — the item is a
   cohort member: refuse and offer `/roadwork-make <CM>`; proceed alone
@@ -214,7 +218,7 @@ set), the build is orchestrated, not solo:
 ## 4. Hand back
 
 - **ALL MET:** say so with the measured count, name where the work
-  went, and end with the offer — `/roadwork-verify-and-archive <ref>` — one invocation in its own code block, preceded by its sentence (offer form), never
+  went, and end with the offer — `/roadwork-verify-and-archive <ref>` — one offer — its sentence, its invocation line and its box (offer form), never
   invoked.
 - **Anything else** (unmet, abandoned, awaiting an owner decision): a
   handoff — the unmet and abandoned ids, what each needs, and who decides. Where the run stopped outside the build (§3), the handoff names the stop in one line in the plain word — "a build stopped from outside: G<n>, <what it waits on>" — and says the `gated` key was written. Where a review gate names a demo, the demo is printed whole and verbatim, before the offer. For a documentary item whose product existed before the build (a rewrite), the review gate's hand-back prints the whole document first, the diff after, then "Claims kept unchanged" — the document's lines the diff did not touch, as a list — then "Proposed additions": where the builder found the referent carries something the document does not name, one line each, for the Operator's word, each taken or struck. Every review-gate hand-back repeats the spec's `## Frozen parts` list verbatim under the words "Left unexamined".

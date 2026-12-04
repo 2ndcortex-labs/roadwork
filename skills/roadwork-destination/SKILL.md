@@ -125,7 +125,7 @@ A batch (`ref && ref`) is refused here: one destination at a time.
    ```
 5. The job's atlas is the `atlas` key of the version's `prd.md`; its status is read as at the **Atlas** answer (§3).
    - Under a suspended atlas a job is refused like any destination.
-   - The refusal is the suspended-atlas line below, the job's slug in it, with its **O1** box.
+   - The refusal is the suspended-atlas line below, the job's slug in it, with its **O1** offer.
    - Under a pending or an active atlas, or under none, the interview of §3 goes on.
 
 **The two calls on an ordinary destination.** A requirements file without
@@ -155,8 +155,10 @@ Refused: the atlas <atlas-slug> is suspended; the destination <destination-slug>
 
 **O1** — Typing this shows the atlas's checklist, then activates it on your word:
 
+`/roadwork-atlas <atlas-slug> status active`
+
 ```
-/roadwork-atlas <atlas-slug> status active
+O1
 ```
 
 Under a pending or an active atlas, or under no atlas, the update proceeds;
@@ -186,19 +188,23 @@ reply (offer form):
 
 1. The telling's line, one plain line: `<destination-slug> is built: every work item of it is archived.` for a built one; `<destination-slug> has no work items: it was never navigated.` for one not navigated.
 2. Directly under it, only where a pointer exists (§9's three kinds, read live): `Still pointing at it: <pointers>.`
-3. For one not navigated, the navigation first: "Typing this turns `<destination-slug>` into a group of items with its sanity todo:", and its box:
+3. For one not navigated, the navigation first: "Typing this turns `<destination-slug>` into a group of items with its sanity todo:", its invocation line and its box:
+
+   `/roadwork-nav-to-destination <destination-slug>`
 
    ```
-   /roadwork-nav-to-destination <destination-slug>
+   O<n>
    ```
-4. Then `Typing this archives <destination-slug> (to move its intent, requirements document and source to the archive):` and its box:
+4. Then `Typing this archives <destination-slug> (to move its intent, requirements document and source to the archive):`, its invocation line and its box:
+
+   `/roadwork-destination <destination-slug> archive`
 
    ```
-   /roadwork-destination <destination-slug> archive
+   O<n>
    ```
 
 A destination not navigated that holds an open work item is not done: it
-keeps the lone navigation offer, the sentence and box of step 3, and no
+keeps the lone navigation offer, the sentence, invocation line and box of step 3, and no
 telling. A navigated destination is offered nothing here. A second bare call
 prints the same tellings; the list writes nothing and runs neither offer.
 
@@ -277,8 +283,10 @@ nodes for a destination, in that order:
 
   **O1** — Typing this shows the atlas's checklist, then activates it on your word:
 
+  `/roadwork-atlas <atlas-slug> status active`
+
   ```
-  /roadwork-atlas <atlas-slug> status active
+  O1
   ```
 
   Under a pending or an active atlas the interview goes on.
@@ -315,7 +323,7 @@ nodes for a destination, in that order:
 
 A requirement or a stack change that departs from a guidebook read is said in one line, with its reason, in the round where it arises. Drawing on a guidebook written for another atlas is no departure: no reason and no line is asked. A guidebook is enforced by nothing: no step blocks, refuses or warns because no guidebook exists or none is drawn on.
 
-Stop when the frontier is empty; say so and ask the Operator to confirm. Where the destination departs from the atlas's charter or the folder's, the confirm message says so in one line per departure, with its reason; nothing is refused for it, and no question is added for it. Offer `/roadwork-nav-to-destination <destination-slug> given confirm` in its own block and `confirm` in another; on the pair, write both files as on `confirm` alone, then run the navigation skill in the same turn. A pre-mapped destination is never navigated: its confirm message offers `confirm` alone, and carries no guidebook line. Any other confirm message also carries one line with one box, the line saying guidebooks for this destination may be made before it is navigated, once its files are written, and that nothing waits on it — "Guidebooks for this destination may be made before it is navigated; nothing waits on it. Typing this makes one with you:":
+Stop when the frontier is empty; say so and ask the Operator to confirm. Where the destination departs from the atlas's charter or the folder's, the confirm message says so in one line per departure, with its reason; nothing is refused for it, and no question is added for it. Offer `/roadwork-nav-to-destination <destination-slug> given confirm` in its own block and `confirm` in another; on the pair, write both files as on `confirm` alone, then run the navigation skill in the same turn. A pre-mapped destination is never navigated: its confirm message offers `confirm` alone, and carries no guidebook line. Any other confirm message also carries one offer — its sentence and its box holding its text, being one the Operator completes, the line saying guidebooks for this destination may be made before it is navigated, once its files are written, and that nothing waits on it — "Guidebooks for this destination may be made before it is navigated; nothing waits on it. Typing this makes one with you:":
 
 ```
 /roadwork-guidebook <guidebook-slug> <description>
@@ -554,18 +562,21 @@ pre-mapped form, and the atlas answer none takes §3's preference line.
 
 Save in the register. Reply with: the destination's
 path (and the source's, if any); its title and the count of requirements; the guidebooks drawn on and whether the recommendation was taken;
-the crossings found; then the destination printed whole and verbatim — the intent first, then the PRD — before the offers. End with the offers, each one invocation in its own code
-block, preceded by its sentence (offer form), never invoked. When the
+the crossings found; then the destination printed whole and verbatim — the intent first, then the PRD — before the offers. End with the offers, each one offer — its sentence, its invocation line and its box (offer form), never invoked. When the
 interview answered yes to **Map**, this one first, never made here — Typing this makes the map of this destination with you:
 
+`/roadwork-map <destination-slug>`
+
 ```
-/roadwork-map <destination-slug>
+O1
 ```
 
 Then, always, the navigation offer:
 
+`/roadwork-nav-to-destination <destination-slug>`
+
 ```
-/roadwork-nav-to-destination <destination-slug>
+O<n>
 ```
 
 A pre-mapped destination takes other offers in this place: never the
@@ -575,28 +586,32 @@ three exist — the intent, the requirements and the map — the approve call is
 offered: "Typing this shows the three with their dates and any mismatch seen,
 then approves them together on your word:":
 
+`/roadwork-destination <destination-slug> approve`
+
 ```
-/roadwork-destination <destination-slug> approve
+O<n>
 ```
 
 A job takes the navigation offer alone in this place: never the map offer, since none is made for a job, and no guidebook line.
 
-Then, except for a pre-mapped destination, which is never navigated, and a job, one line with one box: guidebooks for this destination may be made before it is navigated; nothing waits on it — "Guidebooks for this destination may be made before it is navigated; nothing waits on it. Typing this makes one with you:":
+Then, except for a pre-mapped destination, which is never navigated, and a job, one offer — its sentence and its box holding its text, being one the Operator completes: guidebooks for this destination may be made before it is navigated; nothing waits on it — "Guidebooks for this destination may be made before it is navigated; nothing waits on it. Typing this makes one with you:":
 
 ```
 /roadwork-guidebook <guidebook-slug> <description>
 ```
 
-Then, where the roadwork folder holds no charter — no `charter.md` at its root — one line with one box: nothing waits on a charter, and the offer runs nothing — "The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:":
+Then, where the roadwork folder holds no charter — no `charter.md` at its root — one offer — its sentence, its invocation line and its box: nothing waits on a charter, and the offer runs nothing — "The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:":
+
+`/roadwork-charter folder`
 
 ```
-/roadwork-charter folder
+O<n>
 ```
 
 Where the folder holds a charter, this offer is not printed. Over a missing charter nothing is asked or refused.
 
 Then the back offers as `/roadwork-ingest` §5b computes them — up to
-five, most recent first, as offers only. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
+four, most recent first, as offers only. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
 
 ## 7. Approve and withdraw — a pre-mapped destination
 
@@ -615,7 +630,7 @@ is refused as §1 says. A batch is refused, as §1 says.
 
 **The approve call**, `/roadwork-destination <destination-slug> approve`, in this order:
 
-1. The atlas's status, where the `atlas` key names an open atlas, read as the constitution's bullet "Atlases" says. Under a suspended atlas the call is refused with §1's refusal and its **O1** box, unchanged; nothing is written. Under a pending or an active atlas, or under none, go on.
+1. The atlas's status, where the `atlas` key names an open atlas, read as the constitution's bullet "Atlases" says. Under a suspended atlas the call is refused with §1's refusal and its **O1** offer, unchanged; nothing is written. Under a pending or an active atlas, or under none, go on.
 2. The three tested, in the order intent, requirements, map. One missing: the call is refused, nothing is written, and the reply names the first part missing:
 
    ```
@@ -689,7 +704,7 @@ fact suffix, as §6 says.
 
 `/roadwork-destination <atlas-slug> propose` proposes the destinations of one open atlas from its vision, intent and architecture, on the Operator's call alone. The proposing asks the Operator nothing and validates nothing; it reads the three documents as they stand. It writes no destination, no map and no work item: it writes the section of §8b into `atlases/<atlas-slug>/atlas.md`, and nothing else. The record's form is the atlas skill's (its section 4).
 
-**The atlas's status, first.** Before deriving, the atlas's status is read from its record as the constitution's bullet "Atlases" says (its part "How a status is read"): no status line reads active. Under a pending or an active atlas the proposing runs as written. Under a suspended atlas nothing is derived or written, no question is asked, and the reply is one refusal line, then one box:
+**The atlas's status, first.** Before deriving, the atlas's status is read from its record as the constitution's bullet "Atlases" says (its part "How a status is read"): no status line reads active. Under a pending or an active atlas the proposing runs as written. Under a suspended atlas nothing is derived or written, no question is asked, and the reply is one refusal line, then one offer:
 
 ```
 Refused: the atlas <atlas-slug> is suspended; its destinations are not proposed.
@@ -697,8 +712,10 @@ Refused: the atlas <atlas-slug> is suspended; its destinations are not proposed.
 
 **O1** — Typing this shows the atlas's checklist, then activates it on your word:
 
+`/roadwork-atlas <atlas-slug> status active`
+
 ```
-/roadwork-atlas <atlas-slug> status active
+O1
 ```
 
 ### 8a. Derive the suggested destinations
@@ -730,15 +747,17 @@ taken: `<destination-slug>`[ (archived)] — covers: <heading>, <heading>
 
 ### 8c. The hand-back
 
-The reply prints the section, whole and verbatim, as written. Then one offer per suggestion, in printing order: **O<n>** — typing this starts the destination interview from the suggestion (to make the destination `<slug>` under the atlas `<atlas-slug>`): and the block `/roadwork-destination <slug> <the paragraph>` on one line; a `no suggestion` section offers none.
+The reply prints the section, whole and verbatim, as written. Then one offer per suggestion, in printing order: **O<n>** — typing this starts the destination interview from the suggestion (to make the destination `<slug>` under the atlas `<atlas-slug>`): its invocation line `/roadwork-destination <slug> <the paragraph>` on one line, and its box holding its id; a `no suggestion` section offers none.
 
 Then the listing offer, the next id — "Typing this lists the destinations; updating one by its slug asks which atlas it serves:"
 
+`/roadwork-destination`
+
 ```
-/roadwork-destination
+O<next>
 ```
 
-Then, where the roadwork folder holds no charter, the charter offer, as §6 prints it. Then the back offers as `/roadwork-ingest` §5b computes them — up to five, most recent first, as offers only. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
+Then, where the roadwork folder holds no charter, the charter offer, as §6 prints it. Then the back offers as `/roadwork-ingest` §5b computes them — up to four, most recent first, as offers only. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
 
 ## 9. Archive — a destination with nothing left to do
 

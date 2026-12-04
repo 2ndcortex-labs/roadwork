@@ -54,11 +54,13 @@ spark — its reference and a short description in the session agent's words, ne
 the notes re-quoted; then one sentence, "Typing this converts these <n>
 sparks into one <kind> named `<item-name>`:" — "this spark" when the
 group is one — and the batched ingest
-invocation in its own fenced code block, the members
-joined with ` && `:
+invocation on its invocation line, the members
+joined with ` && `, its id alone in its box:
+
+`/roadwork-ingest spark/<a> && spark/<b>`
 
 ```
-/roadwork-ingest spark/<a> && spark/<b>
+O<n>
 ```
 
 A bare call writes nothing — no file, no group key, no line in any spark
@@ -149,7 +151,7 @@ or `working.md` line. The reply says the line written and ends as §5 ends.
 ## 5. Hand back
 
 Reply with the reference, the Related line, and whether a
-round was answered. End with the offer, one invocation in its own code block, preceded by its sentence (offer form), never invoked: `/roadwork-ingest
+round was answered. End with the offer, one offer — its sentence, its invocation line and its box (offer form), never invoked: `/roadwork-ingest
 spark/<item-name>` for when the idea becomes work.
 Then follow the back offer guidance in roadwork-constitution.md .
 

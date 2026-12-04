@@ -79,8 +79,10 @@ On the item named by `--item` (`--item <ref>`): a dated section `**Audit (<date>
 
 Print every reader's findings whole, the checker's set first for writing. Then one offer, in the offer form: an ingest of a todo that implements the findings, its notes prefilled —
 
+`/roadwork-ingest implement the audit findings recorded at <ref>`
+
 ```
-/roadwork-ingest implement the audit findings recorded at <ref>
+O1
 ```
 
 — where `<ref>` is the holder todo or the named item; when the findings sit on a named item, offer that item's next lifecycle step instead. Then the back offers as `/roadwork-ingest` §5b computes them, and the fact suffix, by the clock.

@@ -469,8 +469,7 @@ it — in the store, or in the other project's `guidebooks/` — is the
 Operator's act; this skill writes into neither. Until then, the bare call
 lists it with its state.
 
-End with the offers, each one invocation in its own code block, preceded
-by its sentence (offer form), never invoked. The map offer and the
+End with the offers, each one offer — its sentence, its invocation line and its box (offer form), never invoked. The map offer and the
 conversion offer are made only where a guidebook of the project, in
 `guidebooks/`, was made or updated in this run. After an outgoing file —
 `template: new`, a conversion, or kind `template` chosen in §3a — neither
@@ -483,23 +482,28 @@ where no map offer applies.
    **Map:** line and no map file — the highest `bucket-list-priority`,
    ties by `ordering.md` position, then slug —
 
+   `/roadwork-map <destination-slug>`
+
    ```
-   /roadwork-map <destination-slug>
+   O1
    ```
 
    — else no such offer.
 2. When a kind `destination` guidebook is confirmed — made or updated in
    `guidebooks/` — the offer to convert it to a template: one sentence in the
    offer form, "Typing this converts `<guidebook-slug>` into a template (to
-   have a general copy other projects can start from).", with its box:
+   have a general copy other projects can start from).", with its invocation
+   line and its box:
+
+   `/roadwork-guidebook convert <guidebook-slug> to template`
 
    ```
-   /roadwork-guidebook convert <guidebook-slug> to template
+   O<n>
    ```
 
    It converts nothing by itself; nothing waits on it.
 
-Then the back offers as `/roadwork-ingest` §5b computes them — up to five,
+Then the back offers as `/roadwork-ingest` §5b computes them — up to four,
 most recent first, as offers only. Then the fact suffix, by the clock (the
 glossary's **Fact suffix** entry). As a checkbox list where the host has a
 question tool, blocks otherwise (the terms table's **Offer form** row).

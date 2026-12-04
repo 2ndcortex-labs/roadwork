@@ -111,7 +111,7 @@ not hidden). The round closes with two blocks in this order — `archive, <dispo
 
 Read the register's `ordering.md` top to bottom — its blocks placed by `bucket-list-priority` and its items by `road-level` (the navigation's §5), so nothing is re-sorted here. Candidates are open items
 not in process whose `blocked-by` is empty or names only built items
-(all gates met) and whose `external` is empty. Offer, as one invocation in its own code block, preceded by its sentence (offer form):
+(all gates met) and whose `external` is empty. Offer, as one offer — its sentence, its invocation line and its box (offer form):
 
 1. the top-most candidate in the archived item's group(s), if any;
 2. else the top-most candidate overall;
@@ -123,17 +123,19 @@ with the skill that item is ready for (an item with a non-empty
 → `/roadwork-verify-and-archive <ref>` when its gates are met. Say why the top of the list
 was skipped when it was. Offer only — never invoke.
 
-**The telling.** Where a tested destination (§3) is now done, the hand-back prints the telling once per destination, as the constitution's Destinations bullet gives it: the line `<destination-slug> is built: every work item of it is archived.`; directly under it, only where a pointer exists, `Still pointing at it: <pointers>.`, the pointers read as `/roadwork-destination` §9 reads them; then `Typing this archives <destination-slug> (to move its intent, requirements document and source to the archive):`, opening with its id, and its box:
+**The telling.** Where a tested destination (§3) is now done, the hand-back prints the telling once per destination, as the constitution's Destinations bullet gives it: the line `<destination-slug> is built: every work item of it is archived.`; directly under it, only where a pointer exists, `Still pointing at it: <pointers>.`, the pointers read as `/roadwork-destination` §9 reads them; then `Typing this archives <destination-slug> (to move its intent, requirements document and source to the archive):`, opening with its id, then its invocation line and its box:
+
+`/roadwork-destination <destination-slug> archive`
 
 ```
-/roadwork-destination <destination-slug> archive
+O<n>
 ```
 
 The telling's offer follows the next-step offer and precedes the back offers, its id the next after the next-step offer's. It is an offer only: this skill never archives a destination, and nothing waits on the offer.
 
 **The waypoint's telling.** Where a tested waypoint (§3) is now reached, the hand-back prints, once per waypoint, the line `Waypoint reached: <name>, of <destination-slug>.`; directly under it, only where a work item of the waypoint was archived with a disposition other than `shipped`, the line `Not shipped under it: <reference> (<disposition>), …`, each such work item by its reference, plain, no backticks, with its disposition, joined with `, `; then the acceptance in one box, opening with its id: "Typing this records your acceptance of <name> (to add one dated line; nothing waits on it):" and the box `/roadwork-destination <destination-slug> waypoint <name> accepted:`, ending at the colon for the Operator to complete with their words, or the client's as relayed. The waypoint's telling follows the next-step offer and precedes the destination's telling, its ids in printing order. The Operator is told, not asked: no acceptance is waited on or reminded of, and a waypoint may be reached and never accepted.
 
-End with the back offers as `/roadwork-ingest` §5b computes them — up to five, most recent first, as offers only. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
+End with the back offers as `/roadwork-ingest` §5b computes them — up to four, most recent first, as offers only. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
 
 ## Never
 

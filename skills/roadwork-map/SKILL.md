@@ -76,8 +76,10 @@ Refused: the atlas <atlas-slug> is suspended; the map of <destination-slug> is n
 
 **O1** — Typing this shows the atlas's checklist, then activates it on your word:
 
+`/roadwork-atlas <atlas-slug> status active`
+
 ```
-/roadwork-atlas <atlas-slug> status active
+O1
 ```
 
 Under a pending or an active atlas, or under no atlas, the call proceeds.
@@ -229,13 +231,14 @@ it and moves with it to `archive/`.
 
 Save in the register. Reply with: the map's path
 (and the source's, if any); its title and the count of its Process steps;
-the crossings found; then the map printed whole and verbatim, before the offers. End with the offer, one invocation in its own code
-block, preceded by its sentence (offer form), never invoked: the top-most
+the crossings found; then the map printed whole and verbatim, before the offers. End with the offer, one offer — its sentence, its invocation line and its box (offer form), never invoked: the top-most
 open item, not in process, whose file names a destination the map's
 opening paragraph names —
 
+`/roadwork-intentify <ref>`
+
 ```
-/roadwork-intentify <ref>
+O1
 ```
 
 — else no offer. Where the map's destination is pre-mapped, the offer is
@@ -243,12 +246,14 @@ instead its approve call, once the three exist — the destination's intent,
 its requirements and this map — "Typing this shows the three with their
 dates and any mismatch seen, then approves them together on your word:":
 
+`/roadwork-destination <destination-slug> approve`
+
 ```
-/roadwork-destination <destination-slug> approve
+O1
 ```
 
 Then the back offers as `/roadwork-ingest` §5b computes
-them — up to five, most recent first, as offers only. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
+them — up to four, most recent first, as offers only. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
 
 ## Never
 
