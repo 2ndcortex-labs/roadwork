@@ -50,6 +50,7 @@ paths:
   - `config.json` at the register's root holds the instance's values the skills read by key; its schema is the config skill's (`/roadwork-config`).
   - Two keys of the schema place the register in its project: `project-root`, the project's root as a path relative to the register (default `..`); `standards-folders`, the project's standards folders, relative to the project's root (default empty, none); both set with `/roadwork-config`, or by hand.
   - One key names a store of guidebook templates: `guidebook-templates`, a folder's full path or a repository's address (default empty, none); the guidebook skill's two scripts read it and nothing else does, and nothing writes to the store: a template made in the project waits in `guidebooks/outgoing/` until the Operator places it there.
+  - Four keys serve the model cue (the section "Offers", its part "The model cue"): `model-heavy`, `model-some` and `model-routine`, the model family the Operator ties to each rating level (default empty, none tied); `task-ratings`, the project's re-ratings of tasks (default empty, none).
   - **Every roadwork skill must read `config.json` before it acts** — a mandate, not a convenience: the register's `roadwork/config.json`, read once per run through the config skill's script with no argument, `node <config skill>/scripts/config.mjs`, and its lines held in the working context for the run — every key of the schema with its value, a secret as "set, <n> characters" or "empty", never its value. A skill that has not read it does not act, as a skill without the constitution in context does not act: the constitution read and `config.json` read are the two preconditions of every run. The file is read by the script and by nothing else — never opened, parsed or printed directly.
   - A key the run needs that reads empty takes the default the schema names for it, or the run does without it; no setting is asked for while every key is optional, and a key that is not optional is asked of the Operator by the config skill's empty-keys prompt, never by the running skill.
   - `docs/settings.md`, shipped with the skeleton, explains every key of the schema for people: what it is for, when set, when empty, how to set it, an example; it is copied from Roadwork and never changed by the project.
@@ -731,6 +732,7 @@ paths:
 - Every offer is printed in a code box.
 - Every offer carries an id.
 - An id typed alone is the Operator's word for its whole offer.
+- Directly above the list, one line: the model cue (the part "The model cue").
 
 #### Form of an invocation
 - Order: skill first, then its input, then the words, if any.
@@ -837,8 +839,75 @@ paths:
 - By the clock, after the last offer.
 - Never after `/roadwork-help`.
 
+#### The model cue
+- **What it is:**
+  - One plain line in every final hand-back that ends with a next-step offer.
+  - It says which model the next step suits; only the Operator can switch the session agent's model.
+  - It covers the next-step offer alone, never a back offer or the batch offer.
+  - A message inside a run, a help answer and the inventory page carry none.
+  - It names no model but the setting's value and the host's name for the running one.
+  - It never says how to switch; the command is the host's.
+  - Nothing waits on it: no step is refused, delayed or asked about because of a cue.
+- **Where it stands:**
+  - Directly above the first offer: above its sentence, or above its restatement bullets where it has them.
+  - After any document printed before the offers.
+  - Where the offers are put as choices to tick: as text directly before the list.
+  - In no box, with no id; never part of an offer's sentence.
+- **The ratings:**
+  - Every task — a lifecycle step, a group's step, a tool — is rated by the judgement it asks.
+  - A task's length or size does not rate it.
+  - Three levels: `heavy`, `some`, `routine`.
+  - In doubt a rating leans up: a task holding a judgement call that cannot be undone cheaply is heavy.
+  - A task with no rating reads as heavy; a skill added to Roadwork is rated here when it is added.
+  - The starting ratings are the table below.
+- **The project's part:**
+  - Three settings tie a level to a model family: `model-heavy`, `model-some`, `model-routine`.
+  - Each is the Operator's; an empty one ties none.
+  - One setting re-rates tasks for the project: `task-ratings`, its entries `<skill>=<level>`.
+  - A task's rating is the project's re-rating where one is set, else its starting rating.
+  - An entry naming no skill re-rates nothing.
+- **The next step's task:**
+  - The skill the next-step offer invokes.
+  - A next-step offer joining several invocations: the highest rating among them.
+  - An offer that invokes no skill: the skill that acts on it; where none can be named, heavy.
+- **A raise:**
+  - The session agent may raise the rating for one work item whose step asks more judgement than its rating says.
+  - The raise holds for that work item alone; its reason stands in the cue, in one clause.
+  - It never lowers a rating, and no cue names a level below the task's rating.
+- **The forms:**
+  - `<level>` is the level's word, `<model>` the setting's value, `<own>` the running model's name as the host gives it.
+  - The suited model runs: `Model for the next step: <level> judgement, <model>; you are on <own>: stay.`
+  - Another model runs: `Model for the next step: <level> judgement, <model>; you are on <own>: a switch pays at a new session's start.`
+  - The host gives no name: `Model for the next step: <level> judgement, <model>.`
+  - No model is tied to the level: `Model for the next step: <level> judgement; no model is set for it.`
+  - After a raise, `<level> judgement` reads `<level> judgement (raised from <level>: <reason>)`.
+  - The suited model runs where the running model is of the tied family; the session agent reads which.
+
+| Skill | Rating |
+|---|---|
+| `roadwork-atlas` | heavy |
+| `roadwork-destination` | heavy |
+| `roadwork-nav-to-destination` | heavy |
+| `roadwork-navsanity` | heavy |
+| `roadwork-subagentifygroup` | heavy |
+| `roadwork-intentify` | heavy |
+| `roadwork-specplan` | heavy |
+| `roadwork-make` | heavy |
+| `roadwork-map` | heavy |
+| `roadwork-guidebook` | heavy |
+| `roadwork-charter` | heavy |
+| `roadwork-audit` | heavy |
+| `roadwork-ingest` | some |
+| `roadwork-tasksplit` | some |
+| `roadwork-verify-and-archive` | some |
+| `roadwork-spark` | some |
+| `roadwork-intent-insights` | some |
+| `roadwork-inventory` | routine |
+| `roadwork-help` | routine |
+| `roadwork-config` | routine |
+
 #### Step by step
-1. Write the next-step offer the skill's text mandates, on its invocation line; its box holds its id, O1.
+1. Write the next-step offer the skill's text mandates, on its invocation line; its box holds its id, O1. Above it, write the model cue (the part "The model cue").
 2. Read `working.md` and every open item's four files and `GATES.md`; classify each into one of the six states or none.
 3. Drop the instant item and O1's item.
 4. Split: the instant item's destination first, the rest after; within each, `ordering.md` position; sparks last.
@@ -966,6 +1035,7 @@ To archive the item:
 | a list-only call | Bare call | A skill typed with nothing after it lists instead of acting and writes nothing; the help skill prints its overview, the config skill lists every setting and asks only for an empty one that is not optional, today none. |
 | how offers look | Offer form | Anything you are invited to type is printed on a line of its own, with one sentence saying what typing it does and its number alone in a code box under it, or offered as a choice to tick; an offer you must complete keeps its text in the box; a document you are asked to accept is printed whole before its offer; a word of the step before rides the invocation after `given`. |
 | the fact at the end | Fact suffix | Now and then a hand-back ends with one fact about the system and a box holding the command that explains it. |
+| the model cue | Model cue | One line above the first offer of a hand-back saying which model the next step suits: the task's rating — heavy, some or routine, by the judgement it asks — and the model you tied to that level, or that none is set; it says "stay" where that model already runs. Only you switch models, and nothing waits on the cue. |
 | a list into todos | Tasksplit | Any document or list turned into a dated group of todos, one per unit, the source's words kept. |
 | your notes, word for word | Notes verbatim | Your words quoted exactly under a dated heading, never paraphrased; the agent's reading is marked as its own. |
 | an item already filed | Duplicate | An open item that already carries the ask; judged, never matched by string. |
@@ -1028,5 +1098,6 @@ To archive the item:
 - **Sub-agent types** — the six helpers a skill may dispatch, defined in the bullet "Sub-agents and their models": **reader** (a document against one question), **finder** (one fact from the project), **explorer** (where a thing lives), **researcher** (outside sources), **builder** (a deliverable under a ledger), **reviewer** (a change against its brief); each runs on the model family its `subagent-<type>` setting names, the type chosen by the session agent at invocation unless a skill's step names it, the effort the session agent's judgement, the return evidence the session agent accepts or rejects.
 - **Model family** — a vendor's line of models named without a release — `haiku`, `sonnet`, `opus`, `fable`, or another vendor's; the value of a `subagent-<type>` setting; the newest release the host offers is assumed at dispatch.
 - **Fact suffix** — after the last offer of a lifecycle hand-back, when the machine's minute is a multiple of six: two blank lines, then the title line "A 2ndcortex/roadwork system detail you should know about:" plain, then one fact from `docs/facts.md`, picked by the seconds modulo the count of its numbered facts — never a heading, then "Typing this explains it:" and `/roadwork-help <term>` in its own code block; never after `/roadwork-help`; no state, no script.
+- **Model cue** — one plain line directly above the first offer of a final hand-back that ends with a next-step offer: the next step's task, its rating by the judgement it asks (`heavy`, `some`, `routine`; the starting ratings in the part "The model cue", a project's re-ratings in `task-ratings`), and the model family the settings `model-heavy`, `model-some` and `model-routine` tie to that level; "stay" where it already runs, the rating alone where none is tied; never in a box, never after `/roadwork-help` or the inventory page; nothing waits on it.
 - **Tasksplit** — `/roadwork-tasksplit <source>`: any document or list into a dated group of todos, one per unit the source delineates, the source's words verbatim and no reading added; no sanity todo, no cohort.
 - **Easteregg** — Always believe!
