@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // roadwork-config — reads and sets roadwork/config.json (the register's settings file).
-// Usage: node config.mjs [--config-file PATH] [set <key> <value> | set <list-key> [<path> …] | get <key> | unset <key> | set-from-env | set-from-file <key> <path> | empty]
+// Usage: node config.mjs [--config-file PATH] [set <key> <value> | set <list-key> [<path> … | <name>=<level> …] | get <key> | unset <key> | set-from-env | set-from-file <key> <path> | empty]
 // Secrets are never printed: only "set, <n> characters" or "empty". No network, no dependencies.
 import { existsSync, readFileSync, writeFileSync, chmodSync, statSync } from 'node:fs';
 import { join, dirname, resolve, relative, isAbsolute, sep } from 'node:path';
@@ -49,6 +49,18 @@ for (const [type, dflt, what] of [
   ['builder', 'opus', 'a deliverable built under a ledger (the make, a cohort member)'],
   ['reviewer', 'opus', 'a finished change checked against its brief'],
 ]) SCHEMA.push({ key: `subagent-${type}`, meaning: `the model family the ${type} sub-agent runs on — ${what} — read by every skill's sub-agent dispatch as the one place a project names a model family per sub-agent type, a family name the dispatching host resolves (Anthropic's or another vendor's, the newest release of that family the host offers assumed), optional, unset reading as ${dflt}, never asked for by the empty-keys prompt`, shape: 'a model family name the host resolves; one token, no spaces, no dashed or dotted version number', secret: false, valid: isFamily, optional: true });
+// The model cue's keys, optional, no default: the model family the Operator ties to each rating level, and the project's re-ratings of tasks.
+for (const level of ['heavy', 'some', 'routine']) SCHEMA.push({ key: `model-${level}`, meaning: `the model family the Operator ties to the rating level ${level}, read by the session agent for the model cue of the rule's section "Offers", so that a hand-back may say which model suits a next step rated ${level}, optional, empty tying no model to the level, never asked for by the empty-keys prompt`, shape: 'a model family name; one token, no spaces, no dashed or dotted version number', secret: false, valid: isFamily, optional: true });
+// A list key whose entries are not folders: each `<name>=<level>`; the name is never checked against the skills.
+const isRating = (e) => /^[a-z0-9-]+=(heavy|some|routine)$/.test(e);
+const ratingEntries = (key, entries) => {
+  for (const e of entries) if (!isRating(e)) fail(`${key} refused: ${e} is not <name>=<level>, the name lower-case letters, digits and hyphens, the level heavy, some or routine`);
+  const names = entries.map((e) => e.split('=')[0]);
+  const twice = names.find((n, i) => names.indexOf(n) !== i);
+  if (twice) fail(`${key} refused: ${twice} rated twice`);
+  return entries;
+};
+SCHEMA.push({ key: 'task-ratings', meaning: "the project's re-ratings of tasks, each entry `<skill>=<level>`, read by the session agent for the model cue of the rule's section \"Offers\", so that a task's rating for this project may differ from its starting rating, set with `/roadwork-config`, optional, empty re-rating nothing, never asked for by the empty-keys prompt", shape: 'a list of `<name>=<level>` entries, the name lower-case letters, digits and hyphens, the level `heavy`, `some` or `routine`', secret: false, list: true, optional: true, valid: (entries) => Array.isArray(entries) && entries.every(isRating), entries: ratingEntries });
 // A renamed key's old name, read through while the new key is empty and the old holds a value; never written, never deleted.
 const OLD_KEYS = { 'subagent-researcher': 'subagent-research' };
 const readThrough = (obj, key) => {
@@ -153,7 +165,8 @@ if (cmd === undefined) {
   process.stdout.write(out.join('\n') + '\n');
 } else if (cmd === 'set' && byKey.get(rest[0])?.list) {
   const [key, ...paths] = rest;
-  const entries = listEntries(key, paths, projectRoot(file), !!byKey.get(key).allowRoot);
+  const s = byKey.get(key);
+  const entries = s.entries ? s.entries(key, paths) : listEntries(key, paths, projectRoot(file), !!s.allowRoot);
   const obj = load(file);
   obj[key] = entries;
   save(file, obj);
