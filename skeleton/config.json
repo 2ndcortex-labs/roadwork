@@ -12,5 +12,9 @@
   "subagent-researcher": "",
   "subagent-builder": "",
   "subagent-reviewer": "",
+  "model-heavy": "",
+  "model-some": "",
+  "model-routine": "",
+  "task-ratings": [],
   "project-root": ""
 }

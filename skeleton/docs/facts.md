@@ -81,3 +81,4 @@ One fact per numbered line, in plain words, ending with the term `/roadwork-help
 78. A navigation is a route of waypoints, drawn from the destination's map, or a plain breakdown; you correct the route in its read-back, and change it later through the sanity check, on your word. — Waypoint
 79. A waypoint is reached when every work item under it is archived; the archive that reaches it tells you so and offers your acceptance, and nothing ever waits on a waypoint. — Waypoint
 80. Every offer has a number, and typing the number alone sends the whole offer. — Offer form
+81. A hand-back says which model the next step suits, by the judgement the step asks; you tie each level to a model in the settings, and only you switch. — Model cue

@@ -18,6 +18,7 @@ The settings matter only when your project needs what they serve:
   - A guidebook is a standardized knowledge base broad in application, one file in the roadwork folder.
 - **Helpers and their models:** when a helper should run on another model than its default.
   - A helper is an agent that the agent in your session sends for one task.
+- **The model cue:** when a hand-back should name the model that suits the next step.
 - **Where the roadwork folder sits:** when the roadwork folder is not directly under your project's root.
 
 ## How a setting is set
@@ -26,6 +27,7 @@ Type these lines in your session's conversation; the agent in your session runs 
 
 - To set one: `/roadwork-config <key> <value>`
 - To set a list of folders: `/roadwork-config standards-folders <path> [<path> …]`
+- To set the re-ratings of tasks: `/roadwork-config task-ratings <skill>=<level> [<skill>=<level> …]`
 - To list every setting with its value: `/roadwork-config`
 - To remove one, so it reads empty again: `/roadwork-config unset <key>`
 
@@ -33,7 +35,7 @@ To set a value without typing it in the conversation, run one of two lines in a 
 
 - Run them in the folder that holds the roadwork folder.
 - If `.claude/` sits in another folder, replace `.claude/skills/roadwork-config/scripts/config.mjs` with that script's full path.
-- `standards-folders` takes its folders only in the conversation, not by these two lines.
+- `standards-folders` takes its folders, and `task-ratings` its entries, only in the conversation, not by these two lines.
 
 The two lines:
 
@@ -203,6 +205,50 @@ These settings name the helper's model for each kind of helper, by family, such 
 - **When empty:** the checking helper runs on `opus`.
 - **How to set it:** `/roadwork-config subagent-reviewer <value>`, one word with no version number.
 - **Example:** `sonnet`
+
+## The model cue
+
+These settings tie each rating level to a model, so a hand-back can say which model suits the next step.
+
+- Every task is rated by the judgement it asks: `heavy`, `some` or `routine`.
+- The cue is one line above the first offer; it never switches anything, and only you switch models.
+
+### `model-heavy`
+
+- **What it is for:** the model family you tie to tasks rated `heavy`, those asking the most judgement.
+- **When set:** the cue names this family when the next step is rated `heavy`.
+  - It says "stay" where that family already runs; it never switches anything.
+- **When empty:** no model is tied to `heavy`; the cue gives the rating alone.
+- **How to set it:** `/roadwork-config model-heavy <value>`, one word with no version number.
+- **Example:** `alpha`
+
+### `model-some`
+
+- **What it is for:** the model family you tie to tasks rated `some`, those asking some judgement.
+- **When set:** the cue names this family when the next step is rated `some`.
+  - It says "stay" where that family already runs; it never switches anything.
+- **When empty:** no model is tied to `some`; the cue gives the rating alone.
+- **How to set it:** `/roadwork-config model-some <value>`, one word with no version number.
+- **Example:** `beta`
+
+### `model-routine`
+
+- **What it is for:** the model family you tie to tasks rated `routine`, those asking little judgement.
+- **When set:** the cue names this family when the next step is rated `routine`.
+  - It says "stay" where that family already runs; it never switches anything.
+- **When empty:** no model is tied to `routine`; the cue gives the rating alone.
+- **How to set it:** `/roadwork-config model-routine <value>`, one word with no version number.
+- **Example:** `gamma`
+
+### `task-ratings`
+
+- **What it is for:** your project's own ratings for tasks whose starting rating does not fit it.
+- **When set:** each entry rates one skill for your project, in place of its starting rating in the rule.
+  - An entry naming no skill rates nothing; the name is not checked.
+- **When empty:** every task keeps its starting rating.
+- **How to set it:** `/roadwork-config task-ratings <skill>=<level> [<skill>=<level> …]`, the level `heavy`, `some` or `routine`.
+  - Any other form, or a skill rated twice, is refused, and nothing is written.
+- **Example:** `roadwork-ingest=routine`
 
 ## Where the roadwork folder sits
 
