@@ -331,7 +331,7 @@ paths:
   - A refusal by status:
     - A refusal by status writes nothing and names the atlas, its status and the call that would change it.
     - Its first line: `Refused: the atlas <atlas-slug> is <status>; <what is not started>.`, the clause each refusing skill's own.
-    - Then the sentence `Typing this shows the atlas's checklist, then activates it on your word:` and the box `/roadwork-atlas <atlas-slug> status active`.
+    - Then the sentence `Typing this shows the atlas's checklist, then activates it on your word:` and the offer `/roadwork-atlas <atlas-slug> status active`, on its invocation line, its id in its box.
   
 - **Charters.**
   - A charter is the terms work is held to, at two levels: the roadwork folder's and an atlas's.
@@ -414,7 +414,7 @@ paths:
     - Each reading of the folder's charter is recorded where the reader records an atlas's; an atlas with none is recorded as "none".
     - Where the folder holds no charter, the reader records none in one line, in its form below.
     - Where the folder holds none, the reader's hand-back offers the charter skill once, after its own next-step offer.
-    - The offer: the sentence `The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:` and the box `/roadwork-charter folder`.
+    - The offer: the sentence `The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:` and the offer `/roadwork-charter folder`, on its invocation line, its id in its box.
     - Over a missing charter, nothing is asked or refused.
     - A record with no folder part stays in form until the skill that owns it writes it whole again — the atlas skill's next derivation, the destination skill's update, the spec skill's reconsideration — which then writes the part; no skill rewrites a record for the folder part alone.
   - The records' forms:
@@ -1023,7 +1023,7 @@ To archive the item:
 - **Verification round** — `/roadwork-specplan`'s fresh-eyes check: eight predefined questions on the spec, seven on the plan, one fresh reader each — run as one workflow where the host runs workflows, each a reader on the model family the setting `subagent-reader` names at the effort the session agent judges for the documents, findings in one bounded shape (file, line, one sentence, an empty disposition slot; at most eight; "clean" as none), sub-agents the fallback — findings incorporated or rejected with a reason and recorded in the document by the session agent; one round per document.
 - **Back offers** — the second offer line of the four interrupting skills: up to four open lifecycle steps in flight, most recent first, read from the roadwork register; offers, never runs; each preceded by one sentence saying what typing it does.
 - **Item name** — the kebab-case folder name of an item, chosen at ingest in the Operator's words, the last part of its reference (`todo/<item-name>`, `main/<kind>/<item-name>`); never reused; never a skill name. "Slug" is a generic word, not the register's term; the register names its slugs by their bearer — `<destination-slug>`, `<map-slug>`, `<guidebook-slug>`, `<atlas-slug>`.
-- **Batch invocation** — one skill, many references on one line, separated by ` && `; accepted by `/roadwork-verify-and-archive` and `/roadwork-make`, and by `/roadwork-ingest` for a spark batch only (sparks of one home, converting into one item — the bare `/roadwork-spark` lists them grouped), refused by the rest with a reason; offers are printed as invocations in code blocks, related ones combined.
+- **Batch invocation** — one skill, many references on one line, separated by ` && `; accepted by `/roadwork-verify-and-archive` and `/roadwork-make`, and by `/roadwork-ingest` for a spark batch only (sparks of one home, converting into one item — the bare `/roadwork-spark` lists them grouped), refused by the rest with a reason; offers are printed in the offer form, related ones combined.
 - **Bare call** — a skill invoked with no argument lists instead of acting — `/roadwork-spark` the open sparks grouped for conversion, `/roadwork-destination` the destinations with their state — navigated, built or not navigated — and the telling under each done one, `/roadwork-make` the make-eligible items with their goes and the ineligible with their reasons; a bare call writes nothing.
 - **Sub-agent types** — the six helpers a skill may dispatch, defined in the bullet "Sub-agents and their models": **reader** (a document against one question), **finder** (one fact from the project), **explorer** (where a thing lives), **researcher** (outside sources), **builder** (a deliverable under a ledger), **reviewer** (a change against its brief); each runs on the model family its `subagent-<type>` setting names, the type chosen by the session agent at invocation unless a skill's step names it, the effort the session agent's judgement, the return evidence the session agent accepts or rejects.
 - **Model family** — a vendor's line of models named without a release — `haiku`, `sonnet`, `opus`, `fable`, or another vendor's; the value of a `subagent-<type>` setting; the newest release the host offers is assumed at dispatch.
