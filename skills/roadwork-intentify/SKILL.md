@@ -729,7 +729,7 @@ intent accepted <date>
 
 `/roadwork-specplan <ref>`
 
-```text
+```
 O1
 ```
 

@@ -453,7 +453,7 @@ paths:
     - Where a pointer exists, a thing still pointing at the destination, the line `Still pointing at it: <pointers>.` follows it, in the same message, before the offer.
     - A pointer is one of three kinds, read live: an open idea whose last Destination line names the destination, as the idea `spark/<item-name>`; the destination's map, as its map `maps/<destination-slug>.md`; a guidebook whose header says it was written for the destination, `archive/` and `outgoing/` left out, as the guidebook `<guidebook-slug>`.
     - The pointers are joined with `, `: ideas, then the map, then guidebooks, each kind by slug.
-    - Then the offer, each box under its own sentence and id: for one not navigated, the navigation first, `/roadwork-nav-to-destination <destination-slug>`, under the destination skill's own sentence; then `Typing this archives <destination-slug> (to move its intent, requirements document and source to the archive):` and its box, `/roadwork-destination <destination-slug> archive`, alone.
+    - Then the offer, each under its own sentence and id: for one not navigated, the navigation first, `/roadwork-nav-to-destination <destination-slug>`, under the destination skill's own sentence; then `Typing this archives <destination-slug> (to move its intent, requirements document and source to the archive):` and its offer, `/roadwork-destination <destination-slug> archive`, alone; in the offer form, the inventory page in its own boxes.
     - The offer is printed where pointers exist too; no pointer refuses the archive.
     - Roadwork runs neither offer itself, and no step is refused or blocked because a destination is done and unarchived.
     - No word keeps a done destination open; none is asked or recorded.
@@ -662,7 +662,7 @@ paths:
   - **Every skill in the chain ends by offering the next logical skill and item**: the next step for this item, or, after archiving, the next item from `ordering.md`.
   - It is an offer in one line, never an invocation.
   - It is printed as the invocation itself, on a line of its own, and its id alone in a fenced code block under it (three backticks, no language tag), so the Operator may copy the id and send it.
-  - Every offered block is preceded by one plain sentence naming the item, what is waiting on it, and what typing the block does.
+  - Every offer is preceded by one plain sentence naming the item, what is waiting on it, and what typing the offer does.
   - The state is folded into the sentence, never a heading.
   - One sentence for a batch, every item named.
   - Related offers combine into one invocation with the separator ` && `; the skill still never invokes it.

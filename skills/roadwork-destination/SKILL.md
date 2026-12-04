@@ -193,7 +193,7 @@ reply (offer form):
    `/roadwork-nav-to-destination <destination-slug>`
 
    ```
-   O1
+   O<n>
    ```
 4. Then `Typing this archives <destination-slug> (to move its intent, requirements document and source to the archive):`, its invocation line and its box:
 
@@ -204,7 +204,7 @@ reply (offer form):
    ```
 
 A destination not navigated that holds an open work item is not done: it
-keeps the lone navigation offer, the sentence and box of step 3, and no
+keeps the lone navigation offer, the sentence, invocation line and box of step 3, and no
 telling. A navigated destination is offered nothing here. A second bare call
 prints the same tellings; the list writes nothing and runs neither offer.
 
@@ -323,7 +323,7 @@ nodes for a destination, in that order:
 
 A requirement or a stack change that departs from a guidebook read is said in one line, with its reason, in the round where it arises. Drawing on a guidebook written for another atlas is no departure: no reason and no line is asked. A guidebook is enforced by nothing: no step blocks, refuses or warns because no guidebook exists or none is drawn on.
 
-Stop when the frontier is empty; say so and ask the Operator to confirm. Where the destination departs from the atlas's charter or the folder's, the confirm message says so in one line per departure, with its reason; nothing is refused for it, and no question is added for it. Offer `/roadwork-nav-to-destination <destination-slug> given confirm` in its own block and `confirm` in another; on the pair, write both files as on `confirm` alone, then run the navigation skill in the same turn. A pre-mapped destination is never navigated: its confirm message offers `confirm` alone, and carries no guidebook line. Any other confirm message also carries one line with one box, the line saying guidebooks for this destination may be made before it is navigated, once its files are written, and that nothing waits on it — "Guidebooks for this destination may be made before it is navigated; nothing waits on it. Typing this makes one with you:":
+Stop when the frontier is empty; say so and ask the Operator to confirm. Where the destination departs from the atlas's charter or the folder's, the confirm message says so in one line per departure, with its reason; nothing is refused for it, and no question is added for it. Offer `/roadwork-nav-to-destination <destination-slug> given confirm` in its own block and `confirm` in another; on the pair, write both files as on `confirm` alone, then run the navigation skill in the same turn. A pre-mapped destination is never navigated: its confirm message offers `confirm` alone, and carries no guidebook line. Any other confirm message also carries one offer — its sentence, its invocation line and its box, the line saying guidebooks for this destination may be made before it is navigated, once its files are written, and that nothing waits on it — "Guidebooks for this destination may be made before it is navigated; nothing waits on it. Typing this makes one with you:":
 
 ```
 /roadwork-guidebook <guidebook-slug> <description>
@@ -594,7 +594,7 @@ O<n>
 
 A job takes the navigation offer alone in this place: never the map offer, since none is made for a job, and no guidebook line.
 
-Then, except for a pre-mapped destination, which is never navigated, and a job, one line with one box: guidebooks for this destination may be made before it is navigated; nothing waits on it — "Guidebooks for this destination may be made before it is navigated; nothing waits on it. Typing this makes one with you:":
+Then, except for a pre-mapped destination, which is never navigated, and a job, one offer — its sentence, its invocation line and its box: guidebooks for this destination may be made before it is navigated; nothing waits on it — "Guidebooks for this destination may be made before it is navigated; nothing waits on it. Typing this makes one with you:":
 
 `/roadwork-guidebook <guidebook-slug> <description>`
 
@@ -602,7 +602,7 @@ Then, except for a pre-mapped destination, which is never navigated, and a job, 
 O<n>
 ```
 
-Then, where the roadwork folder holds no charter — no `charter.md` at its root — one line with one box: nothing waits on a charter, and the offer runs nothing — "The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:":
+Then, where the roadwork folder holds no charter — no `charter.md` at its root — one offer — its sentence, its invocation line and its box: nothing waits on a charter, and the offer runs nothing — "The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:":
 
 `/roadwork-charter folder`
 

@@ -473,7 +473,7 @@ built on "spec accepted" alone). End by offering the next step as one offer — 
 — `/roadwork-make <ref> given spec accepted`, the acceptance and the go on one line, or `/roadwork-make <ref>` alone once the spec is accepted — as an offer, never by
 invoking it (every skill in the chain ends this way: Roadwork conventions).
 Directly above that offer, every area of concern its word settles is restated simply.
-Then, where the roadwork folder holds no charter — no `charter.md` at its root — one line with one box: nothing waits on a charter, and the offer runs nothing — "The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:":
+Then, where the roadwork folder holds no charter — no `charter.md` at its root — one offer — its sentence, its invocation line and its box: nothing waits on a charter, and the offer runs nothing — "The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:":
 
 `/roadwork-charter folder`
 

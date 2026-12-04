@@ -316,7 +316,7 @@ offer, one offer — its sentence, its invocation line and its box (offer form),
 skill exists: the Operator reads the sanity todo and archives it by
 `/roadwork-verify-and-archive`), and the top-most unblocked item in `ordering.md` with its
 skill as the next logical item now. Then, where §1 recorded
-`; folder charter: none`, one line with one box: nothing waits on a charter,
+`; folder charter: none`, one offer — its sentence, its invocation line and its box: nothing waits on a charter,
 and the offer runs nothing — "The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:":
 
 `/roadwork-charter folder`
