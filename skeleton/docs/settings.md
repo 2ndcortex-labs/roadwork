@@ -19,6 +19,7 @@ The settings matter only when your project needs what they serve:
 - **Helpers and their models:** when a helper should run on another model than its default.
   - A helper is an agent that the agent in your session sends for one task.
 - **The model cue:** when a hand-back should name the model that suits the next step.
+- **How written documents are shown:** when a saved document should be printed in the reply, not named by its path.
 - **Where the roadwork folder sits:** when the roadwork folder is not directly under your project's root.
 
 ## How a setting is set
