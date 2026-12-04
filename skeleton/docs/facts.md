@@ -24,11 +24,11 @@ One fact per numbered line, in plain words, ending with the term `/roadwork-help
 21. Five tests make a cohort: no dependency between members, no shared files, accepted specs with gates, nothing external or in process, builds that stand alone. — Rubric
 22. When an accepted spec is overtaken by events, the spec skill runs again in reconsideration mode and the old go ends. — Reconsideration
 23. Every spec is read by eight fresh reviewers and every plan by seven, one question each, before you see it. — Verification round
-24. After an interruption, a skill offers the way back: up to five open steps, most recent first, read from the plans at that moment. — Back offers
+24. After an interruption, a skill offers the way back: up to four open steps, most recent first, read from the plans at that moment. — Back offers
 25. An item name is kebab-case, in your words, chosen when filed, and never reused. — Item name
 26. Several references joined with ` && ` run as one command where the skill allows a batch: the go and the archive do, and the filing for a batch of sparks. — Batch invocation
 27. Some skills typed with nothing after them list instead of act: sparks, destinations, and what can be built now. — Bare call
-28. Anything you are invited to type is printed in its own code box, with one sentence before it saying what typing it does — or, where your session can show a list, one choice you tick. — Offer form
+28. Anything you are invited to type is printed on a line of its own, with one sentence before it saying what typing it does and its number in a code box under it — or, where your session can show a list, one choice you tick. — Offer form
 29. Any list or document can become a dated group of todos, one per unit, the source's words kept verbatim. — Tasksplit
 30. Beside todos, features and sparks sit docs, for documents that outlast any one item, and destinations, maps, guidebooks and atlases. — Road plans
 31. The item file keeps your notes word for word; the reading of them is marked as the agent's and stays separate. — Item
@@ -80,3 +80,4 @@ One fact per numbered line, in plain words, ending with the term `/roadwork-help
 77. A waypoint is a measure of progress: on the inventory page a destination on a route ends its line with how many of its waypoints are reached. — Waypoint
 78. A navigation is a route of waypoints, drawn from the destination's map, or a plain breakdown; you correct the route in its read-back, and change it later through the sanity check, on your word. — Waypoint
 79. A waypoint is reached when every work item under it is archived; the archive that reaches it tells you so and offers your acceptance, and nothing ever waits on a waypoint. — Waypoint
+80. Every offer has a number, and typing the number alone sends the whole offer. — Offer form
