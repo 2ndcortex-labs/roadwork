@@ -231,7 +231,7 @@ it and moves with it to `archive/`.
 
 Save in the register. Reply with: the map's path
 (and the source's, if any); its title and the count of its Process steps;
-the crossings found; then the map printed whole and verbatim, before the offers. End with the offer, one offer — its sentence, its invocation line and its box (offer form), never invoked: the top-most
+the crossings found; then the map, shown as the constitution's part "The document before the offers" states, before the offers. End with the offer, one offer — its sentence, its invocation line and its box (offer form), never invoked: the top-most
 open item, not in process, whose file names a destination the map's
 opening paragraph names —
 

@@ -605,7 +605,7 @@ An answer other than `confirm`:
 
 **A document the atlas lacks.** On an open atlas whose folder lacks the named document, the interview call makes it: the read-back is the Operator's words of the call, and nothing is copied to `earlier/`. The document is written on `confirm`; its source line reads `made by interview, <date>`, rewritten in place, or added with the other source lines in their order where the record has none; then it is validated at once. A passage call for a document the folder lacks is refused with one line, nothing written.
 
-The interview call replies with the document as written, printed whole, the validating result, the record's changed lines, then the back offers and the fact suffix; an ended interview replies with its one line, then the same offers.
+The interview call replies with the document as written, shown as the constitution's part "The document before the offers" states, the validating result, the record's changed lines, then the back offers and the fact suffix; an ended interview replies with its one line, then the same offers.
 
 ## 4g. The guidebooks call — the offer answered
 
@@ -650,7 +650,7 @@ A refused call replies with its line, and with its sentence, invocation line and
 
 ## 5. Save and hand back
 
-Save in the register. Reply with: the folder's path; the sources, one line each, the charter's source with the other three, or `none given at creation`; the description, marked derived; then `atlas.md` printed whole and verbatim, before the offers, so the reply shows the kind and the answers. A scope call prints no proposing offer: it replies with the atlas's `atlas.md` printed whole and verbatim, then the offers below less the proposing offer.
+Save in the register. Reply with: the folder's path; the sources, one line each, the charter's source with the other three, or `none given at creation`; the description, marked derived; then `atlas.md`, shown as the constitution's part "The document before the offers" states, before the offers. A scope call prints no proposing offer: it replies with the atlas's `atlas.md`, shown as that part states, then the offers below less the proposing offer.
 
 At a making, first, before the listing offer, the proposing offer, **O<n>** — "Typing this proposes the destinations of the atlas `<atlas-slug>` from its core documents:"
 

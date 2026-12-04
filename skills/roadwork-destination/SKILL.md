@@ -562,7 +562,7 @@ pre-mapped form, and the atlas answer none takes §3's preference line.
 
 Save in the register. Reply with: the destination's
 path (and the source's, if any); its title and the count of requirements; the guidebooks drawn on and whether the recommendation was taken;
-the crossings found; then the destination printed whole and verbatim — the intent first, then the PRD — before the offers. End with the offers, each one offer — its sentence, its invocation line and its box (offer form), never invoked. When the
+the crossings found; then the destination, shown as the constitution's part "The document before the offers" states — the intent first, then the PRD — before the offers. End with the offers, each one offer — its sentence, its invocation line and its box (offer form), never invoked. When the
 interview answered yes to **Map**, this one first, never made here — Typing this makes the map of this destination with you:
 
 `/roadwork-map <destination-slug>`
@@ -747,7 +747,7 @@ taken: `<destination-slug>`[ (archived)] — covers: <heading>, <heading>
 
 ### 8c. The hand-back
 
-The reply prints the section, whole and verbatim, as written. Then one offer per suggestion, in printing order: **O<n>** — typing this starts the destination interview from the suggestion (to make the destination `<slug>` under the atlas `<atlas-slug>`): its invocation line `/roadwork-destination <slug> <the paragraph>` on one line, and its box holding its id; a `no suggestion` section offers none.
+The reply shows the section as written, as the constitution's part "The document before the offers" states. Then one offer per suggestion, in printing order: **O<n>** — typing this starts the destination interview from the suggestion (to make the destination `<slug>` under the atlas `<atlas-slug>`): its invocation line `/roadwork-destination <slug> <the paragraph>` on one line, and its box holding its id; a `no suggestion` section offers none.
 
 Then the listing offer, the next id — "Typing this lists the destinations; updating one by its slug asks which atlas it serves:"
 
