@@ -205,7 +205,7 @@ seventh's where it ran and the eighth's — on a route its findings and notes,
 each empty waypoint by name and each uncovered work item by reference; on a
 plain breakdown `not a route`; the changes
 made; what remains open. A reply to a waypoint change names the change
-made, or its refusal in one line. End with the offer, one invocation in its own code block, preceded by its sentence (offer form), never invoked:
+made, or its refusal in one line. End with the offer, one offer — its sentence, its invocation line and its box (offer form), never invoked:
 `/roadwork-verify-and-archive todo/<group>-sanity given group is right` — the word recorded in the run's section before the archive skill runs — or, once said, `/roadwork-verify-and-archive todo/<group>-sanity` alone;
 otherwise the change awaiting their word or the next run; plus the
 top-most unblocked item in `ordering.md` with its skill. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).

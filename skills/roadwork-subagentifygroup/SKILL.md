@@ -53,8 +53,10 @@ Refused: the atlas <atlas-slug> is <status>; no stand-in is filed for <group>.
 
 **O1** — Typing this shows the atlas's checklist, then activates it on your word:
 
+`/roadwork-atlas <atlas-slug> status active`
+
 ```
-/roadwork-atlas <atlas-slug> status active
+O1
 ```
 
 ## 1. The rubric — score every candidate subgroup
@@ -131,7 +133,7 @@ line.
 
 Save in the register. Reply with: the cohorts and their members; the sequential
 members and why; the CMs filed; the block's new order. End with the
-offer, one invocation in its own code block, preceded by its sentence (offer form), never invoked: the Operator's acceptance of each CM's
+offer, one offer — its sentence, its invocation line and its box (offer form), never invoked: the Operator's acceptance of each CM's
 `spec.md`, then `/roadwork-make <CM>` (or `/roadwork-navsanity
 <group>` first, which now checks cohorts). Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
 

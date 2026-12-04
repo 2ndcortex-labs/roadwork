@@ -725,10 +725,12 @@ intent accepted <date>
 
 - End by offering the next step:
   - Precede the invocation with its sentence.
-  - Put the single invocation in its own code block, following the offer form.
+  - Put the single invocation on its invocation line, and its id alone in the code block under it, following the offer form.
+
+`/roadwork-specplan <ref>`
 
 ```text
-/roadwork-specplan <ref>
+O1
 ```
 
 - Present this as an offer; do not invoke it from the closing offer.

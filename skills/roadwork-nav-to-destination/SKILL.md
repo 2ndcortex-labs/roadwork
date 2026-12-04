@@ -82,8 +82,10 @@ Refused: the atlas <atlas-slug> is <status>; no work item is filed for <destinat
 
 **O1** — Typing this shows the atlas's checklist, then activates it on your word:
 
+`/roadwork-atlas <atlas-slug> status active`
+
 ```
-/roadwork-atlas <atlas-slug> status active
+O1
 ```
 
 Under an active atlas the navigation proceeds as below.
@@ -310,15 +312,17 @@ work items — or the words `plain breakdown`; where the Operator's corrections
 moved work items between waypoints, which moved and why, and any named
 waypoint not written for want of a fitting work item, in one line; the requirement → item mapping's gaps, if any; the
 block's place in `ordering.md`; the sanity todo's reference. End with the
-offer, one invocation in its own code block, preceded by its sentence (offer form), never invoked: `/roadwork-navsanity <group>` (until that
+offer, one offer — its sentence, its invocation line and its box (offer form), never invoked: `/roadwork-navsanity <group>` (until that
 skill exists: the Operator reads the sanity todo and archives it by
 `/roadwork-verify-and-archive`), and the top-most unblocked item in `ordering.md` with its
 skill as the next logical item now. Then, where §1 recorded
 `; folder charter: none`, one line with one box: nothing waits on a charter,
 and the offer runs nothing — "The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:":
 
+`/roadwork-charter folder`
+
 ```
-/roadwork-charter folder
+O<n>
 ```
 
 Where the folder holds a charter, or §1 read no further up than the
