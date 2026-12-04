@@ -247,7 +247,7 @@ These settings tie each rating level to a model, so a hand-back can say which mo
   - An entry naming no skill rates nothing; the name is not checked.
 - **When empty:** every task keeps its starting rating.
 - **How to set it:** `/roadwork-config task-ratings <skill>=<level> [<skill>=<level> …]`, the level `heavy`, `some` or `routine`.
-  - Any other form is refused, and nothing is written.
+  - Any other form, or a skill rated twice, is refused, and nothing is written.
 - **Example:** `roadwork-ingest=routine`
 
 ## Where the roadwork folder sits
