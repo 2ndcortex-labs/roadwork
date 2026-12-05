@@ -8,8 +8,8 @@
 // carries `G<n> accepted and <next step>`: from a ledger only gate ids and titles are printed.
 // An intent or a spec is accepted in either of two forms: the line `Status: accepted` anywhere in the file, or the key
 // `status` with the value `accepted` in the header, the block between the two `---` lines that opens the file.
-// Under a done destination's state line it prints the telling, each box under the next id of the page's one sequence; it
-// runs neither offer. A destination whose sanity todo carries the Waypoints part, a route, ends its line with
+// Under a done destination's state line it prints the telling, and under one not yet navigated its navigation offer, each
+// box under the next id of the page's one sequence; it runs no offer. A destination whose sanity todo carries the Waypoints part, a route, ends its line with
 // ` · <r> of <m> waypoints reached`; any other prints its line as before.
 // --selftest builds a made-up register under the system's temporary folder, prints its page with this same script and
 // checks it; it prints "OK selftest" and exits 0, or one "FAIL selftest: <what>" line per failure and exits 1.
@@ -163,6 +163,31 @@ const jobSuffix = (fm) => {
   const version = String(fm['job-of-version'] ?? '').replace(/^'(.*)'$/, '$1');
   return of && version ? ` · job of ${of}, version ${version}` : '';
 };
+// The state (the rule's Destinations bullet), read from the work items under the destination alone: the folders directly
+// under todo/<slug>/ and feature/<slug>/ and under each one's archive/, a work item read as the items below are; open:
+// outside archive/, its disposition empty. The date: the earliest among the groups named <slug>-<YYYY-MM-DD> on its work
+// items, open and archived. The order file decides no state.
+function navOf(slug) {
+  let any = false, open = false;
+  const dates = [];
+  for (const kind of ['todo', 'feature']) {
+    for (const sub of ['', 'archive']) {
+      const base = join(root, kind, slug, sub);
+      for (const name of dirs(base)) {
+        const file = join(base, name, `${kind}.md`);
+        if (!existsSync(file)) continue;
+        const fm = frontmatter(read(file));
+        any = true;
+        if (!sub && !fm.disposition) open = true;
+        for (const g of [].concat(fm.group || [])) {
+          const rest = String(g).startsWith(`${slug}-`) ? String(g).slice(slug.length + 1) : '';
+          if (/^\d{4}-\d{2}-\d{2}$/.test(rest)) dates.push(rest);
+        }
+      }
+    }
+  }
+  return open ? (dates.length ? `navigated ${dates.sort()[0]}` : 'navigated') : any ? 'built, every item archived' : 'not yet navigated';
+}
 const destinations = [];
 if (isDir(join(root, 'destinations'))) {
   for (const f of readdirSync(join(root, 'destinations')).filter((n) => n.endsWith('.prd.md')).sort()) {
@@ -175,7 +200,7 @@ if (isDir(join(root, 'destinations'))) {
     const title = heading(text).replace(/^(Goal|Destination): /, '');
     const unstruck = blocks.filter((b) => b.slug === slug && !b.struck);
     const struck = blocks.filter((b) => b.slug === slug && b.struck);
-    const nav = unstruck.length ? `navigated ${unstruck[0].date}` : struck.length ? 'built, every item archived' : 'not yet navigated';
+    const nav = navOf(slug);
     const pos = (unstruck[0] || struck[0] || { pos: Infinity }).pos + (unstruck.length ? 0 : 0.5);
     destinations.push({ slug, priority, atlas, title, nav, block: unstruck[0] || null, pos, premapped: premappedLine(fm), job: jobSuffix(fm) });
   }
@@ -382,10 +407,9 @@ const sparks = dirs(join(root, 'spark')).filter((n) => existsSync(join(root, 'sp
 });
 
 // --- the telling: a done destination (the rule's Destinations bullet) ----------------------------------------------
-// Done: built or not yet navigated, no open work item under its slug, not pre-mapped. Its pointers, read live: the open
-// ideas whose last Destination line names it (as above), its map, the guidebooks written for it; each kind by slug.
-const doneKind = (d) => (d.premapped || items.some((it) => it.folder === d.slug) ? null
-  : d.nav.startsWith('built') ? 'built' : d.nav === 'not yet navigated' ? 'not navigated' : null);
+// Done: not pre-mapped, at least one work item, none open — its state built. Its pointers, read live: the open ideas whose
+// last Destination line names it (as above), its map, the guidebooks written for it; each kind by slug.
+const isDone = (d) => !d.premapped && d.nav.startsWith('built');
 // shortcut: mirrors guidebooks.mjs `list`'s reading of a guidebook's header (its `parse`, its "written for the destination"
 // case) instead of importing it, as that script runs on load; change both together if that reading changes.
 let writtenFor = null;
@@ -491,16 +515,16 @@ function bullets(rows) {
 const emptied = (rows) => rows.length > 0 && !rows.some(({ it }) => keepItem(it));
 const destinationRows = (d) => (d.premapped || d.nav === 'not yet navigated' ? [] : orderedItems(d.slug, d.block ? d.block.items : []));
 // The telling under a done destination's state line, on the bare page and the filtered page alike: its line, the pointer
-// line where a pointer exists, then each offer's sentence under the next id of the page's one sequence, and its box.
+// line where a pointer exists, then the offer's sentence under the next id of the page's one sequence, and its box. Under
+// one not yet navigated, not pre-mapped: the navigation offer alone, no telling.
 function tellingLines(d) {
-  const kind = doneKind(d);
-  if (!kind) return;
-  out.push(kind === 'built' ? `${d.slug} is built: every work item of it is archived.` : `${d.slug} has no work items: it was never navigated.`);
+  const offer = (sentence, box) => out.push(`**O${++id}** ${sentence}`, '```', box, '```', '');
+  if (!d.premapped && d.nav === 'not yet navigated') { offer(`Typing this turns \`${d.slug}\` into a group of items with its sanity todo:`, `/roadwork-nav-to-destination ${d.slug}`); return; }
+  if (!isDone(d)) return;
+  out.push(`${d.slug}: every work item of it is archived.`);
   const ptrs = pointersOf(d.slug);
   if (ptrs.length) out.push(`Still pointing at it: ${ptrs.join(', ')}.`);
   out.push('');
-  const offer = (sentence, box) => out.push(`**O${++id}** ${sentence}`, '```', box, '```', '');
-  if (kind === 'not navigated') offer(`Typing this turns \`${d.slug}\` into a group of items with its sanity todo:`, `/roadwork-nav-to-destination ${d.slug}`);
   offer(`Typing this archives ${d.slug} (to move its intent, requirements document and source to the archive):`, `/roadwork-destination ${d.slug} archive`);
 }
 function destinationLines(d) {
@@ -691,7 +715,7 @@ function selftest() {
   const L2 = (r2.stdout || '').split('\n'), F2 = (f2.stdout || '').split('\n');
   const section = (L, slug) => { const i = L.findIndex((l) => l.startsWith(`### ${slug} — `)); if (i < 0) return []; let j = i + 1; while (j < L.length && !/^#{1,3} /.test(L[j])) j++; return L.slice(i, j); };
   const sb = section(L2, 'made-up-built'), sn = section(L2, 'made-up-never');
-  const builtLine = 'made-up-built is built: every work item of it is archived.', nnLine = 'made-up-never has no work items: it was never navigated.';
+  const builtLine = 'made-up-built: every work item of it is archived.';
   const archiveSentence = (slug) => `Typing this archives ${slug} (to move its intent, requirements document and source to the archive):`;
   const boxed = (s, sentence, box) => { const i = s.findIndex((l) => /^\*\*O\d+\*\* /.test(l) && l.endsWith(sentence)); return i >= 0 && s[i + 1] === '```' && s[i + 2] === box && s[i + 3] === '```' ? i : -1; };
   ok(sb[1] === 'built, every item archived · 0 open items · 0 ready' && sb.indexOf(builtLine) === 3 && boxed(sb, archiveSentence('made-up-built'), '/roadwork-destination made-up-built archive') > 3 && !sb.includes('/roadwork-nav-to-destination made-up-built'), 'A22: telling case: built — under its state line, its line, then the archive sentence with its id and its box, no navigation');
@@ -700,21 +724,21 @@ function selftest() {
   ok(ptr.includes(', its map `maps/made-up-built.md`, '), 'A24: telling case: map pointer — its map, after the ideas');
   ok(ptr.endsWith(', the guidebook `made-up-built-guide`.') && !/made-up-(atlas-guide|built-away)/.test(ptr), 'A25: telling case: guidebook pointer — a guidebook written for it, last; one written for an atlas, an archived and an outgoing one left out');
   const nav = boxed(sn, 'Typing this turns `made-up-never` into a group of items with its sanity todo:', '/roadwork-nav-to-destination made-up-never');
-  ok(sn.indexOf(nnLine) === 3 && !sn.some((l) => l.startsWith('Still pointing at it:')) && nav > 3 && boxed(sn, archiveSentence('made-up-never'), '/roadwork-destination made-up-never archive') > nav, 'A26: telling case: not navigated — its line, no pointer line (a retired map and an earlier Destination line are none), the navigation before the archive call');
-  const told = (slug) => section(L2, slug).some((l) => l.includes(`${slug} is built:`) || l.includes(`${slug} has no work items:`) || l.includes(`/roadwork-destination ${slug} archive`));
+  ok(sn[1] === 'not yet navigated · 0 open items · 0 ready' && sn[2] === '' && nav === 3 && !sn.some((l) => l.includes('every work item of it is archived') || l.startsWith('Still pointing at it:') || l.includes('/roadwork-destination made-up-never archive')), 'A26: no work item — not yet navigated, the navigation offer alone: no telling line, no pointer line, no archive offer');
+  const told = (slug) => section(L2, slug).some((l) => l.includes(`${slug}: every work item of it is archived.`) || l.includes(`/roadwork-destination ${slug} archive`));
   ok(section(L2, 'made-up-pm').length > 0 && !told('made-up-pm'), 'A27: telling case: pre-mapped — never told as done');
   ok(section(L2, 'made-up-open').length > 0 && !told('made-up-open'), 'A28: telling case: open work item — a destination holding one is never told, whatever points at it');
   ok(r2.status === 0 && !r2.stdout.includes('made-up-gone'), 'A29: telling case: archived — a destination in destinations/archive/ is not on the page');
   const ids = (L) => L.map((l) => (l.match(/^(?:- )?\*\*O(\d+)\*\*/) || [])[1]).filter(Boolean).map(Number);
-  ok(ids(L2).join() === '1,2,3', 'A30: the boxes of the telling take the next ids of the one sequence of the page');
-  ok(['made-up-built', 'made-up-never'].every((s) => section(F2, s).join('\n') === section(L2, s).join('\n')) && ids(F2).join() === '1,2,3', 'A31: a filtered page prints the telling as the bare page does');
+  ok(ids(L2).join() === '1,2,3', 'A30: the boxes of the telling and the navigation offer take the next ids of the one sequence of the page, the open work item\'s after them');
+  ok(['made-up-built', 'made-up-never'].every((s) => section(F2, s).join('\n') === section(L2, s).join('\n')) && ids(F2).join() === '1,2', 'A31: a filtered page prints the telling and the navigation offer as the bare page does');
   // The route (the rule's Waypoints bullet), on a third made-up register: a route whose first waypoint is reached — one
   // work item shipped, one withdrawn — whose second holds an open work item, and whose third no work item names; an
   // archived work item with no Waypoint line beside them; and a plain breakdown, its sanity todo with no Waypoints part.
   const reg3 = join(base, 'route', 'roadwork');
   const put3 = (rel, text) => { mkdirSync(dirname(join(reg3, rel)), { recursive: true }); writeFileSync(join(reg3, rel), text); };
   const item3 = (rel, disposition, waypoint) => {
-    put3(`${rel}/todo.md`, `${todo(disposition).replace('# made up\n', '')}# made up\n\n**Owner:** the Operator.\n**Destination:** \`${rel.split('/')[1]}\`\n${waypoint ? `**Waypoint:** ${waypoint}\n` : ''}`);
+    put3(`${rel}/todo.md`, `${todo(disposition).replace('# made up\n', '').replace('group: []', `group: [${rel.split('/')[1]}-2026-01-01]`)}# made up\n\n**Owner:** the Operator.\n**Destination:** \`${rel.split('/')[1]}\`\n${waypoint ? `**Waypoint:** ${waypoint}\n` : ''}`);
     put3(`${rel}/intent.md`, '_Not yet interviewed — placeholder._\n'); put3(`${rel}/spec.md`, noSpec); put3(`${rel}/plan.md`, 'Not yet scoped.\n');
   };
   const sanity3 = (part) => `${todo('decided')}\n**Destination:** made up\n\n- **Group:** made up\n${part}- **Requirement → item:** 1 → made up\n`;
@@ -735,6 +759,30 @@ function selftest() {
   const under3 = (h) => { const i = L3.indexOf(h); return i >= 0 ? L3[i + 1] : null; };
   ok(under3('### made-up-route — the route one') === 'navigated 2026-01-01 · 1 open item · 1 ready · 1 of 4 waypoints reached', 'A32: a route ends its line with ` · <r> of <m> waypoints reached`: a waypoint whose work items are all archived, a withdrawn one among them, is reached; one with an open work item is not; one no work item names is not; one whose work item carries a disposition but sits outside archive/ is not');
   ok(under3('### made-up-plain — the plain one') === 'navigated 2026-01-01 · 1 open item · 1 ready', 'A33: a plain breakdown, no Waypoints part, prints its line as before, with no waypoint count');
+  // The state read from the work items alone, on a fourth made-up register whose order file holds no block: archived work
+  // items; no work item, a map beside it; an open work item; an open and an archived one carrying dated groups.
+  const reg4 = join(base, 'state', 'roadwork');
+  const put4 = (rel, text) => { mkdirSync(dirname(join(reg4, rel)), { recursive: true }); writeFileSync(join(reg4, rel), text); };
+  const item4 = (rel, disposition, groups = '') => {
+    put4(`${rel}/todo.md`, todo(disposition).replace('group: []', `group: [${groups}]`));
+    put4(`${rel}/intent.md`, '_Not yet interviewed — placeholder._\n'); put4(`${rel}/spec.md`, noSpec); put4(`${rel}/plan.md`, 'Not yet scoped.\n');
+  };
+  put4('ordering.md', '# Ordering\n');
+  for (const s of ['made-up-kept', 'made-up-bare', 'made-up-going', 'made-up-dated']) put4(`destinations/${s}.prd.md`, prd(s));
+  item4('todo/made-up-kept/archive/made-up-kept-done', 'shipped');
+  item4('todo/made-up-kept/archive/made-up-kept-dropped', 'withdrawn');
+  put4('maps/made-up-bare.md', '# Map\n');
+  item4('todo/made-up-going/made-up-going-task', '');
+  item4('todo/made-up-dated/made-up-dated-task', '', 'made-up-dated-2026-03-04, other-2025-01-01');
+  item4('todo/made-up-dated/archive/made-up-dated-done', 'shipped', 'made-up-dated-2026-02-01');
+  const r4 = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--root', reg4, '--date', '2026-01-01'], { encoding: 'utf8' });
+  ok(r4.status === 0, `the state page: exit ${r4.status}: ${(r4.stderr || '').trim()}`);
+  const L4 = (r4.stdout || '').split('\n');
+  const sk = section(L4, 'made-up-kept'), sbare = section(L4, 'made-up-bare'), sg = section(L4, 'made-up-going'), sdt = section(L4, 'made-up-dated');
+  ok(sk[1] === 'built, every item archived · 0 open items · 0 ready' && sk[3] === 'made-up-kept: every work item of it is archived.' && boxed(sk, archiveSentence('made-up-kept'), '/roadwork-destination made-up-kept archive') > 3 && !sk.some((l) => l.includes('/roadwork-nav-to-destination')), 'A34: archived work items and no block in the order file — built, the telling, the archive offer');
+  ok(sbare[1] === 'not yet navigated · 0 open items · 0 ready' && boxed(sbare, 'Typing this turns `made-up-bare` into a group of items with its sanity todo:', '/roadwork-nav-to-destination made-up-bare') === 3 && !sbare.some((l) => l.includes('every work item of it is archived') || l.startsWith('Still pointing at it:') || l.includes('/roadwork-destination made-up-bare archive')), 'A35: no work item — not yet navigated, the navigation offer alone');
+  ok(sg[1] === 'navigated · 1 open item · 1 ready' && sg.some((l) => l.includes('`todo/made-up-going-task`') && l.endsWith(' · not in the ordering')) && !sg.some((l) => l.includes('every work item of it is archived') || l.includes('/roadwork-destination made-up-going archive')), 'A36: an open work item and no block — navigated, the work item under it, ending " · not in the ordering"');
+  ok(sdt[1] === 'navigated 2026-02-01 · 1 open item · 1 ready', 'A37: dated groups on its work items — navigated with the earliest date of the destination\'s own form, archived ones included');
   for (const f of failures) process.stdout.write(`FAIL selftest: ${f}\n`);
   if (failures.length) process.exit(1);
   process.stdout.write('OK selftest\n');
