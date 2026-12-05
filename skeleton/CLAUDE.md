@@ -20,5 +20,5 @@ source and never updated from it except its three docs, `docs/teachme.md`,
 `docs/facts.md` and `docs/settings.md`, and any anchor it lacks; the Roadwork repository ships the skeleton with its anchors and
 those three docs, never a map and never an item; the rule and the skills live in
 the project's `.claude/` folders, refreshed by copying the newer ones over the
-old. Roadwork register law: the constitution,
-`.claude/rules/roadwork-constitution.md`.
+old. Roadwork register law: the constitution, its core
+`.claude/rules/roadwork-constitution.md` and the level files beside it.
