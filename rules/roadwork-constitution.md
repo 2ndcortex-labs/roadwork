@@ -50,7 +50,7 @@ paths:
   - `config.json` at the register's root holds the instance's values the skills read by key; its schema is the config skill's (`/roadwork-config`).
   - Two keys of the schema place the register in its project: `project-root`, the project's root as a path relative to the register (default `..`); `standards-folders`, the project's standards folders, relative to the project's root (default empty, none); both set with `/roadwork-config`, or by hand.
   - One key names a store of guidebook templates: `guidebook-templates`, a folder's full path or a repository's address (default empty, none); the guidebook skill's two scripts read it and nothing else does, and nothing writes to the store: a template made in the project waits in `guidebooks/outgoing/` until the Operator places it there.
-  - Four keys serve the model cue (the section "Offers", its part "The model cue"): `model-heavy`, `model-some` and `model-routine`, the model family the Operator ties to each rating level (default empty, none tied); `task-ratings`, the project's re-ratings of tasks (default empty, none).
+  - Four keys serve the model cue and the level on offers (the section "Offers", its parts "The model cue" and "The judgement level"): `model-heavy`, `model-some` and `model-routine`, the model family the Operator ties to each rating level (default empty, none tied); `task-ratings`, the project's re-ratings of tasks (default empty, none).
   - One key says how a hand-back shows a written document (the section "Offers", its part "The document before the offers"): `review-mode`, `file` or `chat` (default `file`).
   - **Every roadwork skill must read `config.json` before it acts** — a mandate, not a convenience: the register's `roadwork/config.json`, read once per run through the config skill's script with no argument, `node <config skill>/scripts/config.mjs`, and its lines held in the working context for the run — every key of the schema with its value, a secret as "set, <n> characters" or "empty", never its value. A skill that has not read it does not act, as a skill without the constitution in context does not act: the constitution read and `config.json` read are the two preconditions of every run. The file is read by the script and by nothing else — never opened, parsed or printed directly.
   - A key the run needs that reads empty takes the default the schema names for it, or the run does without it; no setting is asked for while every key is optional, and a key that is not optional is asked of the Operator by the config skill's empty-keys prompt, never by the running skill.
@@ -352,6 +352,7 @@ paths:
 - Every offer carries an id.
 - An id typed alone is the Operator's word for its whole offer.
 - Directly above the list, one line: the model cue (the part "The model cue").
+- Every offer that invokes a skill carries its judgement level in its sentence (the part "The judgement level").
 - Inside a run, every reply a skill invites the Operator to type — a round's closing replies, a read-back's — is an offer in this form: its ids one sequence per message, an id read against the last message's offers; such a message carries no model cue, no back offers, no batch offer and no fact suffix.
 
 #### Form of an invocation
@@ -533,10 +534,23 @@ paths:
   - an id with text after it where the offer takes no completion
 
 #### The sentence before each box
-- One sentence: the id in bold; "typing this …"; the parenthetical "(to …)" saying what will happen and or exist afterwards.
+- One sentence: the id in bold; its judgement level, where it has one (the part "The judgement level"); "typing this …"; the parenthetical "(to …)" saying what will happen and or exist afterwards.
 - Then the invocation line, then the box.
 - A word-bearing offer: its restatement bullet directly above its sentence.
 - The restatement: one bullet per concern, gate, finding or section the word answers, the question in plain words, the options with the recommended one first and its reason, two sentences at most; a gate's bullet says what is approved and where it is read, in the reply or at its path; a courtesy copy that replaces nothing printed above it; offered as choices to tick, the restatement is each choice's description.
+
+#### The judgement level
+- Every offer that invokes a skill carries its judgement level: next-step, back, batch, and the inventory page's.
+- An offer that is only a word carries none.
+- An offer's level is the rating of the skill it invokes; joining several, the highest among them.
+- So a batch offer shows its highest, and an offer with a word after `given` shows its skill's.
+- The level reads `heavy judgement`, `some judgement` or `routine judgement`; no model is named with it.
+- The level shown is the project's rating, re-ratings applied; a raise shows only in the cue.
+- The sentence's form: `**O<n>** · <level> judgement — typing this …`; the box and the invocation line do not change.
+- An offer made before a skill has finished, such as a read-back's, carries its level the same way.
+- Offered as choices to tick, the level opens each choice's description.
+- A skill's text that spells an offer's sentence is not changed; the session agent adds the level.
+- The inventory page's form for the level is the inventory skill's, `roadwork-inventory`.
 
 #### The fact suffix
 - By the clock, after the last offer.
@@ -547,6 +561,8 @@ paths:
   - One plain line in every final hand-back that ends with a next-step offer.
   - It says which model the next step suits; only the Operator can switch the session agent's model.
   - It covers the next-step offer alone, never a back offer or the batch offer.
+  - Its advice follows the direction of the switch: up, down by a run of lower steps, or down one step.
+  - A run of lower steps is read from the hand-back's offers: a joined offer counts once, the batch offer never.
   - A message inside a run, a help answer and the inventory page carry none.
   - It names no model but the setting's value and the host's name for the running one.
   - It never says how to switch; the command is the host's.
@@ -573,16 +589,34 @@ paths:
   - The skill the next-step offer invokes.
   - A next-step offer joining several invocations: the highest rating among them.
   - An offer that invokes no skill: the skill that acts on it; where none can be named, heavy.
+- **The direction:**
+  - Up, the next step's level above the running model's: switch now.
+  - Down, a run of lower steps — the next step and one more offer below the running level: step down.
+  - A step down names the model tied to the highest level among the steps of the run of lower steps.
+  - Down, one lower step next and no run of lower steps after it: stay.
+  - Both directions hold at every level: heavy, some and routine.
+  - The running model's level is the highest level whose tied family it is of.
+  - A running model tied to no level reads as below every level.
+  - A run of lower steps: the next-step offer and each back offer invoking a skill, rated below the running level.
+  - Where the step down's model is not tied, or already runs: stay.
+  - The directions differ because a project may hold its heavy model scarce: used when needed, never spent on lower steps.
 - **A raise:**
   - The session agent may raise the rating for one work item whose step asks more judgement than its rating says.
   - The raise holds for that work item alone; its reason stands in the cue, in one clause.
   - It never lowers a rating, and no cue names a level below the task's rating.
+  - A raise shows in the cue alone; an offer's sentence shows the project's rating.
 - **The forms:**
   - `<level>` is the level's word, `<model>` the setting's value, `<own>` the running model's name as the host gives it.
-  - The suited model runs: `Model for the next step: <level> judgement, <model>; you are on <own>: stay.`
-  - Another model runs: `Model for the next step: <level> judgement, <model>; you are on <own>: a switch pays at a new session's start.`
-  - The host gives no name: `Model for the next step: <level> judgement, <model>.`
+  - `<run-model>` is the model of a run of lower steps; `<k>` the count of its steps.
+  - The session agent reads the forms below in their order; the first that holds gives the line.
   - No model is tied to the level: `Model for the next step: <level> judgement; no model is set for it.`
+  - The host gives no name: `Model for the next step: <level> judgement, <model>.`
+  - The suited model runs: `Model for the next step: <level> judgement, <model>; you are on <own>: stay.`
+  - Each line below opens `Model for the next step: <level> judgement, <model>; you are on <own>: ` and ends as it says.
+  - A step up: `switch now.`
+  - A run of lower steps whose model is tied and does not run: `step down to <run-model> for the <k> lower steps offered.`
+  - A run of lower steps with no other model to name: `stay.`
+  - One lower step: `stay; one lower step earns no switch.`
   - After a raise, `<level> judgement` reads `<level> judgement (raised from <level>: <reason>)`.
   - The suited model runs where the running model is of the tied family; the session agent reads which.
 
@@ -610,11 +644,11 @@ paths:
 | `roadwork-config` | routine |
 
 #### Step by step
-1. Write the next-step offer the skill's text mandates, on its invocation line; its box holds its id, O1. Above it, write the model cue (the part "The model cue").
+1. Write the next-step offer the skill's text mandates, on its invocation line, its sentence carrying its judgement level; its box holds its id, O1. Above it, write the model cue (the part "The model cue").
 2. Read `working.md` and every open item's four files and `GATES.md`; classify each into one of the nine states or none.
 3. Drop the instant item and O1's item.
 4. Split: the instant item's destination first, the rest after; within each, `ordering.md` position; sparks last.
-5. Take the first four. Write each as `/<skill> <ref> [<own word>] [given <prior word>]` on its invocation line, its sentence above and its box below; ids O2 onward.
+5. Take the first four. Write each as `/<skill> <ref> [<own word>] [given <prior word>]` on its invocation line, its sentence above with its judgement level and its box below; ids O2 onward.
 6. Test every offer above against the part "The batch offer"; order the qualifying units so each unblocker runs before what it unblocks. Two or more: one offer joined with ` && `, the last id. Fewer: the "No batch offer" sentence.
 7. Fact suffix if the minute is a multiple of six.
 8. On the Operator's reply: an id → the full offer; run; record "typed as O<n>".     
@@ -770,9 +804,9 @@ To archive the item:
 | a chain of commands | Deferring chain | Several commands on one line joined with ` && `, started only by you; each runs as far as it can without you, and everything that waits on you is asked once, at the end. |
 | a parked question | Parked | An approval a chain's unit ended at — a spec's acceptance or a build's review you give; listed at the chain's end, kept in the roadwork folder, and offered again until you answer. |
 | a list-only call | Bare call | A skill typed with nothing after it lists instead of acting and writes nothing; the help skill prints its overview, the config skill lists every setting and asks only for an empty one that is not optional, today none. |
-| how offers look | Offer form | Anything you are invited to type is printed on a line of its own, with one sentence saying what typing it does and its number alone in a code box under it, or offered as a choice to tick; an offer you must complete keeps its text in the box; a document already saved is named by its path before the offers, for you to read in its file, or printed whole where the setting `review-mode` reads `chat`; one not yet saved is printed whole; a word of the step before rides the invocation after `given`. |
+| how offers look | Offer form | Anything you are invited to type is printed on a line of its own, with one sentence saying what typing it does, carrying the step's judgement level where it invokes a skill, and its number alone in a code box under it, or offered as a choice to tick; an offer you must complete keeps its text in the box; a document already saved is named by its path before the offers, for you to read in its file, or printed whole where the setting `review-mode` reads `chat`; one not yet saved is printed whole; a word of the step before rides the invocation after `given`. |
 | the fact at the end | Fact suffix | Now and then a hand-back ends with one fact about the system and a box holding the command that explains it. |
-| the model cue | Model cue | One line above the first offer of a hand-back saying which model the next step suits: the task's rating — heavy, some or routine, by the judgement it asks — and the model you tied to that level, or that none is set; it says "stay" where that model already runs. Only you switch models, and nothing waits on the cue. |
+| the model cue | Model cue | One line above the first offer of a hand-back saying which model the next step suits: the task's rating — heavy, some or routine, by the judgement it asks — and the model you tied to that level, or that none is set; up a level it says switch now; down, step down for a run of lower steps, stay for one lower step; and stay where that model already runs. Only you switch models, and nothing waits on the cue. |
 | a list into todos | Tasksplit | Any document or list turned into a dated group of todos, one per unit, the source's words kept. |
 | your notes, word for word | Notes verbatim | Your words quoted exactly under a dated heading, never paraphrased; the agent's reading is marked as its own. |
 | an item already filed | Duplicate | An open item that already carries the ask; judged, never matched by string. |
@@ -783,7 +817,7 @@ To archive the item:
 | a gate's name | Gate id | `G<n>`, a gate's name in its ledger; printed outside the ledger with a few words in parentheses saying what the gate is. |
 | the go | The go | Your authorisation to build: the make command or your word; accepting a spec is not it. |
 | the ledger | Ledger / `GATES.md` | The item's gates in the checker's form, the file `GATES.md` in the item folder; a handoff is the hand-back when any gate is unmet or abandoned, or waits on your decision. |
-| the inventory page | Inventory | The one page the inventory skill prints, computed by its script: a dated title and a counts line, then each atlas as a heading with its description, its kind where it has one, its status, and counts, its destinations as headings each with its navigation state and counts (open, ready, and on a route the waypoints reached of all), their work items two lines each — the reference, level and state, then the title — each state read from the item's own files (awaiting interview, intent drafted, intent accepted, awaiting the go, in process, blocked with its blocker's state in parentheses, external), a destination shown built when it holds at least one work item and every one is archived; then the destinations under no atlas, the items not yet navigated, the ideas; each work item's next step offered under its lines, nothing offered after the page; read live, nothing written. |
+| the inventory page | Inventory | The one page the inventory skill prints, computed by its script: a dated title and a counts line, then each atlas as a heading with its description, its kind where it has one, its status, and counts, its destinations as headings each with its navigation state and counts (open, ready, and on a route the waypoints reached of all), their work items two lines each — the reference, level and state, then the title — each state read from the item's own files (awaiting interview, intent drafted, intent accepted, awaiting the go, in process, blocked with its blocker's state in parentheses, external), a destination shown built when it holds at least one work item and every one is archived; then the destinations under no atlas, the items not yet navigated, the ideas; each work item's next step offered under its lines with its judgement level, and under the counts line a count of the offered next steps by level; nothing offered after the page; read live, nothing written. |
 | one evaluated fact | Finding | One fact found at archiving (a concern, an unmet gate, a dependent) put to you as a question. |
 | how it was closed | Disposition | How an item was archived: shipped, withdrawn, superseded by another item, decided, or abandoned. |
 | an idea parked for later | Spark | One folder holding one idea file, never worked; nothing waits on it; its only exit is conversion on your word. |
@@ -837,6 +871,6 @@ To archive the item:
 - **Sub-agent types** — the six helpers a skill may dispatch, defined in the bullet "Sub-agents and their models": **reader** (a document against one question), **finder** (one fact from the project), **explorer** (where a thing lives), **researcher** (outside sources), **builder** (a deliverable under a ledger), **reviewer** (a change against its brief); each runs on the model family its `subagent-<type>` setting names, the type chosen by the session agent at invocation unless a skill's step names it, the effort the session agent's judgement, the return evidence the session agent accepts or rejects.
 - **Model family** — a vendor's line of models named without a release — `haiku`, `sonnet`, `opus`, `fable`, or another vendor's; the value of a `subagent-<type>` setting; the newest release the host offers is assumed at dispatch.
 - **Fact suffix** — after the last offer of a lifecycle hand-back, when the machine's minute is a multiple of six: two blank lines, then the title line "A 2ndcortex/roadwork system detail you should know about:" plain, then one fact from `docs/facts.md`, picked by the seconds modulo the count of its numbered facts — never a heading, then "Typing this explains it:" and `/roadwork-help <term>` in its own code block; never after `/roadwork-help`; no state, no script.
-- **Model cue** — one plain line directly above the first offer of a final hand-back that ends with a next-step offer: the next step's task, its rating by the judgement it asks (`heavy`, `some`, `routine`; the starting ratings in the part "The model cue", a project's re-ratings in `task-ratings`), and the model family the settings `model-heavy`, `model-some` and `model-routine` tie to that level; "stay" where it already runs, the rating alone where none is tied; never in a box, never after `/roadwork-help` or the inventory page; nothing waits on it.
+- **Model cue** — one plain line directly above the first offer of a final hand-back that ends with a next-step offer: the next step's task, its rating by the judgement it asks (`heavy`, `some`, `routine`; the starting ratings in the part "The model cue", a project's re-ratings in `task-ratings`), and the model family the settings `model-heavy`, `model-some` and `model-routine` tie to that level; switch now where the next step's level is above the running model's, step down for a run of lower steps, stay for one lower step or where it already runs; the rating alone where none is tied; never in a box, never after `/roadwork-help` or the inventory page; nothing waits on it.
 - **Tasksplit** — `/roadwork-tasksplit <source>`: any document or list into a dated group of todos, one per unit the source delineates, the source's words verbatim and no reading added; no sanity todo, no cohort.
 - **Easteregg** — Always believe!
