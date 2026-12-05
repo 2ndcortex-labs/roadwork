@@ -131,6 +131,8 @@ register's `working.md` — `- <ref> — since <date>, by <session agent or sub-
 <first unmet gate id>`. `working.md` is a dated list of what is in
 process, not a history: one line per item, removed at archiving.
 
+The record of this step and the ledger of step 2 are written by one run of this skill's script, `node <make skill>/scripts/record.mjs go --item-dir <item folder> --scope "<the Scope sentence>"`; the lint follows it.
+
 ## 2. Ledger
 
 Copy `plan.md`'s `## Gates` section into `<item>/GATES.md` under an
@@ -149,6 +151,7 @@ Run the build exactly as the unlazy skill prescribes against that
 commands you wrote or understand), run, work each deliverable in the four
 passes, `--reverify` returned work, record evidence; an impossible gate is
 `ABANDON`ed with a reason, never deleted.
+This skill ships a shared checker, `node <make skill>/scripts/check.mjs <check> --item-dir <item folder>`, for work kept in a git repository: the checks that recur, run on the pinned texts and the base the work item supplies. It is available, never required; a ledger may name any command.
 
 At the end of every run, take the first unmet gate in the ledger's order — never an abandoned one, never a review gate awaiting the Operator's word — and apply the test for a stop outside the build (the constitution's Frontmatter bullet, `gated`): the gate's check names a thing outside the build — a settings key empty, a service not answering, another party's act, a file only the Operator supplies — and a rerun without a change outside the build would fail the same. Where it holds, write `gated: "<today>: G<n> — <what it waits on>"` in the frontmatter, the clause the one-line reason, and the line `**Gated (<date>, by /roadwork-make):** <the key's text>` on the item file; `working.md`'s "at" is unchanged. Where a later run stops outside the build at another gate while the key still names the earlier one, rewrite the key with the new date and gate and add a new `**Gated**` line, the old one standing as history. Where the gate the key names is met at the end of a later run (its box checked in `GATES.md`), write `gated: ""` and the line `**Gated cleared (<date>, by /roadwork-make):** <what now holds>`. Nothing is written for an abandoned gate or a review gate awaiting the Operator. The Operator may clear the key by hand, recorded as `**Gated cleared (<date>, the Operator):** "<their words>" — <what now holds>`.
 
