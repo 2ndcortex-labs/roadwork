@@ -213,12 +213,15 @@ These settings tie each rating level to a model, so a hand-back can say which mo
 
 - Every task is rated by the judgement it asks: `heavy`, `some` or `routine`.
 - The cue is one line above the first offer; it never switches anything, and only you switch models.
+- It says switch now for a higher level, step down for a run of lower steps, stay for one.
+- Each offer that runs a skill names its judgement level; the inventory page shows it and counts them.
 
 ### `model-heavy`
 
 - **What it is for:** the model family you tie to tasks rated `heavy`, those asking the most judgement.
 - **When set:** the cue names this family when the next step is rated `heavy`.
   - It says "stay" where that family already runs; it never switches anything.
+  - It also tells the cue when the running model is of the `heavy` level.
 - **When empty:** no model is tied to `heavy`; the cue gives the rating alone.
 - **How to set it:** `/roadwork-config model-heavy <value>`, one word with no version number.
 - **Example:** `alpha`
@@ -228,7 +231,9 @@ These settings tie each rating level to a model, so a hand-back can say which mo
 - **What it is for:** the model family you tie to tasks rated `some`, those asking some judgement.
 - **When set:** the cue names this family when the next step is rated `some`.
   - It says "stay" where that family already runs; it never switches anything.
+  - It also tells the cue when the running model is of the `some` level; a step down may name it.
 - **When empty:** no model is tied to `some`; the cue gives the rating alone.
+  - A step down that would name it reads stay instead.
 - **How to set it:** `/roadwork-config model-some <value>`, one word with no version number.
 - **Example:** `beta`
 
@@ -237,7 +242,9 @@ These settings tie each rating level to a model, so a hand-back can say which mo
 - **What it is for:** the model family you tie to tasks rated `routine`, those asking little judgement.
 - **When set:** the cue names this family when the next step is rated `routine`.
   - It says "stay" where that family already runs; it never switches anything.
+  - It also tells the cue when the running model is of the `routine` level; a step down may name it.
 - **When empty:** no model is tied to `routine`; the cue gives the rating alone.
+  - A step down that would name it reads stay instead.
 - **How to set it:** `/roadwork-config model-routine <value>`, one word with no version number.
 - **Example:** `gamma`
 
@@ -246,6 +253,7 @@ These settings tie each rating level to a model, so a hand-back can say which mo
 - **What it is for:** your project's own ratings for tasks whose starting rating does not fit it.
 - **When set:** each entry rates one skill for your project, in place of its starting rating in the rule.
   - An entry naming no skill rates nothing; the name is not checked.
+  - The cue, each offer's judgement level and the inventory page all read the new rating.
 - **When empty:** every task keeps its starting rating.
 - **How to set it:** `/roadwork-config task-ratings <skill>=<level> [<skill>=<level> …]`, the level `heavy`, `some` or `routine`.
   - Any other form, or a skill rated twice, is refused, and nothing is written.
