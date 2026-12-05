@@ -221,6 +221,7 @@ These settings tie each rating level to a model, so a hand-back can say which mo
 - **What it is for:** the model family you tie to tasks rated `heavy`, those asking the most judgement.
 - **When set:** the cue names this family when the next step is rated `heavy`.
   - It says "stay" where that family already runs; it never switches anything.
+  - It also tells the cue when the running model is of the `heavy` level.
 - **When empty:** no model is tied to `heavy`; the cue gives the rating alone.
 - **How to set it:** `/roadwork-config model-heavy <value>`, one word with no version number.
 - **Example:** `alpha`
@@ -230,7 +231,9 @@ These settings tie each rating level to a model, so a hand-back can say which mo
 - **What it is for:** the model family you tie to tasks rated `some`, those asking some judgement.
 - **When set:** the cue names this family when the next step is rated `some`.
   - It says "stay" where that family already runs; it never switches anything.
+  - It also tells the cue when the running model is of the `some` level; a step down may name it.
 - **When empty:** no model is tied to `some`; the cue gives the rating alone.
+  - A step down that would name it reads stay instead.
 - **How to set it:** `/roadwork-config model-some <value>`, one word with no version number.
 - **Example:** `beta`
 
@@ -239,7 +242,9 @@ These settings tie each rating level to a model, so a hand-back can say which mo
 - **What it is for:** the model family you tie to tasks rated `routine`, those asking little judgement.
 - **When set:** the cue names this family when the next step is rated `routine`.
   - It says "stay" where that family already runs; it never switches anything.
+  - It also tells the cue when the running model is of the `routine` level; a step down may name it.
 - **When empty:** no model is tied to `routine`; the cue gives the rating alone.
+  - A step down that would name it reads stay instead.
 - **How to set it:** `/roadwork-config model-routine <value>`, one word with no version number.
 - **Example:** `gamma`
 

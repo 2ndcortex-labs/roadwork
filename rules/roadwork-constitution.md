@@ -591,23 +591,23 @@ paths:
   - An offer that invokes no skill: the skill that acts on it; where none can be named, heavy.
 - **The direction:**
   - Up, the next step's level above the running model's: switch now.
-  - Down, a run of lower steps — the next step and one more offer below the running level: step down.
+  - Down, a run of lower steps — the next step and one or more offers below the running level: step down.
   - A step down names the model tied to the highest level among the steps of the run of lower steps.
   - Down, one lower step next and no run of lower steps after it: stay.
   - Both directions hold at every level: heavy, some and routine.
   - The running model's level is the highest level whose tied family it is of.
   - A running model tied to no level reads as below every level.
-  - A run of lower steps: the next-step offer and each back offer invoking a skill, rated below the running level.
+  - A run of lower steps: the next step and one or more skill-invoking back offers, each below the running level.
   - Where the step down's model is not tied, or already runs: stay.
   - The directions differ because a project may hold its heavy model scarce: used when needed, never spent on lower steps.
 - **A raise:**
   - The session agent may raise the rating for one work item whose step asks more judgement than its rating says.
   - The raise holds for that work item alone; its reason stands in the cue, in one clause.
   - It never lowers a rating, and no cue names a level below the task's rating.
-  - A raise shows in the cue alone; an offer's sentence shows the project's rating.
+  - A raise shows in the cue alone; the cue's model and direction follow the raised level.
 - **The forms:**
   - `<level>` is the level's word, `<model>` the setting's value, `<own>` the running model's name as the host gives it.
-  - `<run-model>` is the model of a run of lower steps; `<k>` the count of its steps.
+  - `<run-model>` is the model of a run of lower steps; `<k>` counts its steps, the next step among them.
   - The session agent reads the forms below in their order; the first that holds gives the line.
   - No model is tied to the level: `Model for the next step: <level> judgement; no model is set for it.`
   - The host gives no name: `Model for the next step: <level> judgement, <model>.`

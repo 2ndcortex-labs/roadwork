@@ -883,6 +883,7 @@ function selftest() {
   const archiveTail = 'Typing this archives made-up-built (to move its intent, requirements document and source to the archive):';
   const r5 = page5(reg5);
   ok(r5.status === 0, `the levels page: exit ${r5.status}: ${(r5.stderr || '').trim()}`);
+  ok(!existsSync(join(reg5, 'config.json')), 'A51: a page on a register with no settings file writes none there');
   const L5 = (r5.stdout || '').split('\n');
   ok(levelAbove(L5, 'todo/made-up-ask') === '  next step: some judgement' && levelAbove(L5, 'todo/made-up-plan') === '  next step: routine judgement', 'A40: a level line above each work item\'s box, by its skill\'s starting rating');
   ok(levelAbove(L5, 'todo/made-up-build') === '  next step: heavy judgement', 'A41: a skill with no row in the part "The model cue" reads heavy; a row under the next heading counts for nothing');
@@ -907,6 +908,14 @@ function selftest() {
   unreadable("the rule's ratings table", "the rule's file gone", makeTree('levels-no-rule', null));
   unreadable("the rule's ratings table", "the rule's part gone", makeTree('levels-no-part', ruleText.replace('#### The model cue', '#### The model que')));
   unreadable('the setting task-ratings', "the config skill's script gone", makeTree('levels-no-config', ruleText, false));
+  // The config skill's script runs and fails: a settings file that is not JSON.
+  const reg8 = join(base, 'levels-bad-settings', 'roadwork');
+  mkdirSync(join(reg8, 'todo', 'unnavigated', 'made-up-bad'), { recursive: true });
+  writeFileSync(join(reg8, 'ordering.md'), '# Ordering\n');
+  for (const [f, text] of Object.entries({ 'todo.md': todo(''), 'intent.md': '_Not yet interviewed — placeholder._\n', 'spec.md': noSpec, 'plan.md': 'Not yet scoped.\n' })) writeFileSync(join(reg8, 'todo', 'unnavigated', 'made-up-bad', f), text);
+  writeFileSync(join(reg8, 'config.json'), 'not json\n');
+  const r8 = page5(reg8), L8 = (r8.stdout || '').split('\n');
+  ok(r8.status === 0 && underCounts(L8) === 'judgement levels unreadable: the setting task-ratings' && !L8.some((l) => /^ {2}next step: /.test(l) || / judgement — Typing this/.test(l)) && L8.includes('  /roadwork-intentify todo/made-up-bad'), `A52: a settings file that is not JSON: exit ${r8.status}, no level, the box as before, and "judgement levels unreadable: the setting task-ratings"`);
   // One box, and none.
   const reg6 = join(base, 'levels-one', 'roadwork'), reg7 = join(base, 'levels-none', 'roadwork');
   mkdirSync(reg7, { recursive: true }); writeFileSync(join(reg7, 'ordering.md'), '# Ordering\n');
