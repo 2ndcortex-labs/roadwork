@@ -213,6 +213,8 @@ These settings tie each rating level to a model, so a hand-back can say which mo
 
 - Every task is rated by the judgement it asks: `heavy`, `some` or `routine`.
 - The cue is one line above the first offer; it never switches anything, and only you switch models.
+- It says switch now for a higher level, step down for a run of lower steps, stay for one.
+- Each offer that runs a skill names its judgement level; the inventory page shows it and counts them.
 
 ### `model-heavy`
 
@@ -246,6 +248,7 @@ These settings tie each rating level to a model, so a hand-back can say which mo
 - **What it is for:** your project's own ratings for tasks whose starting rating does not fit it.
 - **When set:** each entry rates one skill for your project, in place of its starting rating in the rule.
   - An entry naming no skill rates nothing; the name is not checked.
+  - The cue, each offer's judgement level and the inventory page all read the new rating.
 - **When empty:** every task keeps its starting rating.
 - **How to set it:** `/roadwork-config task-ratings <skill>=<level> [<skill>=<level> …]`, the level `heavy`, `some` or `routine`.
   - Any other form, or a skill rated twice, is refused, and nothing is written.
