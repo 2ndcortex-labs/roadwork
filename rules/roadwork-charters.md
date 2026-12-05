@@ -1,0 +1,96 @@
+---
+paths:
+  - "**/roadwork/charter.md"
+  - "**/roadwork/atlases/*/charter.md"
+  - "**/roadwork-charter/**"
+---
+
+- **Charters.**
+  - A charter is the terms work is held to, at two levels: the roadwork folder's and an atlas's.
+  - The folder's charter:
+    - The roadwork folder may hold one charter of its own, `charter.md` at its root.
+    - It is optional; a roadwork folder without one is complete.
+    - It covers the nine parts the terms row "a charter" lists, in that order, for every atlas.
+    - No form is fixed; any part may be left out.
+    - It is the only terms for work under no atlas.
+    - No status touches the folder's charter: it is made, changed and read under every status.
+  - An atlas's charter:
+    - An atlas's charter, `atlases/<atlas-slug>/charter.md`, stays optional and states only what differs from the folder's.
+    - An earlier atlas's charter stays valid as it stands; its file is not changed, moved or read differently.
+  - Both levels:
+    - A charter placed by hand stays valid at either level, as does one replaced by hand.
+    - Every charter's words are the Operator's, at either level.
+    - A reader knows a charter by its file's presence, never by `atlas.md`.
+    - Each charter is enforced by nothing: a departure from it is said in one line, with its reason.
+    - Whether a charter rules work out, or a destination or a spec departs from one, is judged by meaning.
+    - That judgement is the session agent's reading; in doubt, the skill says so in one line and the Operator decides.
+  - Scope:
+    - Either half of scope, what is in or what is out, may be left out.
+    - A charter without a scope, or without a purpose, is complete.
+    - Of a charter's scope, only what it states as out rules work out.
+    - Work a charter does not name as in is not out by that.
+    - A reader reads what is in as information for its reading.
+  - A purpose beside a vision and an intent:
+    - A charter's purpose replaces neither a vision nor an intent.
+    - Where a charter's purpose differs from a vision or an intent, the vision and the intent hold.
+    - The difference is said in one line, naming the document, the difference and which holds.
+    - The Operator decides, and nothing is refused.
+    - The charter skill says that line before its draft.
+    - A reader that sees such a difference says it in one line of its reply, as it says a departure.
+  - Charters made before:
+    - A charter made before stays valid and is read as before.
+    - No skill rewrites a charter for the new parts.
+    - A charter made before gains a scope or a purpose only by the Operator: their own call of `/roadwork-charter`, or their edit by hand.
+    - In such a charter, a "What is out" heading is read as the out half of scope.
+  - The charter skill, `/roadwork-charter`:
+    - It makes, receives and changes a charter at either level; it is a tool and a maker skill.
+    - Its calls: bare; `folder`; `atlas <atlas-slug>`; either of the two with a document after it.
+    - The word `folder` or `atlas` comes first and is never read as a slug.
+    - Bare, it lists the folder's charter and each open atlas's as present or none, and writes nothing.
+    - A batch is refused: one charter per call.
+    - It ends with its next-step offer, the back offers and the fact suffix.
+  - Creating a charter, where none is there and no document is given:
+    - The skill interviews in `/roadwork-destination`'s pattern: rounds, one recommendation per question, the Operator's word deciding.
+    - It asks the nine parts; "nothing" is an answer and leaves the part out.
+    - Scope is asked as two questions, what is in and then what is out; the purpose is asked last.
+    - For an atlas, it reads the folder's charter first and asks only what differs.
+    - The draft is written from the Operator's answers, printed whole, and saved only on their confirm.
+    - The file holds the charter's words alone: no line of the skill's, no date, no changelog.
+  - Receiving and changing a charter:
+    - A document given — a path, a paste or an address — is received as the charter, with no interview.
+    - It is saved as given: bytes unchanged, or an address's text as fetched.
+    - Where a charter is there already, the document replaces it on the Operator's confirm, both shown first.
+    - A document that cannot be read refuses the call, for the causes the atlas skill names.
+    - With a charter there and no document, the skill reads it back whole and changes only what the Operator names.
+    - A change runs on the Operator's invocation only.
+    - A plain instruction to change a charter is filed as work, as any other.
+    - That work's step for the change is the Operator's own call of `/roadwork-charter`, offered and never run by the build.
+  - Status and refusals:
+    - An atlas's charter is made or changed while the atlas is pending or active.
+    - Under a suspended atlas the atlas call is refused, in the form "A refusal by status" states.
+    - An atlas call naming no open atlas is refused in one line.
+    - Nothing is written on a refusal.
+  - The atlas skill and a charter:
+    - It still takes a charter given with the three documents at an atlas's making.
+    - It never interviews, rewrites, edits or moves a charter.
+    - Its checklist's fourth line, `folder charter read`, reads met where the folder's charter was read at the call, or the folder holds none.
+  - Reading:
+    - The readers: the atlas skill, the destination skill, the spec skill, and the navigation where it reads further up.
+    - Each reads the folder's charter wherever it reads an atlas's; no other skill reads a charter.
+    - The charter skill's read of the charter it makes is apart.
+    - The folder's charter is read first, then the atlas's.
+    - Where the two differ, the atlas's holds for work under that atlas; following it is no departure.
+    - The destination skill reads the folder's charter for a destination under no atlas.
+    - The spec skill reads it for every work item; one under no destination is under no atlas.
+  - Recording:
+    - Each reading of the folder's charter is recorded where the reader records an atlas's; an atlas with none is recorded as "none".
+    - Where the folder holds no charter, the reader records none in one line, in its form below.
+    - Where the folder holds none, the reader's hand-back offers the charter skill once, after its own next-step offer.
+    - The offer: the sentence `The roadwork folder has no charter; nothing waits on one. Typing this makes one with you:` and the offer `/roadwork-charter folder`, on its invocation line, its id in its box.
+    - Over a missing charter, nothing is asked or refused.
+    - A record with no folder part stays in form until the skill that owns it writes it whole again — the atlas skill's next derivation, the destination skill's update, the spec skill's reconsideration — which then writes the part; no skill rewrites a record for the folder part alone.
+  - The records' forms:
+    - The atlas skill, above its `charter:` line: `folder charter: charter.md read <date>` or `folder charter: none`.
+    - The destination's intent, ending its line beginning `Destination:`: `Folder charter: charter.md read <date>.` or `Folder charter: none.`
+    - The spec's header, after the atlas's part: `Folder charter: <charter.md read <date> — what it bound> | none.`
+    - The sanity todo's line `**Destination intent read:**` adds `; folder charter: charter.md, <date>` or `; folder charter: none`.

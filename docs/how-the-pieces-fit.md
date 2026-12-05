@@ -8,7 +8,7 @@ The words below, and every word the skills use with you, are defined in the cons
 
 ## The rule
 
-`rules/roadwork-constitution.md`, called the constitution, is installed in your project as `.claude/rules/roadwork-constitution.md`. Claude Code loads rules from a project's `.claude/rules/`; the header of this one names the files it applies to, those in a `roadwork/` folder or a `roadwork-` skill's folder. It says how the register is laid out, which skill writes which file, how items are named and pointed at, how a skill offers the next step, and which helper agents a skill may hand work to. Every skill's `## Prerequisites` section requires the whole constitution in the session before the skill acts, and says how to find it when it is not.
+The constitution is a core and six level files, one upper level each: `roadwork-atlases.md`, `roadwork-charters.md`, `roadwork-destinations.md`, `roadwork-maps.md`, `roadwork-guidebooks.md` and `roadwork-externalities.md`, each installed in `.claude/rules/` under its own name, each with a header naming its own level's folders and skills. The core, `rules/roadwork-constitution.md`, is installed in your project as `.claude/rules/roadwork-constitution.md`. Claude Code loads rules from a project's `.claude/rules/`; the header of this one names the files it applies to, those in a `roadwork/` folder or a `roadwork-` skill's folder. It says how the register is laid out, which skill writes which file, how items are named and pointed at, how a skill offers the next step, and which helper agents a skill may hand work to. Every skill's `## Prerequisites` section says how to find the core and names the level files the skill reads; the core's bullet "Before a skill acts" requires the whole core, and each level file the skill names, in the session before the skill acts.
 
 ## The skills
 
@@ -35,4 +35,4 @@ Work moves through the skills in one order, each a command you may type and each
 - `README.md`, the overview and quickstart; `LICENSE`, the MIT License; `CHANGELOG.md`, the releases; `CONTRIBUTING.md`, how to propose a change; `.gitignore`; and `.github/workflows/check.yml`, the CI workflow.
 - `bin/` — `bin/check.mjs`, the checks CI runs.
 - `docs/` — `docs/install-and-update.md` and this page, `docs/how-the-pieces-fit.md`.
-- `rules/roadwork-constitution.md`, the rule; `skills/`, the skills; `agents/`, the agent files; and `skeleton/`, the register's skeleton.
+- `rules/`, the rule: its core, `rules/roadwork-constitution.md`, and its six level files; `skills/`, the skills; `agents/`, the agent files; and `skeleton/`, the register's skeleton.
