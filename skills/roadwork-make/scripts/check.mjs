@@ -169,22 +169,28 @@ function tools(ctx, fails) {
 }
 
 // --- the six shared checks, each over the tools -----------------------------------------------------------------------
+const PIN_KEYS = ['file', 'text', 'count', 'part', 'after'];
+const KEPT_KEYS = ['file', 'except'];
 function pins(t) {
   const list = t.pins.pins;
   if (!Array.isArray(list) || !list.length) return t.fail('pins.json: the key pins holds no entry');
   list.forEach((e, k) => {
     const at = `pins.json pins entry ${k + 1}`;
+    const odd = e && typeof e === 'object' ? Object.keys(e).find((x) => !PIN_KEYS.includes(x)) : undefined;
+    if (odd !== undefined) return t.fail(`${at}: holds the key "${odd}", none of ${PIN_KEYS.join(', ')}`);
     if (!e || typeof e.file !== 'string' || typeof e.text !== 'string' || !e.text || !Number.isInteger(e.count) || e.count < 0) return t.fail(`${at}: wants a file, a text and a whole count`);
     const text = t.read(t.tip, e.file);
     if (text === null) return t.fail(`${e.file}: missing at the branch's last commit (${at})`);
-    const n = count(e.part ? part(text, e.part) : text, e.text);
+    const scope = e.part === undefined ? text : part(text, e.part);
+    if (scope === null) return t.fail(`${e.file}: holds no part "${e.part}" (${at})`);
+    const n = count(scope, e.text);
     if (n !== e.count) t.fail(`${e.file}: the text of ${at} stands ${n} time(s)${e.part ? ` under "${e.part}"` : ''}, wanted ${e.count}: "${short(e.text)}"`);
-    if (e.after !== undefined && e.count > 0) {
+    if (e.after !== undefined) {
       const L = text.split('\n');
       const i = L.findIndex((l) => l.trim() === String(e.after).trim());
       const j = i < 0 ? -1 : L.findIndex((l, x) => x > i && l.trim() !== '');
       if (i < 0) t.fail(`${e.file}: holds no line "${short(e.after)}" (${at})`);
-      else if (j < 0 || !L.slice(j).join('\n').startsWith(e.text)) t.fail(`${e.file}: the text of ${at} is not the first line after "${short(e.after)}"`);
+      else if (e.count > 0 && (j < 0 || !L.slice(j).join('\n').startsWith(e.text))) t.fail(`${e.file}: the text of ${at} is not the first line after "${short(e.after)}"`);
     }
   });
 }
@@ -193,6 +199,8 @@ function kept(t) {
   if (!Array.isArray(list) || !list.length) return t.fail('pins.json: the key kept holds no entry');
   list.forEach((e, k) => {
     const at = `pins.json kept entry ${k + 1}`;
+    const odd = e && typeof e === 'object' ? Object.keys(e).find((x) => !KEPT_KEYS.includes(x)) : undefined;
+    if (odd !== undefined) return t.fail(`${at}: holds the key "${odd}", none of ${KEPT_KEYS.join(', ')}`);
     if (!e || typeof e.file !== 'string' || (e.except !== undefined && !Array.isArray(e.except))) return t.fail(`${at}: wants a file and, where given, a list except`);
     let b = t.read(t.base.base, e.file), x = t.read(t.tip, e.file);
     if (b === null) return t.fail(`${e.file}: missing at the base (${at})`);
@@ -255,7 +263,7 @@ function review(t) {
 async function demo(t, own) {
   const d = t.pins.demo;
   if (!d || ['brief', 'cases', 'output'].some((k) => typeof d[k] !== 'string') || !Array.isArray(d.allowed)) return t.fail('pins.json: demo wants brief, cases, output and a list allowed');
-  const expected = own['demo-expected'];
+  const expected = isOwn('demo-expected', own) ? own['demo-expected'] : undefined;
   if (typeof expected !== 'function') t.fail('checks.mjs: no own check demo-expected; a demonstration needs its own measure');
   const brief = t.here(d.brief), casesText = t.here(d.cases), outText = t.here(d.output);
   if (brief === null) t.fail(`${d.brief}: missing`);
@@ -267,6 +275,7 @@ async function demo(t, own) {
   let cases = null, out = null;
   if (casesText === null) t.fail(`${d.cases}: missing`);
   else { try { cases = JSON.parse(casesText).cases; } catch { t.fail(`${d.cases}: not JSON`); } }
+  if (Array.isArray(cases) && !cases.length) { t.fail(`${d.cases}: holds no case`); cases = null; }
   if (cases !== null && (!Array.isArray(cases) || cases.some((c) => !c || typeof c.id !== 'string'))) { t.fail(`${d.cases}: wants a list cases, each with an id`); cases = null; }
   if (outText === null) t.fail(`${d.output}: missing`);
   else { try { out = JSON.parse(outText); } catch { t.fail(`${d.output}: not JSON`); } }
@@ -291,7 +300,7 @@ async function loadOwn(itemDir) {
   for (const name of Object.keys(m)) if (SHARED.includes(name) || name === 'baseline-fails') throw new Usage(`checks.mjs exports "${name}", a name of the shared checker's own checks; the checker refuses it`);
   return m;
 }
-const isOwn = (name, own) => name !== 'default' && typeof own[name] === 'function';
+const isOwn = (name, own) => name !== 'default' && Object.hasOwn(own, name) && typeof own[name] === 'function';
 const knows = (name, own) => SHARED.includes(name) || name === 'baseline-fails' || isOwn(name, own);
 function usedChecks(ctx, own) {
   const p = ctx.pins;
@@ -304,7 +313,7 @@ async function runCheck(name, ctx, own) {
   const t = tools(ctx, fails);
   try {
     if (name === 'baseline-fails') await baselineFails(t, ctx, own);
-    else if (CHECKS[name]) await CHECKS[name](t, own);
+    else if (Object.hasOwn(CHECKS, name)) await CHECKS[name](t, own);
     else if (isOwn(name, own)) await own[name](t);
     else throw new Usage(`no check ${name}`);
   } catch (e) {
@@ -335,8 +344,11 @@ async function baselineFails(t, ctx, own) {
       const ctx2 = context(item, { anchor: ctx.anchor, tree, tip: ctx.tip });
       reasons = await runCheck(a.check, ctx2, await loadOwn(item));
     } catch (e) { reasons = [`error: ${e.message}`]; }
-    const names = reasons.find((r) => r.includes(a.file) || (a.in === 'item' && r.includes(path.basename(a.file))));
+    // A reason opening "error: " is a thrown error: the check never ran, so it never counts as the check shown failing.
+    const real = reasons.filter((r) => !r.startsWith('error: '));
+    const names = real.find((r) => r.includes(a.file) || (a.in === 'item' && r.includes(path.basename(a.file))));
     if (!reasons.length) t.fail(`${at}: the check passes on the altered copy, so it is not shown failing`);
+    else if (!real.length) t.fail(`${at}: the check did not run on the altered copy: ${short(reasons[0])}`);
     else if (!names) t.fail(`${at}: the check fails, but no reason names ${a.file}: ${short(reasons[0])}`);
     else say(`${at}: fails, as it must: ${short(names)}`);
   }
@@ -344,6 +356,7 @@ async function baselineFails(t, ctx, own) {
     if (c === 'baseline-fails' || !knows(c, own)) { t.fail(`pins.json fails-on-base ${c}: names no check the item can use`); continue; }
     const reasons = await runCheck(c, { ...ctx, tip: ctx.baseSha, tree: null, memo: new Map() }, own);
     if (!reasons.length) t.fail(`pins.json fails-on-base ${c}: the check passes with the base in the branch's place`);
+    else if (reasons.every((r) => r.startsWith('error: '))) t.fail(`pins.json fails-on-base ${c}: the check did not run with the base in the branch's place: ${short(reasons[0])}`);
     else say(`fails-on-base ${c}: fails, as it must: ${short(reasons[0])}`);
   }
 }
@@ -477,6 +490,18 @@ async function selftest() {
     ok(passes.length === 1 && passes[0].includes('the check passes on the altered copy'), 'baseline-fails fails: the check passes on the copy', passes);
     const other = await run('baseline-fails', item({ pins: { alterations: [...PINS.alterations, { check: 'kept', in: 'item', file: 'pins.json', find: '"except":["## Two"]', replace: '"except":[]' }] } }));
     ok(other.length === 1 && other[0].includes('no reason names pins.json'), 'baseline-fails fails: a reason for another cause', other);
+    const fails = async (name, dir, check, wants) => { const r = await run(check, dir); ok(wants.every((w) => r.some((x) => x.includes(w))), name, r); };
+    await fails('pins fails: part not found', item({ pins: { pins: [{ file: 'docs/guide.md', text: 'Pinned line.', count: 0, part: '## Three' }, { file: 'docs/guide.md', text: 'Gone line.', count: 0, after: 'No such line.' }] } }), 'pins', ['docs/guide.md: holds no part "## Three"', 'docs/guide.md: holds no line "No such line."']);
+    await fails('pins fails: unknown key', item({ pins: { pins: [{ file: 'docs/guide.md', text: 'Pinned line.', count: 1, parts: '## Two' }] } }), 'pins', ['pins.json pins entry 1: holds the key "parts"']);
+    await fails('kept fails: unknown key', item({ pins: { kept: [{ file: 'test.mjs', excepts: ['## Two'] }] } }), 'kept', ['pins.json kept entry 1: holds the key "excepts"']);
+    await fails('demo fails: no cases', item({ files: { 'demo-cases.json': JSON.stringify({ cases: [] }), 'demo-output.json': '{}' } }), 'demo', ['demo-cases.json: holds no case']);
+    await fails('demo fails: brief names another file', item({ files: { 'demo-brief.md': 'Read demo-cases.json and spec.md; write demo-output.json.\n' } }), 'demo', ['demo-brief.md: names spec.md']);
+    await fails('demo fails: brief lacks an allowed file', item({ files: { 'demo-brief.md': 'Read demo-cases.json.\n' } }), 'demo', ['demo-brief.md: does not name demo-output.json']);
+    await fails('demo fails: no demo-expected', item({ files: { 'checks.mjs': CHECKS_MJS.split('\nconst demoExpected')[0] + '\n' } }), 'demo', ['checks.mjs: no own check demo-expected']);
+    await fails('review fails: two dispositions', item({ files: { 'review-findings.md': `commit: ${tip}\nfiles: docs/guide.md, docs/new.md\nfindings: 1\n- F1 a made-up finding\n  disposition: rejected — a reason\n  disposition: fixed — a fix\n` } }), 'review', ['review-findings.md: F1 wants exactly one disposition line']);
+    await fails('review fails: numbering', item({ files: { 'review-findings.md': `commit: ${tip}\nfiles: docs/guide.md, docs/new.md\nfindings: 2\n- F1 one\n  disposition: rejected — a reason\n- F3 two\n  disposition: fixed — a fix\n` } }), 'review', ['review-findings.md: finding 2 is not numbered F2']);
+    await fails('baseline-fails fails: fails-on-base passes', item({ pins: { 'fails-on-base': ['pins', 'kept'] } }), 'baseline-fails', ['pins.json fails-on-base kept: the check passes with the base']);
+    await fails('baseline-fails fails: the check did not run', item({ pins: { alterations: [...PINS.alterations, { check: 'pins', in: 'item', file: 'pins.json', find: '"count":0}', replace: '"count":0,}' }] } }), 'baseline-fails', ['the check did not run on the altered copy: error: pins.json: not JSON']);
     const self = fileURLToPath(import.meta.url);
     const call = (dir, check = 'pins') => spawnSync(process.execPath, [self, check, '--item-dir', dir], { encoding: 'utf8', cwd: os.tmpdir() });
     const empty = tmp('check-selftest-empty-');
@@ -488,6 +513,8 @@ async function selftest() {
     ok(r3.status === 2 && r3.stdout.trim().endsWith('FAIL usage') && r3.stdout.includes('"pins"'), 'refusal: a shared name exported', r3.stdout);
     const r4 = call(sound, 'no-such-check');
     ok(r4.status === 2 && r4.stdout.trim().endsWith('FAIL usage'), 'refusal: no such check', r4.stdout);
+    const r7 = call(bare, 'constructor'), r8 = call(bare, 'toString');
+    ok([r7, r8].every((r) => r.status === 2 && r.stdout.trim().endsWith('FAIL usage')), 'refusal: a built-in name', [r7.stdout, r8.stdout]);
     const r5 = call(sound, 'pins'), r6 = call(wrong, 'pins');
     ok(r5.status === 0 && r5.stdout === 'OK pins\n' && r6.status === 1 && r6.stdout.trim().endsWith('FAIL pins'), 'the call: exit codes and last lines', [r5.stdout, r6.stdout]);
   } catch (e) {

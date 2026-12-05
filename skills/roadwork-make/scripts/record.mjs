@@ -64,7 +64,7 @@ function parse(argv) {
     } else if (o.step === null) o.step = a;
     else throw new Usage(`unexpected argument ${a}`);
   }
-  if (!OPTIONS[o.step]) throw new Usage(o.step === null ? 'no step' : `unknown step ${o.step}`);
+  if (o.step === null || !Object.hasOwn(OPTIONS, o.step)) throw new Usage(o.step === null ? 'no step' : `unknown step ${o.step}`);
   for (const k of Object.keys(o)) if (k.startsWith('--') && !OPTIONS[o.step].includes(k)) throw new Usage(`${k} is no option of ${o.step}`);
   if (o.over.length && o.step !== 'archive') throw new Usage(`--over is no option of ${o.step}`);
   if (!o.items.length) throw new Usage('--item-dir needs a value');
@@ -139,7 +139,9 @@ function go(it, o, date) {
   let ge = P.findIndex((l, k) => k > gi && l.startsWith('## '));
   if (ge < 0) ge = P.length;
   const section = P.slice(gi, ge);
-  const first = section.map((l) => /^- \[[ xX]\] (G\d+)\b/.exec(l)).find(Boolean);
+  // The working line's gate: the first whose box is unchecked; where every box is checked, the first gate.
+  const gateLines = section.map((l) => /^- \[([ xX])\] (G[A-Za-z0-9._-]*):/.exec(l)).filter(Boolean);
+  const first = gateLines.find((m) => m[1] === ' ') || gateLines[0];
   if (!first) refuse('the "## Gates" section of plan.md holds no gate');
   const gates = path.join(it.dir, 'GATES.md');
   if (isFile(gates)) refuse('GATES.md is there already');
@@ -152,7 +154,7 @@ function go(it, o, date) {
   return {
     writes: [
       [it.file, L.join('\n'), 'in-process and the status line'],
-      [wf, `${w}${w === '' || w.endsWith('\n') ? '' : '\n'}- ${it.ref} — since ${date}, by ${by}, at ${first[1]}\n`, `the line of ${it.ref}`],
+      [wf, `${w}${w === '' || w.endsWith('\n') ? '' : '\n'}- ${it.ref} — since ${date}, by ${by}, at ${first[2]}\n`, `the line of ${it.ref}`],
       [gates, `OWNS: **\nScope: ${scope}\n\n${section.join('\n')}`, `the ledger, from the "## Gates" section of plan.md`],
     ],
   };
@@ -164,13 +166,13 @@ function word(it, o, date) {
   const note = o['--note'];
   const writes = [];
   if (o['--gate'] !== undefined) {
-    if (!/^G\d+$/.test(o['--gate'])) throw new Usage('--gate needs G<n>');
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(o['--gate'])) throw new Usage('--gate needs a gate id, such as G<n>');
     const g = o['--gate'];
     const gf = path.join(it.dir, 'GATES.md');
     const G = readOr(gf);
     if (G === null) refuse('GATES.md is missing');
     const L = G.split('\n');
-    const a = L.findIndex((l) => new RegExp(`^- \\[[ xX]\\] ${g}:`).test(l));
+    const a = L.findIndex((l) => new RegExp(`^- \\[[ xX]\\] ${esc(g)}:`).test(l));
     if (a < 0) refuse(`GATES.md holds no gate ${g}`);
     let b = L.findIndex((l, k) => k > a && (/^- \[/.test(l) || /^#{1,6} /.test(l)));
     if (b < 0) b = L.length;
@@ -200,7 +202,8 @@ function archive(it, o, date) {
   if (path.basename(parent) === 'archive') refuse(`${it.ref} sits in an archive/ already`);
   const to = path.join(parent, 'archive', it.name);
   if (fs.existsSync(to)) refuse(`archive/ holds ${it.name} already`);
-  const writes = [], tail = [];
+  // The writes, by kind; their order is set at the return.
+  const recordW = [], keysW = [], orderingW = [], workingW = [], tail = [];
   let record = null;
   if (disp === 'shipped') {
     const spec = readOr(path.join(it.dir, 'spec.md'));
@@ -208,7 +211,7 @@ function archive(it, o, date) {
     else if (!spec.split('\n').some((l) => l.startsWith('_Not yet specified'))) {
       record = path.join(it.root, 'docs', 'context', `${it.name}.md`);
       if (fs.existsSync(record)) refuse(`docs/context/${it.name}.md is there already`);
-      writes.push([record, `_Decision record: ${it.ref}, graduated ${date}, disposition shipped; the item's spec.md verbatim below._\n\n${spec}`, 'the decision record']);
+      recordW.push([record, `_Decision record: ${it.ref}, graduated ${date}, disposition shipped; the item's spec.md verbatim below._\n\n${spec}`, 'the decision record']);
     }
   }
   // The item file.
@@ -219,7 +222,7 @@ function archive(it, o, date) {
   setKey(L, 'gated', '""', 'in-process');
   setKey(L, 'disposition', `"${disp}"`, 'gated');
   const blockers = listOf((getKey(L, 'blocked-by') || {}).value);
-  writes.unshift([it.file, L.join('\n'), 'the status line, in-process, gated and disposition']);
+  const itemW = [it.file, L.join('\n'), 'the status line, in-process, gated and disposition'];
   // ordering.md: the item's line struck, a group block left with no open line struck with it.
   const of = path.join(it.root, 'ordering.md');
   const O = fs.readFileSync(of, 'utf8').split('\n');
@@ -231,21 +234,25 @@ function archive(it, o, date) {
   else {
     strike(i);
     if (/^\s+/.test(O[i])) {
-      let h = i; while (h > 0 && !/^- /.test(O[h])) h--;
-      let e = h + 1; while (e < O.length && /^\s+\S/.test(O[e])) e++;
+      // A group block: its head, the last line above opening "- " at column 0, down to the next such line, a heading or
+      // the file's end; a blank line does not end it.
+      let h = i; while (h > 0 && !/^- /.test(O[h]) && !/^#{1,6} /.test(O[h])) h--;
+      let e = h + 1; while (e < O.length && !/^- /.test(O[e]) && !/^#{1,6} /.test(O[e])) e++;
       const open = O.slice(h + 1, e).some((l) => /^\s+- /.test(l) && !/^\s+- ~~/.test(l));
       // shortcut: a group's head line that is itself a work item's reference is never struck here, since its item may
       // be open; upgrade if heads come to be read from the register.
       if (/^- /.test(O[h]) && !/^- ~~/.test(O[h]) && !open && !/^- (?:[^\s~]\S*\/)?(?:todo|feature)\/[a-z0-9-]+(?= |$)/.test(O[h])) strike(h);
     }
-    writes.push([of, O.join('\n'), struck.size > 1 ? `the line of ${it.ref} struck, and its group block` : `the line of ${it.ref} struck`]);
+    orderingW.push([of, O.join('\n'), struck.size > 1 ? `the line of ${it.ref} struck, and its group block` : `the line of ${it.ref} struck`]);
   }
-  const mention = new RegExp(`(^|[\\s\`(])(?:[^\\s~\`(]\\S*/)?${esc(it.ref)}(?![a-z0-9-])`);
+  // A mention: the reference, with any prefix of path segments, the character before it and the one after it neither a
+  // letter, a numeral, "-" nor "/".
+  const mention = new RegExp(`(?:^|[^A-Za-z0-9/-])(?:[A-Za-z0-9._-]+/)*${esc(it.ref)}(?![A-Za-z0-9/-])`);
   O.forEach((l, k) => { if (!struck.has(k) && !/^\s*- ~~/.test(l) && mention.test(l)) tail.push(`left to you: the reason of ordering.md line ${k + 1}: ${l.trim()}`); });
   // working.md: the item's line removed.
   const wf = path.join(it.root, 'working.md');
   const W = readOr(wf);
-  if (W !== null) { const kept = W.split('\n').filter((l) => !lineRe(it.ref).test(l)); if (kept.length !== W.split('\n').length) writes.push([wf, kept.join('\n'), `the line of ${it.ref} removed`]); }
+  if (W !== null) { const kept = W.split('\n').filter((l) => !lineRe(it.ref).test(l)); if (kept.length !== W.split('\n').length) workingW.push([wf, kept.join('\n'), `the line of ${it.ref} removed`]); }
   // Dependents and former blockers.
   const unblocked = [];
   for (const r of register(it.root)) {
@@ -276,11 +283,16 @@ function archive(it, o, date) {
         if (!bl || unquote(bl.value) !== want) { setKey(R, 'blocker', want); changed = true; }
       }
     }
-    if (changed) writes.push([r.file, R.join('\n'), `blocked-by, blocking or blocker of ${r.ref}`]);
+    if (changed) keysW.push([r.file, R.join('\n'), `blocked-by, blocking or blocker of ${r.ref}`]);
   }
   for (const u of unblocked) tail.unshift(`unblocked: ${u}`);
-  return { writes, move: [it.dir, to], tail };
+  // The order, the costliest to redo by hand first and the cheapest last, so that a failure partway leaves the cheap
+  // ones: the item file (the Operator's words, the keys), the decision record, the other items' keys, the strike in
+  // ordering.md, the line out of working.md, and last the folder's move, one rename.
+  return { writes: [itemW, ...recordW, ...keysW, ...orderingW, ...workingW], move: [it.dir, to], tail };
 }
+
+const STEPS = { go, word, archive }; // looked up with Object.hasOwn alone, in parse
 
 // --- the call -----------------------------------------------------------------------------------------------------------
 function main(argv) {
@@ -291,10 +303,27 @@ function main(argv) {
     if (o.items.length > 1 || o.items[0].includes('&&')) refuse('a batch is refused: one item per run');
     const it = findItem(o.items[0]);
     const date = o['--date'] || today();
-    const plan = { go, word, archive }[o.step](it, o, date);
+    const plan = STEPS[o.step](it, o, date);
+    const rel = (f) => path.relative(it.root, f);
+    // Before the first write, every target checked writable where that is cheap: a file there, or else the folder it goes
+    // into, where that folder is there; the folder a move leaves and the one it enters. A failure is then a refusal.
+    const writable = (f) => { try { fs.accessSync(f, fs.constants.W_OK); return true; } catch { return false; } };
+    const targets = plan.writes.map(([f]) => (fs.existsSync(f) ? f : path.dirname(f)));
+    if (plan.move) targets.push(path.dirname(plan.move[0]), fs.existsSync(path.dirname(plan.move[1])) ? path.dirname(plan.move[1]) : path.dirname(path.dirname(plan.move[1])));
+    for (const f of targets) if (fs.existsSync(f) && !writable(f)) refuse(`${rel(f) || '.'} is not writable`);
+    const acts = plan.writes.map(([f, text, what]) => ({ name: rel(f), run: () => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); return `wrote ${rel(f)}: ${what}`; } }));
+    if (plan.move) acts.push({ name: `the move of ${rel(plan.move[0])} to ${rel(plan.move[1])}`, run: () => { fs.mkdirSync(path.dirname(plan.move[1]), { recursive: true }); fs.renameSync(...plan.move); return `moved ${rel(plan.move[0])} to ${rel(plan.move[1])}`; } });
     const out = [];
-    for (const [f, text, what] of plan.writes) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); out.push(`wrote ${path.relative(it.root, f)}: ${what}`); }
-    if (plan.move) { fs.mkdirSync(path.dirname(plan.move[1]), { recursive: true }); fs.renameSync(...plan.move); out.push(`moved ${path.relative(it.root, plan.move[0])} to ${path.relative(it.root, plan.move[1])}`); }
+    let k = 0;
+    try { for (; k < acts.length; k++) out.push(acts[k].run()); } catch (e) {
+      // A failure partway: what was written, what was not, the error.
+      for (const l of out) console.log(l);
+      console.log(`not written: ${acts.slice(k).map((a) => a.name).join(', ')}`);
+      console.log(`error: ${e.message}`);
+      console.log(`FAIL ${o.step}`);
+      process.exitCode = 1;
+      return;
+    }
     for (const l of [...out, ...(plan.tail || []), `OK ${o.step}`]) console.log(l);
     process.exitCode = 0;
   } catch (e) {
@@ -313,7 +342,7 @@ async function selftest() {
   const { spawnSync } = await import('node:child_process');
   const self = fileURLToPath(import.meta.url);
   const ok = (cond, name, detail) => { if (!cond) throw new Error(`${name}${detail === undefined ? '' : `: ${JSON.stringify(detail).slice(0, 400)}`}`); console.log(`ok ${name}`); };
-  const FM = (o = {}) => ['---', `blocker: ${o.blocker || 'no'}`, `blocking: ${o.blocking || '[]'}`, `blocked-by: ${o.blockedBy || '[]'}`, 'external: ""', 'group: [made-up-group-2031-01-01]', `in-process: "${o.inProcess || ''}"`, 'gated: ""', `disposition: "${o.disposition || ''}"`, 'road-level: ""', '---'].join('\n');
+  const FM = (o = {}) => ['---', `blocker: ${o.blocker || 'no'}`, `blocking: ${o.blocking || '[]'}`, `blocked-by: ${o.blockedBy || '[]'}`, 'external: ""', 'group: [made-up-group-2031-01-01]', `in-process: "${o.inProcess || ''}"`, `gated: "${o.gated || ''}"`, `disposition: "${o.disposition || ''}"`, 'road-level: ""', '---'].join('\n');
   const ITEM = (o) => `${FM(o)}\n# A made-up item\n\n**Status (2031-01-01):** spec and plan accepted 2031-01-01. Was: filed.\n\n**Owner:** the Operator.\n`;
   const GATES_PART = '## Gates\n- [ ] G1: it is built\n  VERIFY: automated check\n  CHECK: true\n  EXPECT: OK\n  EVIDENCE: pending\n- [ ] G2: the Operator finds it right\n  VERIFY: review\n  APPROVER: the Operator\n  EVIDENCE: pending\n\n### Notes\n- a note under the gates\n';
   const PLAN = `# Plan: made up\n\n## Order of work\n1. Build it.\n\n${GATES_PART}\n## Batching and governance\n- one shipment\n`;
@@ -372,8 +401,28 @@ async function selftest() {
     const evidence = /EVIDENCE: the Operator's word, 2031-02-03: "(.*)"; read in the reply/.exec(gatesAfter);
     const line = /\*\*Gate accepted \(2031-02-03, the Operator\):\*\* "(.*)" — read in the reply\n$/.exec(at(root, 'todo/unnavigated/a-made-up-item/todo.md'));
     refusal('word refuses: gate with a check', world({ 'todo/unnavigated/a-made-up-item/GATES.md': `OWNS: **\nScope: S.\n\n${GATES_PART}` }), ['word', '--label', 'Gate accepted', '--words', 'yes', '--gate', 'G1'], 'word');
+    const plan2 = PLAN.replace('- [ ] G1:', '- [x] G1:');
+    const rg1 = world({ 'todo/unnavigated/a-made-up-item/plan.md': plan2 });
+    const g1 = run(rg1, ['go', '--scope', 'S.']);
+    const rg2 = world({ 'todo/unnavigated/a-made-up-item/plan.md': plan2.replace('- [ ] G2:', '- [x] G2:') });
+    const g2 = run(rg2, ['go', '--scope', 'S.']);
+    ok(g1.code === 0 && g2.code === 0 && at(rg1, 'working.md') === `${WORKING}- ${ref} — since 2031-02-03, by the session agent, at G2\n` && at(rg2, 'working.md') === `${WORKING}- ${ref} — since 2031-02-03, by the session agent, at G1\n`, 'go writes: first unmet gate', [g1.out, g2.out]);
+    let rg;
+    refusal('go refuses: ledger there', world({ 'todo/unnavigated/a-made-up-item/GATES.md': 'OWNS: **\nScope: kept.\n' }), ['go', '--scope', 'S.'], 'go');
+    const G8A = 'OWNS: **\nScope: S.\n\n## Gates\n- [ ] G8a: reviewed\n  VERIFY: review\n  APPROVER: the Operator\n  EVIDENCE: pending\n';
+    rg = world({ 'todo/unnavigated/a-made-up-item/GATES.md': G8A });
+    const g3 = run(rg, ['word', '--label', 'Gate accepted', '--words', 'yes', '--gate', 'G8a']);
+    ok(g3.code === 0 && at(rg, 'todo/unnavigated/a-made-up-item/GATES.md') === G8A.replace('- [ ] G8a', '- [x] G8a').replace('EVIDENCE: pending', 'EVIDENCE: the Operator\'s word, 2031-02-03: "yes"'), 'word with gate writes: an id with a letter', g3.out);
+    const wordGate = (name, gates) => refusal(name, world({ 'todo/unnavigated/a-made-up-item/GATES.md': `OWNS: **\nScope: S.\n\n${gates}` }), ['word', '--label', 'Gate accepted', '--words', 'yes', '--gate', 'G2'], 'word');
+    wordGate('word refuses: gate met already', GATES_PART.replace('- [ ] G2:', '- [x] G2:'));
+    wordGate('word refuses: gate with no evidence line', GATES_PART.replace('APPROVER: the Operator\n  EVIDENCE: pending', 'APPROVER: the Operator'));
+    wordGate('word refuses: gate with no approver', GATES_PART.replace('  APPROVER: the Operator\n', ''));
+    rg = world();
+    const snap0 = snap(rg);
+    const builtIn = ['constructor', 'toString'].map((n) => spawnSync(process.execPath, [self, n, '--item-dir', path.join(rg, 'todo/unnavigated/a-made-up-item')], { encoding: 'utf8' }));
+    ok(builtIn.every((b) => b.status === 2 && b.stdout.trimEnd().endsWith('FAIL usage')) && snap(rg) === snap0, 'refusal: a built-in name', builtIn.map((b) => b.stdout + b.stderr));
     // archive
-    root = world();
+    root = world({ 'todo/unnavigated/a-made-up-item/todo.md': ITEM({ blockedBy: '[todo/a-made-up-blocker]', inProcess: '2031-01-05', gated: '2031-01-06: G2 — waits on a made-up thing' }), 'working.md': `${WORKING}- ${ref} — since 2031-01-05, by the session agent, at G2\n` });
     r = run(root, ['archive', '--disposition', 'decided', '--resolution', 'it was decided.', '--words', W, '--over', 'G2 unmet']);
     const archived = at(root, 'todo/unnavigated/archive/a-made-up-item/todo.md');
     const itemAfterArchive = ITEM({ blockedBy: '[todo/a-made-up-blocker]', disposition: 'decided' }).replace('**Status (2031-01-01):** spec and plan accepted 2031-01-01. Was: filed.', `**Status (2031-02-03):** archived 2031-02-03 — decided: it was decided.; the Operator's words: "${W}"\n- 2031-02-03, archived over: G2 unmet`);
@@ -389,6 +438,28 @@ async function selftest() {
     const r2 = run(root2, ['archive', '--disposition', 'decided', '--resolution', 'it was decided.', '--words', 'yes']);
     ok(r2.code === 0 && at(root2, 'ordering.md') === withOther.replace('  - todo/a-made-up-item — first; it unblocks todo/a-made-up-dependent', '  - ~~todo/a-made-up-item — first; it unblocks todo/a-made-up-dependent~~'), 'archive: group block with an open line left', at(root2, 'ordering.md'));
     ok(r.lines.filter((l) => l.startsWith('left to you')).join('\n') === 'left to you: the reason of ordering.md line 6: - main/todo/a-made-up-dependent — waits on todo/a-made-up-item', 'archive names the reasons left', r.out);
+    const arch = at(root, 'todo/unnavigated/archive/a-made-up-item/todo.md') || '';
+    ok(arch.split('\n').includes('in-process: ""') && arch.split('\n').includes('gated: ""') && !arch.includes('2031-01-05') && !arch.includes('2031-01-06'), 'archive empties in-process and gated', arch);
+    ok(at(root, 'working.md') === WORKING && r.out.includes(`wrote working.md: the line of ${ref} removed`), 'archive removes the working line', r.out);
+    const withBlank = ORDERING.replace('  - ~~todo/a-made-up-old', '\n  - todo/a-made-up-other — second\n  - ~~todo/a-made-up-old');
+    const root3 = world({ 'ordering.md': withBlank });
+    const r3 = run(root3, ['archive', '--disposition', 'decided', '--resolution', 'it was decided.', '--words', 'yes']);
+    ok(r3.code === 0 && at(root3, 'ordering.md') === withBlank.replace('  - todo/a-made-up-item — first; it unblocks todo/a-made-up-dependent', '  - ~~todo/a-made-up-item — first; it unblocks todo/a-made-up-dependent~~'), 'archive: group block with a blank line and an open line left', at(root3, 'ordering.md'));
+    const marked = ORDERING.replace('- todo/a-made-up-blocker — open\n', '- todo/a-made-up-blocker — after **todo/a-made-up-item**\n- todo/a-made-up-other — see [main/todo/a-made-up-item] and todo/a-made-up-item-two\n- todo/a-made-up-third — not todo/a-made-up-item-two, nor todo/a-made-up-items, nor x-todo/a-made-up-item\n');
+    const root4 = world({ 'ordering.md': marked });
+    const r4 = run(root4, ['archive', '--disposition', 'decided', '--resolution', 'it was decided.', '--words', 'yes']);
+    ok(r4.code === 0 && r4.lines.filter((l) => l.startsWith('left to you')).join('\n') === ['left to you: the reason of ordering.md line 6: - main/todo/a-made-up-dependent — waits on todo/a-made-up-item', 'left to you: the reason of ordering.md line 7: - todo/a-made-up-blocker — after **todo/a-made-up-item**', 'left to you: the reason of ordering.md line 8: - todo/a-made-up-other — see [main/todo/a-made-up-item] and todo/a-made-up-item-two'].join('\n'), 'archive names the reasons left: bold and bracketed', r4.out);
+    const root5 = world({ 'docs/teachme.md': 'made up\n' });
+    fs.chmodSync(path.join(root5, 'docs'), 0o555);
+    let r5;
+    try { r5 = run(root5, ['archive', '--disposition', 'shipped', '--resolution', 'built.', '--words', 'ship it']); } finally { fs.chmodSync(path.join(root5, 'docs'), 0o755); }
+    ok(r5.code === 1 && r5.lines.length === 4 && r5.lines[0] === 'wrote todo/unnavigated/a-made-up-item/todo.md: the status line, in-process, gated and disposition'
+      && r5.lines[1].startsWith('not written: docs/context/a-made-up-item.md, ') && r5.lines[1].endsWith(', ordering.md, the move of todo/unnavigated/a-made-up-item to todo/unnavigated/archive/a-made-up-item')
+      && r5.lines[2].startsWith('error: ') && r5.lines[3] === 'FAIL archive'
+      && at(root5, 'todo/unnavigated/a-made-up-item/todo.md').includes('archived 2031-02-03 — shipped: built.'), 'archive: a failure partway prints what was written', r5.out);
+    const root6 = world();
+    fs.chmodSync(path.join(root6, 'ordering.md'), 0o444);
+    try { refusal('archive refuses: a target not writable', root6, ['archive', '--disposition', 'decided', '--resolution', 'done.', '--words', 'yes'], 'archive'); } finally { fs.chmodSync(path.join(root6, 'ordering.md'), 0o644); }
     const status = /^\*\*Status \(2031-02-03\):\*\* archived 2031-02-03 — decided: it was decided\.; the Operator's words: "(.*)"$/m.exec(archived);
     ok(evidence && line && status && evidence[1] === W && line[1] === W && status[1] === W && r.out.includes(`wrote todo/unnavigated/a-made-up-item/todo.md`), 'words byte for byte', [evidence && evidence[1], line && line[1], status && status[1]]);
     root = world();
