@@ -36,6 +36,7 @@ Read the item folder whole. Produce a numbered list of findings:
 - **Gates:** every gate in `GATES.md` not met or abandoned, from
   `gate-check --status` (never from the checkboxes alone); if no
   `GATES.md` exists, say the item was never built here. A review gate accepted on the invocation's line (`… given G<n> accepted`) is recorded met in `GATES.md` first, its EVIDENCE the Operator's word, dated.
+  That record is written by one run of the make skill's script, `node <make skill>/scripts/record.mjs word --item-dir <item folder> --gate G<n> --label "Gate accepted" --words "<their words>"`.
 - **Gated:** for an item whose `gated` key is set — a build stopped from outside — one finding, `**Gated:** <the key's text>`, put to the Operator as the question whether to archive over the wait, the options archive as is (the wait recorded on the item file, the key emptied by the act), wait for the gate, or do not archive, the recommendation this skill's by the gate's state; this skill clears nothing itself.
 - **Dependents:** every item in the register whose `blocked-by` names this
   one, and whether archiving would unblock it.
@@ -60,6 +61,8 @@ started or claimed but not carried through — the shortfall is recorded,
 not hidden). The round closes with two offers in the offer form, in this order — `archive, <disposition>`, the recommended disposition, every finding's recommendation taken; `archive, <disposition> except:`, its text kept in its box, the same, the findings that differ listed after the colon, per item in a batch (`<item>.<n>`) — then one offer per other disposition the findings allow, the word alone; the word is the archive's, the act follows it. Directly above the first offer, each finding the word answers is restated simply. A disposition typed with the invocation (`archive, shipped` and the reference) is the round's answer. Do not archive on silence.
 
 ## 3. Archive — one act, on the Operator's word
+
+For one work item that is no cohortmeister, the places below that need no judgement are written by one run of the make skill's script, `node <make skill>/scripts/record.mjs archive --item-dir <item folder> --disposition <disposition> --resolution "<the resolution>" --words "<their words>"`; the resolution sentence, and the reasons of the ordering's other lines, which the script names, stay the session agent's.
 
 - Item file: status line "archived <date> — <disposition>: <resolution in
   one or two sentences, the Operator's words where they decided>";

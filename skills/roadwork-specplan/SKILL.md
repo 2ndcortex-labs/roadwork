@@ -395,7 +395,8 @@ automated check — and a manual gate its `APPROVER:` where established.
 Never a numerical threshold the intent did not give. Lint the ledger:
 node <unlazy>/scripts/gate-lint.mjs — it accepts both keys.
 The reality gate: the plan of an item with a folder referent carries it, written in the plan's Gates by `/roadwork-specplan` — the document the item's product, the referent the spec's folder; no per-item checker is needed for it; each `--allow` path and its reason on an `ALLOWED:` line under the gate, one per path.
-The optional gate: taken only where the spec writes risky logic — a branch, a loop, a parser, money or security — and struck otherwise; the make's default is unchanged.)
+The optional gate: taken only where the spec writes risky logic — a branch, a loop, a parser, money or security — and struck otherwise; the make's default is unchanged.
+Where the work is kept in a git repository, the make skill's shared checker, `node <make skill>/scripts/check.mjs <check> --item-dir <item folder>`, is available to a gate's CHECK: its checks pins, kept, bounds, own-check, review and demo read the item's `pins.json` and `base.json`, an item's own checks sit in its `checks.mjs`, and baseline-fails shows each can fail; it is never required.)
 
 ## Batching and governance
 <a list: where each change goes; who approves>
