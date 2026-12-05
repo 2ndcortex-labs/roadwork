@@ -100,6 +100,10 @@ paths:
   - One skill, many references on one line, separated by ` && ` (space, two ampersands, space).
   - A single reference is the one-element case.
   - Every skill splits its arguments on the separator.
+  - A line of several invocations is a chain, not a batch of references (the section "Offers", its part "The deferring chain").
+  - A part after the separator that opens with `/` is a unit of its own; any other part belongs to the invocation before it.
+  - The session agent splits a chain into its units before any skill reads its arguments.
+  - A skill that refuses a batch takes its place in a chain: it is handed one reference and refuses nothing for the chain.
   - Accepted by `/roadwork-verify-and-archive` and `/roadwork-make`, the two that can hold to one round for a whole batch.
   - Every other skill refuses more than one reference and names its reason in one line.
   - `/roadwork-tasksplit` is among them, one source at a time.
@@ -762,8 +766,68 @@ paths:
 - A unit's words bind to its own unit only.
 - The chain is the session agent's sequence; each unit is one skill call.
 - A skill that refuses batches still sees one reference.
-- A unit that stops for the Operator's word (a round, a review gate) ends the chain there.
-- The rest of the chain is re-offered in that hand-back.
+- A chain defers: each unit runs as far as it can without the Operator (the part "The deferring chain").
+- A batch of references to one skill is that skill's own and runs as its text says.
+
+#### The deferring chain
+- **What it is:**
+  - A chain is a line of several invocations, typed by the Operator or sent by its id.
+  - It runs each unit as far as it can without the Operator, then asks everything once.
+  - Only the Operator starts one; no unit starts the next by itself.
+  - The session agent is the one runner; the order is the chain's own.
+- **What defers:**
+  - Two approvals only: a spec's acceptance, and a build's review gate that the Operator approves.
+  - Each is asked at its unit's end and is one yes or no.
+  - A unit that ends at one, with nothing else unmet, is parked: its work is saved, and its question waits.
+  - No other question defers: a round, a read-back and an interview do not.
+- **What depends:**
+  - A unit depends on an earlier unit of the chain when it names the same item, or its item is blocked by that unit's item.
+  - These two cases and no other.
+- **Running:**
+  - No answer of the Operator's is assumed: a unit that needs one not yet given does not run.
+  - A unit that depends on a parked unit is skipped.
+  - A unit has failed where its skill refuses it, or its build ends with a gate unmet or abandoned that is not the Operator's review.
+  - A unit that depends on a failed unit is skipped, and so is one that depends on a skipped unit.
+  - Every other unit still runs.
+  - A parked build is not built: built stays every gate met, and it unblocks nothing.
+  - A unit's own hand-back is not printed at its end; the chain hands back once.
+- **Held units:**
+  - A unit that opens an interview is held: it is not started, wherever it stands in the chain.
+  - A unit that meets, mid-run, a question that does not defer is held at that question.
+  - Units that open one: the interview's skill, the idea skill, a maker skill's interview, an archive whose word is not in its unit.
+  - A unit that depends on a held unit is skipped.
+- **The hand-back:**
+  - One, at the chain's end, read from the roadwork folder at that moment.
+  - First, one line per unit, in the chain's order: its invocation, then its result.
+  - The results: ran to its end; parked, with its question; held, with its question.
+  - Or: skipped, with the unit it waits on; failed, with its reason.
+  - Then, per parked unit, what its skill's hand-back prints before its offers.
+  - Its documents are shown as the part "The document before the offers" states.
+- **The list:**
+  - After those, one list of the parked questions, each with its item, in the chain's order.
+  - Approvals first; a held unit's question last.
+  - Nothing is skipped silently.
+- **Answering:**
+  - The list is answered as a hand-back waiting on more than one word is (the part "Form of an invocation").
+  - Each question's offer is its unit's own next-step offer, carrying the word.
+  - A spec's: `/roadwork-make <ref> given spec accepted`; a review gate's: `/roadwork-verify-and-archive <ref> given G<n> accepted`.
+  - First, one offer answering all: those offers joined with ` && `, in the list's order.
+  - Then its twin ending ` except:`, the Operator listing after the colon what they answer differently.
+  - Then one offer per question, its restatement bullet directly above its sentence.
+  - One question alone has its one offer and no twin.
+- **The offers' place:**
+  - These offers stand in the next-step offer's place, the first of them O1.
+  - Then one offer per skipped unit, and per held unit that is not opened: its own invocation, re-offered.
+  - The offer answering all is itself a chain and defers the same way.
+- **The interview last:**
+  - Where units are held, the first of them opens after the list and its offers, as its skill's text opens it.
+  - A second held unit is re-offered, never opened: the Operator holds one interview at a time.
+  - Where one opens, the hand-back prints no back offers and no batch offer.
+  - Where none is held, both follow, as in every final hand-back.
+- **After the session:**
+  - A parked question lives in the roadwork folder, never in the session: the spec proposed, the gate unmet in the ledger.
+  - It is read again from there and offered at the next hand-back, by the back offers' states.
+  - Its answer is a new run of its skill, which reads the roadwork folder as it then is.
 
 #### The code box
 - Every offer — next step, back, batch — is printed in its own fenced code box.
@@ -782,14 +846,31 @@ paths:
 - Always O1.
 
 #### The back offers
-- **What qualifies:** the open items in flight, by the six states of `/roadwork-ingest` §5b:
+- **What qualifies:** the open items in flight, by the nine states of `/roadwork-ingest` §5b:
   - interview open
   - intent accepted
+  - a spec awaiting its acceptance
+  - a rethink due
   - awaiting the go
+  - a review gate awaiting the Operator's word
   - built, to be verified and archived
   - archive interview open
   - a spark's round open
-- **Excluded:** the instant item; the item O1 names.
+- **A spec awaiting its acceptance:**
+  - A spec written and not accepted, its fresh-eyes review recorded and its plan written.
+  - Offered as `/roadwork-make <ref> given spec accepted`.
+- **A review gate awaiting the Operator's word:**
+  - An item in process, `gated` empty, with a gate unmet, whose every unmet gate is one the Operator approves.
+  - Offered as `/roadwork-verify-and-archive <ref> given G<n> accepted`, several gates as `given G<n> and G<m> accepted`.
+- **A rethink due:**
+  - An accepted spec, not in process, whose item file says a rethink is due.
+  - Offered as `/roadwork-specplan <ref>`, in place of the make; such an item is not awaiting the go.
+- **The rethink line:**
+  - `**Rethink due (<YYYY-MM-DD>, by /roadwork-make | the Operator):** <the reason>`, the Operator's as `"<their words>" — <the reason>`.
+  - Written by `/roadwork-make` where a cohort member reverts, and by the session agent on the Operator's word; by nothing else.
+  - A rethink is due while the item file's last such line has no `**Rethink done` line after it.
+  - The reconsideration writes `**Rethink done (<YYYY-MM-DD>, by /roadwork-specplan):** reconsidered`.
+- **Excluded:** the instant item, and after a chain every unit's item; the item O1 names.
 - **Order — navigation first, `ordering.md` second:**
   - The Operator works one navigation at a time.
   - First: items of the instant item's destination (the destination named on its item file; `unnavigated` counts as one).
@@ -799,20 +880,26 @@ paths:
 - **Count:** following the next offer, at most 4 back offers, plus the batch offer.
 
 #### The batch offer
-- **What it is:** one offer joining, in run order, every offer above that can run through to its end without the Operator mid-run.
+- **What it is:** one offer joining, in run order, every offer above that can run without the Operator to its end or to a parked approval; it runs as a deferring chain.
 - **A unit qualifies when all three hold:**
-  - it waits on no word, or its word is in the offer;
+  - it waits on no word, or its word is in the offer, or the one word it will wait on is an approval that defers;
   - its item is not blocked at the moment the unit would run: `blocked-by` empty or naming only built items, `external` empty, no open cohort holding it;
   - its skill would not refuse it at §0 for any other reason the agent can read now (a placeholder spec, `in-process` already set).
+- **A foreseen stop:**
+  - A unit foreseen to park qualifies: it goes in, and the chain's hand-back names it as parked.
+  - A unit that depends on one foreseen to park is left out and stays as its own offer above.
+  - Foreseen is read now from the item's files: a spec-and-plan run on an accepted intent; a make whose plan holds a gate the Operator approves.
 - **Blocking across units:**
   - A unit that clears another unit's block (a verify-and-archive of its blocker, a make that builds it) runs before the unit it unblocks; the offer is ordered so.
   - A unit still blocked after every unit before it has run is left out of the offer and stays as its own offer above.
   - A unit whose item would be blocked by a unit in the same offer that has not yet run is placed after it, never before.
-- **Stopping:** a unit that stops for the Operator's word, or that a skill refuses when run, ends the chain there; the units after it are re-offered in that hand-back, nothing skipped silently.
+- **Stopping:** nothing ends the chain: a unit that parks or fails is named, its dependents are skipped and re-offered, and the rest run (the part "The deferring chain").
 - **Omitted** when fewer than two units qualify, with one sentence:
   - "No batch offer: every offer above waits on a word of its own."
   - "No batch offer: the offers above block one another."
-  - or "No batch offer: one offer only."
+  - "No batch offer: one offer only."
+  - or "No batch offer: one offer can run; the other is blocked."
+  - The fourth where one unit qualifies and another is left out as blocked; "the others are blocked" where several are.
 - The last offer; carries the last id.
 
 #### Ids
@@ -909,7 +996,7 @@ paths:
 
 #### Step by step
 1. Write the next-step offer the skill's text mandates, on its invocation line; its box holds its id, O1. Above it, write the model cue (the part "The model cue").
-2. Read `working.md` and every open item's four files and `GATES.md`; classify each into one of the six states or none.
+2. Read `working.md` and every open item's four files and `GATES.md`; classify each into one of the nine states or none.
 3. Drop the instant item and O1's item.
 4. Split: the instant item's destination first, the rest after; within each, `ordering.md` position; sparks last.
 5. Take the first four. Write each as `/<skill> <ref> [<own word>] [given <prior word>]` on its invocation line, its sentence above and its box below; ids O2 onward.
@@ -1064,6 +1151,8 @@ To archive the item:
 | the way-back offers | Back offers | After an interruption, up to four open steps offered, most recent first. |
 | the item's folder name | Item name | The kebab-case name chosen when the item is filed, in your words, never reused. |
 | several at once | Batch invocation | Several references on one line joined with ` && `, run as one command where the skill allows it. Nothing to do with a shipment (Batch): this batch is of references. |
+| a chain of commands | Deferring chain | Several commands on one line joined with ` && `, started only by you; each runs as far as it can without you, and everything that waits on you is asked once, at the end. |
+| a parked question | Parked | An approval a chain's unit ended at — a spec's acceptance or a build's review you give; listed at the chain's end, kept in the roadwork folder, and offered again until you answer. |
 | a list-only call | Bare call | A skill typed with nothing after it lists instead of acting and writes nothing; the help skill prints its overview, the config skill lists every setting and asks only for an empty one that is not optional, today none. |
 | how offers look | Offer form | Anything you are invited to type is printed on a line of its own, with one sentence saying what typing it does and its number alone in a code box under it, or offered as a choice to tick; an offer you must complete keeps its text in the box; a document already saved is named by its path before the offers, for you to read in its file, or printed whole where the setting `review-mode` reads `chat`; one not yet saved is printed whole; a word of the step before rides the invocation after `given`. |
 | the fact at the end | Fact suffix | Now and then a hand-back ends with one fact about the system and a box holding the command that explains it. |
@@ -1125,7 +1214,9 @@ To archive the item:
 - **Verification round** — `/roadwork-specplan`'s fresh-eyes check: eight predefined questions on the spec, seven on the plan, one fresh reader each — run as one workflow where the host runs workflows, each a reader on the model family the setting `subagent-reader` names at the effort the session agent judges for the documents, findings in one bounded shape (file, line, one sentence, an empty disposition slot; at most eight; "clean" as none), sub-agents the fallback — findings incorporated or rejected with a reason and recorded in the document by the session agent; one round per document.
 - **Back offers** — the second offer line of the four interrupting skills: up to four open lifecycle steps in flight, most recent first, read from the roadwork register; offers, never runs; each preceded by one sentence saying what typing it does.
 - **Item name** — the kebab-case folder name of an item, chosen at ingest in the Operator's words, the last part of its reference (`todo/<item-name>`, `main/<kind>/<item-name>`); never reused; never a skill name. "Slug" is a generic word, not the register's term; the register names its slugs by their bearer — `<destination-slug>`, `<map-slug>`, `<guidebook-slug>`, `<atlas-slug>`.
-- **Batch invocation** — one skill, many references on one line, separated by ` && `; accepted by `/roadwork-verify-and-archive` and `/roadwork-make`, and by `/roadwork-ingest` for a spark batch only (sparks of one home, converting into one item — the bare `/roadwork-spark` lists them grouped), refused by the rest with a reason; offers are printed in the offer form, related ones combined.
+- **Batch invocation** — one skill, many references on one line, separated by ` && `; accepted by `/roadwork-verify-and-archive` and `/roadwork-make`, and by `/roadwork-ingest` for a spark batch only (sparks of one home, converting into one item — the bare `/roadwork-spark` lists them grouped), refused by the rest with a reason; offers are printed in the offer form, related ones combined. A line of several invocations is a chain, not a batch invocation: the entry **Deferring chain**.
+- **Deferring chain** — a line of several invocations joined with ` && `, started only by the Operator; the session agent runs each unit as far as it can without the Operator and hands back once: a unit ending at a spec's acceptance or the Operator's review gate is parked, a unit depending on a parked, failed, held or skipped one is skipped and named, an interview is held to the last; the part "The deferring chain".
+- **Parked** — a chain's unit that ended at an approval that defers, its work saved and its question waiting; listed at the chain's end with its item, answered by its unit's own next-step offer carrying the word, read again from the roadwork folder at the next hand-back; a parked build is not built.
 - **Bare call** — a skill invoked with no argument lists instead of acting — `/roadwork-spark` the open sparks grouped for conversion, `/roadwork-destination` the destinations with their state — navigated, built or not navigated — and the telling under each done one, `/roadwork-make` the make-eligible items with their goes and the ineligible with their reasons; a bare call writes nothing.
 - **Sub-agent types** — the six helpers a skill may dispatch, defined in the bullet "Sub-agents and their models": **reader** (a document against one question), **finder** (one fact from the project), **explorer** (where a thing lives), **researcher** (outside sources), **builder** (a deliverable under a ledger), **reviewer** (a change against its brief); each runs on the model family its `subagent-<type>` setting names, the type chosen by the session agent at invocation unless a skill's step names it, the effort the session agent's judgement, the return evidence the session agent accepts or rejects.
 - **Model family** — a vendor's line of models named without a release — `haiku`, `sonnet`, `opus`, `fable`, or another vendor's; the value of a `subagent-<type>` setting; the newest release the host offers is assumed at dispatch.

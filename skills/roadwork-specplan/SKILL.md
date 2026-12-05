@@ -445,7 +445,7 @@ A reconsidered spec is proposed, not accepted, and the previous go ends:
 clear the item's `in-process` and `gated` (the latter with its `**Gated cleared (<date>, by the reconsideration):** <what now holds>` line on the item file where it was set), remove its `working.md` line if present,
 and set the item file's status line to "reconsidered <date>; the
 previous go ended; awaiting acceptance and a new go". Say so in the
-reply.
+reply. Where the item file's last `**Rethink due` line has no `**Rethink done` line after it, append `**Rethink done (<date>, by /roadwork-specplan):** reconsidered`.
 
 ## 4. Hand back — concerns first
 
@@ -483,6 +483,8 @@ O<n>
 
 Where the folder holds a charter, this offer is not printed. Over a missing charter nothing is asked or refused.
 End with the back offers as `/roadwork-ingest` §5b computes them — up to four, most recent first, as offers only. Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
+
+In a chain of several invocations this hand-back is not printed at the unit's end: the run ends at the spec's acceptance, parked, and the chain hands back once (the constitution's part "The deferring chain").
 
 **Files the make will touch.** After the two documents and before the restatement and the offers, under the heading "Files the make will touch", one list: every existing file the make will change and every file it will create, one line each — the path, then in parentheses at most eight words, verb first, what is done to that file, never why. The list is of the project's files the build changes or creates; the chain's own bookkeeping is left out — the item's folder and everything the lifecycle writes there (the item file, the spec's and plan's status lines, the ledger, `base.json`, the checker and its records), the register's `ordering.md` and `working.md`, and any folder a check makes outside the project; a product the build writes elsewhere in the register (a guidebook, a graduated document) is a project file and is listed. Where nothing remains, the list is the one line "none: the build writes only the chain's own records". Drawn from the spec's Design, the plan's "touches:" clauses, the Stack's "Creates:" line and the files the gates' commands name; a file no document names by path is listed by its function, one line per file where the plan knows them one by one, one line for a group otherwise ("Script(s) to sort and combine the data"). Before printing, compare the list to the plan's lines: every path a "touches:" clause, the "Creates:" line or a gate's command names is in it, the excluded bookkeeping apart. The list binds nothing and is printed, never written to a file; the make's hand-back and the archive round do not reprint it.
 
