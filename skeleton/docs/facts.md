@@ -82,3 +82,5 @@ One fact per numbered line, in plain words, ending with the term `/roadwork-help
 79. A waypoint is reached when every work item under it is archived; the archive that reaches it tells you so and offers your acceptance, and nothing ever waits on a waypoint. — Waypoint
 80. Every offer has a number, and typing the number alone sends the whole offer. — Offer form
 81. A hand-back says which model the next step suits, by the judgement the step asks; you tie each level to a model in the settings, and only you switch. — Model cue
+82. Several commands joined with ` && ` run each as far as it can without you, and everything that waits on you is asked once, at the end. — Deferring chain
+83. A spec awaiting your acceptance, or a build awaiting your review, is offered again at every hand-back until you answer; nothing depends on the session that asked. — Parked
