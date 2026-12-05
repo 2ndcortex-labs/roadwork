@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // check — the Roadwork repository's own checks, the ones CI runs. Node only, no dependencies.
-// Usage: node bin/check.mjs [anchors | skills | terms | selftests | words | agents | settings | ratings | all]   (default: all)
+// Usage: node bin/check.mjs [anchors | skills | terms | selftests | words | agents | settings | ratings | rule-files | all]   (default: all)
 // Prints "OK <mode>" for each passing mode and one "FAIL <mode> <what>" line per failure; exit 0 only when all pass,
 // 1 when any fails, 2 on a usage error. Reads the Roadwork repository's files wherever it is run from; writes only into folders it
 // makes under the system's temporary folder (the self-tests' working folder and the compiled Python files; the settings mode's file holding {}), never
@@ -30,13 +30,17 @@ function walk(dir, out = []) {
 }
 const lastLine = (s) => String(s || '').trim().split('\n').pop() || '';
 const CONSTITUTION = at('rules', 'roadwork-constitution.md');
+// The constitution is its core and six level files beside it; the modes that read the rule read them joined, the core
+// first. A missing level file reads as empty here and is the mode rule-files' failure.
+const LEVEL_FILES = ['roadwork-atlases.md', 'roadwork-charters.md', 'roadwork-destinations.md', 'roadwork-maps.md', 'roadwork-guidebooks.md', 'roadwork-externalities.md'];
+const readRule = () => { const c = read(CONSTITUTION); return c === null ? null : [c, ...LEVEL_FILES.map((f) => read(at('rules', f)) || '')].join('\n'); };
 
 // (1) anchors — every anchor of the skeleton present: the register's own files and docs, the anchors the
 // constitution's Folders bullet lists below the top, and spark/archive/CLAUDE.md, which its rule "every archive/
 // under one carries an anchor" requires though the list omits it.
 function anchors(fail) {
   const own = ['CLAUDE.md', 'ordering.md', 'working.md', 'docs/teachme.md', 'docs/facts.md', 'docs/settings.md'];
-  const c = read(CONSTITUTION);
+  const c = readRule();
   if (c === null) { fail('rules/roadwork-constitution.md missing, so its anchor list cannot be read'); return; }
   const line = c.split('\n').find((l) => l.includes('The anchors below the top are'));
   const listed = line ? [...line.matchAll(/`([^`\s]+\/CLAUDE\.md)`/g)].map((m) => m[1]) : [];
@@ -71,7 +75,7 @@ const TERMS_ALLOW = [
   'Easteregg', // the one glossary entry with no row, by design
 ];
 function terms(fail) {
-  const c = read(CONSTITUTION);
+  const c = readRule();
   if (c === null) { fail('rules/roadwork-constitution.md missing'); return; }
   const L = c.split('\n');
   const ti = L.findIndex((l) => /^# Terms\b/.test(l));
@@ -202,7 +206,7 @@ function settings(fail) {
 // and names no skill folder that does not exist.
 const LEVELS = ['heavy', 'some', 'routine'];
 function ratings(fail) {
-  const c = read(CONSTITUTION);
+  const c = readRule();
   if (c === null) { fail('rules/roadwork-constitution.md missing'); return; }
   const L = c.split('\n');
   const pi = L.findIndex((l) => /^#### The model cue\s*$/.test(l));
@@ -221,7 +225,47 @@ function ratings(fail) {
   for (const f of folders) if (!seen.has(f)) fail(`the skill ${f} has no row in the ratings table`);
 }
 
-const MODES = { anchors, skills, terms, selftests, words, agents, settings, ratings };
+// (9) rule-files — the split of the constitution: every rules/roadwork-*.md but the core is one of the six level files,
+// and all six exist; every file a skill names after "this skill reads:" exists in rules/; every level file is named by
+// at least one skill; every roadwork- skill's two opening sections hold exactly the short form the core's bullet "Before
+// a skill acts" names; the core holds one pointing line per moved bullet.
+const OPENING_HEAD = 'The constitution\'s core, `roadwork-constitution.md`, is found by walking up from the working directory: at each folder, `.claude/rules/roadwork-constitution.md`; the first found is read whole, once. If no folder holds it, tell the Operator this vital information is missing and refuse to run this skill. Then follow its bullet "Before a skill acts". Beyond the core, this skill reads: ';
+const OPENING_SUB = 'As the constitution\'s bullet "Sub-agents and their models" states, its part "In every skill".';
+const MOVED = [['Atlases', 'roadwork-atlases.md'], ['Charters', 'roadwork-charters.md'], ['Destinations', 'roadwork-destinations.md'], ['Waypoints', 'roadwork-destinations.md'], ['Maps', 'roadwork-maps.md'], ['Guidebooks', 'roadwork-guidebooks.md'], ['Externalities and their notices', 'roadwork-externalities.md']];
+function ruleFiles(fail) {
+  const inRules = isDir(at('rules')) ? fs.readdirSync(at('rules')).filter((n) => /^roadwork-.*\.md$/.test(n)) : [];
+  for (const n of inRules) if (n !== 'roadwork-constitution.md' && !LEVEL_FILES.includes(n)) fail(`rules/${n} is not one of the six level files`);
+  for (const n of LEVEL_FILES) if (!inRules.includes(n)) fail(`rules/${n} missing`);
+  const named = new Set();
+  for (const name of subdirs(at('skills')).filter((n) => n.startsWith('roadwork-'))) {
+    const t = read(at('skills', name, 'SKILL.md'));
+    if (t === null) continue; // the mode skills says so
+    const L = t.split('\n');
+    const a = L.indexOf('## Prerequisites'), s = L.indexOf('## Sub-agents');
+    const e = L.findIndex((l, k) => k > s && /^#{1,6} /.test(l));
+    if (a < 0 || s < a || e < 0) { fail(`skills/${name}/SKILL.md: its two opening sections are not found`); continue; }
+    const got = L.slice(a, e).join('\n');
+    const m = got.match(/this skill reads: (.*)\.\n/);
+    const list = m ? m[1] : '';
+    const files = list === 'nothing' ? [] : [...list.matchAll(/`([^`]+)`/g)].map((x) => x[1]);
+    const form = list === 'nothing' || (files.length > 0 && list === files.map((f) => `\`${f}\``).join(', '));
+    const want = ['## Prerequisites', '', `${OPENING_HEAD}${list}.`, '', '## Sub-agents', '', OPENING_SUB, ''].join('\n');
+    if (!m || !form || got !== want) fail(`skills/${name}/SKILL.md: its opening is not the short form`);
+    for (const f of files) {
+      named.add(f);
+      if (!isFile(at('rules', f))) fail(`skills/${name}/SKILL.md names ${f}, which rules/ does not hold`);
+    }
+  }
+  for (const n of LEVEL_FILES) if (!named.has(n)) fail(`rules/${n} is named by no skill`);
+  const c = (read(CONSTITUTION) || '').split('\n');
+  for (const [b, f] of MOVED) {
+    const line = `- **${b}** — in the level file \`${f}\`, read by the skills that name it.`;
+    const n = c.filter((l) => l === line).length;
+    if (n !== 1) fail(`the core holds the line pointing to the bullet "${b}" ${n} times, not once`);
+  }
+}
+
+const MODES = { anchors, skills, terms, selftests, words, agents, settings, ratings, 'rule-files': ruleFiles };
 const arg = process.argv.slice(2);
 if (arg.includes('--help') || arg.includes('-h')) {
   process.stdout.write(`Usage: node bin/check.mjs [${Object.keys(MODES).join(' | ')} | all]   (default: all)\n`);
