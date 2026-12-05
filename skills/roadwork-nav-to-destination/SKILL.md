@@ -192,9 +192,9 @@ written follows their answer, folded in this order:
 
 The hand-back of §7 says which work items moved between waypoints, and why.
 
-Close with three blocks in this order: `go with recos` — nothing to add,
+Close with three offers in the offer form, in this order: `go with recos` — nothing to add,
 proceed as proposed; `go with recos except:` — proceed except as listed
-after the colon; `no, no` — the pair alone, the proposals answered by
+after the colon, its text kept in its box; `no, no` — the pair alone, the proposals answered by
 hand.
 
 ## 4. File every item through `/roadwork-ingest`

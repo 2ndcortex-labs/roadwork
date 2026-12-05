@@ -158,11 +158,17 @@ Why: repeating work is defined once, before any work starts.
 ➡️ <one suggested kind> (the agent's reading of the documents) | none of the suggested kinds fits; type the kind (the agent's reading of the documents)
 ```
 
-Then the round closes with two boxes, each after one sentence: typing the first takes every recommendation as given; typing the second, completed after its colon with the short names whose answers differ and those answers, takes the rest.
+Then the round closes with two offers in the offer form: typing the first takes every recommendation as given; typing the second, completed after its colon with the short names whose answers differ and those answers, takes the rest.
+
+**O1** — Typing this takes every recommendation as given (to record each recommendation as your word, marked as the agent's reading).
+
+`go with recos`
 
 ```
-go with recos
+O1
 ```
+
+**O2** — Typing this, completed after its colon with the short names whose answers differ and those answers, takes the rest (to record your answers as typed and the other recommendations as taken).
 
 ```
 go with recos except:
@@ -191,14 +197,22 @@ go with recos except:
 - In doubt on either, it says so in the same line. Where both hold, both lines are printed, one after the other.
 - The lines read `Two atlases: <the reading, one clause>. Recommended: split this into two atlases, each made by its own call.` and `Already housed: <atlas-slug> covers this work — <the reading, one clause>. Recommended against a new atlas: use <atlas-slug>.`, each ending `In doubt: <why>.` where the agent is in doubt.
 
-In either case two boxes follow, each after one sentence: typing the first writes the atlas as answered; typing the second writes nothing and ends the call.
+In either case two offers in the offer form follow: typing the first writes the atlas as answered; typing the second writes nothing and ends the call.
+
+**O1** — Typing this makes the atlas (to write it as answered).
+
+`make the atlas`
 
 ```
-make the atlas
+O1
 ```
 
+**O2** — Typing this stops the call (to write nothing and end the call).
+
+`stop`
+
 ```
-stop
+O2
 ```
 
 The Operator decides; the skill refuses nothing. In no other case is a second word asked: with neither line, the atlas is written as answered.
@@ -309,7 +323,7 @@ One atlas per call; the three documents, the charter where given, made by `/road
 `/roadwork-atlas <atlas-slug> scope` asks the round of §3 on an open atlas, an earlier atlas among them, and writes its answers into that atlas's `atlas.md`; nothing is written before the answer. Step by step:
 1. Resolve the slug: an atlas in `atlases/`, `archive/` excluded; any other slug is refused with one line (§1), nothing written. Under a suspended atlas the call is refused by status, in the form §1 gives, with its sentence, its invocation line and its box; nothing is written.
 2. Read its `atlas.md`, its three documents, its charter where the folder holds one, and the `atlas.md` of every other atlas in `atlases/` and `atlases/archive/`.
-3. Ask the round of §3, in its form, closed by `go with recos` and `go with recos except:`.
+3. Ask the round of §3, in its form, closed by `go with recos` and `go with recos except:`, its text kept in its box, as offers in the offer form.
 4. Where the record holds a kind or an answer, that current value, as the record holds it, is the recommendation, marked `(the agent's reading: the current answer)`.
 5. Where it holds none — an earlier atlas's first scope call — the agent recommends from the documents, as at a making.
 6. "Already housed?" leaves the atlas itself out of the atlases it reads.
@@ -423,14 +437,22 @@ The guidebook offer is answered only under a pending or an active atlas.
 - That line speaks of a skip and a naming, which the guidebooks call records: a guidebook written for the atlas counts under whatever status it is made, since no status touches a guidebook.
 - A call for active on an active atlas prints as step 4 says, no checklist and so no guidebook offers: under an active atlas the offer is answered by the guidebooks call (§4g), offered by the scope call's hand-back (§4c).
 
-Where the fifth line reads met, two boxes follow, each after one sentence: typing the first activates the atlas as it stands; typing the second writes nothing and ends the call.
+Where the fifth line reads met, two offers in the offer form follow, their ids following on from any guidebook offers above them: typing the first activates the atlas as it stands; typing the second writes nothing and ends the call.
+
+**O<n>** — Typing this activates the atlas as it stands (to write the status active and the validated line).
+
+`activate`
 
 ```
-activate
+O<n>
 ```
 
+**O<n+1>** — Typing this stops the call (to write nothing and end the call).
+
+`stop`
+
 ```
-stop
+O<n+1>
 ```
 
 The answer:
@@ -556,11 +578,15 @@ The skill makes a core document by interview when the Operator asks, and only th
 3. The rounds ask the document's parts, one question a part, in the order of §4e's table, in `/roadwork-intentify`'s round form (its "Format each round"): a ❓ line per question, naming its part, then exactly one ➡️ recommendation.
 4. Each recommendation is drawn from the charters and the documents already there — for a re-make, the document's current words on that part first — and marked `(the agent's reading)`. Where nothing read bears on a part, the recommendation says so and proposes no words: the part is the Operator's to say.
 5. `does not apply` is written only when the Operator says so, and the document then says so under that part. A part the Operator leaves without words is written as its heading with no text under it, and validating reports it not found.
-6. Close each round as `/roadwork-intentify` closes an ordinary round, with `go with recos` and `go with recos except:`. A further round asks only what an answer left open. A part left without words is not left open, and is not asked again.
-7. When no question is left, print the document whole, then one sentence and one word in its own box:
+6. Close each round as `/roadwork-intentify` closes an ordinary round, with `go with recos` and `go with recos except:`, its text kept in its box, as offers in the offer form. A further round asks only what an answer left open. A part left without words is not left open, and is not asked again.
+7. When no question is left, print the document whole, then one offer in the offer form:
+
+**O1** — Typing this confirms the document as printed (to write it).
+
+`confirm`
 
 ```
-confirm
+O1
 ```
 
 8. On `confirm` the document is written — at a making, held until the atlas is written, and validated with the others before the round, not at its confirm (§3).

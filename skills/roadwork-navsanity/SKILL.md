@@ -107,7 +107,7 @@ itself is yours):
 ## 4. Ten checkup questions — one round
 
 Put these to the Operator in the roadwork-intentify round form, closed as `/roadwork-intentify` §2 closes a round, each with the
-relevant findings attached and a recommendation, closed after the questions with three blocks in this order: `go with recos` — every recommendation taken; `go with recos except:` — the questions that differ answered after the colon; `/roadwork-verify-and-archive todo/<group>-sanity given go with recos and group is right` — every recommendation taken, the group right, the sanity todo archived in the same turn; the pieces are the ten answers by number, typed, no block — then **wait**:
+relevant findings attached and a recommendation, closed after the questions with three offers in the offer form, in this order: `go with recos` — every recommendation taken; `go with recos except:`, its text kept in its box — the questions that differ answered after the colon; `/roadwork-verify-and-archive todo/<group>-sanity given go with recos and group is right` — every recommendation taken, the group right, the sanity todo archived in the same turn; the pieces are the ten answers by number, typed, in no box — then **wait**:
 
 1. Does the group cover everything the source asks, or is something
    missing?
