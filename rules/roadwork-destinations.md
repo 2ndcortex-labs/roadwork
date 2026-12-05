@@ -12,7 +12,7 @@ paths:
   - Its intent, `destinations/<destination-slug>.intent.md`, in the item intent's form, interviewed and written first.
   - Its product requirements document, `destinations/<destination-slug>.prd.md`, written from the intent.
   - Both are made by `/roadwork-destination`.
-  - Bare, `/roadwork-destination` lists the destinations with their state, navigated, built or not navigated, and the telling under each done one.
+  - Bare, `/roadwork-destination` lists the destinations with their state, navigated, built or not yet navigated, the telling under each done one and the navigation offer under each not yet navigated.
   - `<atlas-slug> propose`: the proposing — an open atlas's suggested destinations, derived from its vision, intent and architecture and written into its `atlas.md`, on the Operator's call alone.
   - `<new-slug> <description>`: an interview in `/roadwork-intentify`'s pattern, writing the intent and then the fixed form — a frontmatter block with `bucket-list-priority`, 1–10, 10 the highest, and `atlas`; the destination, a Stack section (the architecture read, the guidebooks read, the guidebooks drawn on, the changes to their stacks), numbered requirements, Out, Success.
   - `<existing-slug>`: an update of both files — the intent revisited, a destination without one gaining it — with a dated changelog line.
@@ -25,19 +25,22 @@ paths:
   - The sanity todo is the Operator's check of the decomposition and its completeness, worked by `/roadwork-navsanity`, archived on the Operator's word.
   - Nothing in the group starts before that.
   - Done destinations:
-    - A destination with nothing left to do is done, in one of two states: built, every work item of it archived, or not navigated, never given a work item.
-    - Built: only struck group blocks in `ordering.md` cite the destination; not navigated: no group block cites it; both are the inventory page's tests.
-    - An open work item is a folder directly under `todo/<destination-slug>/` or `feature/<destination-slug>/`, `archive/` left out, its `disposition` empty.
+    - A destination's work items are the folders directly under `todo/<destination-slug>/` and `feature/<destination-slug>/`, and under each one's `archive/`; an open work item is one outside `archive/`, its `disposition` empty.
+    - Its state is read from its work items alone, however they came there: not yet navigated where it holds none, open or archived; navigated where it holds an open one; built, every work item of it archived, where it holds at least one work item and none open.
+    - A navigated destination's date is the earliest date among the groups `<destination-slug>-<YYYY-MM-DD>` its work items carry, open and archived; where none carries one, it reads navigated with no date.
+    - `ordering.md` decides no state, its struck and unstruck blocks alike; these are the inventory page's tests.
+    - A destination with nothing left to do is done: it holds at least one work item, and every one is archived.
     - A destination holding an open work item is never told as done, and a pre-mapped destination is never told as done.
     - A job is told and archived as any destination is, its work items under its own slug.
     - The telling comes at three moments: when the destination's last open work item is archived, on the inventory page, and on the bare destination list; no other hand-back prints the telling.
     - At each, the same texts, a done destination left open told again the same way each time.
-    - The telling's line names the destination and why it is done: `<destination-slug> is built: every work item of it is archived.` for a built one; `<destination-slug> has no work items: it was never navigated.` for one not navigated.
+    - The telling's line states the fact alone: `<destination-slug>: every work item of it is archived.`
     - Where a pointer exists, a thing still pointing at the destination, the line `Still pointing at it: <pointers>.` follows it, in the same message, before the offer.
     - A pointer is one of three kinds, read live: an open idea whose last Destination line names the destination, as the idea `spark/<item-name>`; the destination's map, as its map `maps/<destination-slug>.md`; a guidebook whose header says it was written for the destination, `archive/` and `outgoing/` left out, as the guidebook `<guidebook-slug>`.
     - The pointers are joined with `, `: ideas, then the map, then guidebooks, each kind by slug.
-    - Then the offer, each under its own sentence and id: for one not navigated, the navigation first, `/roadwork-nav-to-destination <destination-slug>`, under the destination skill's own sentence; then `Typing this archives <destination-slug> (to move its intent, requirements document and source to the archive):` and its offer, `/roadwork-destination <destination-slug> archive`, alone; in the offer form, the inventory page in its own boxes.
+    - Then the offer, under its own sentence and id: `Typing this archives <destination-slug> (to move its intent, requirements document and source to the archive):` and its offer, `/roadwork-destination <destination-slug> archive`, alone; in the offer form, the inventory page in its own boxes.
     - The offer is printed where pointers exist too; no pointer refuses the archive.
+    - Under a destination not yet navigated, not pre-mapped, no telling is printed: on the inventory page and the bare destination list its navigation alone is offered, `/roadwork-nav-to-destination <destination-slug>`, under the destination skill's own sentence.
     - Roadwork runs neither offer itself, and no step is refused or blocked because a destination is done and unarchived.
     - No word keeps a done destination open; none is asked or recorded.
   - The archive call, `/roadwork-destination <destination-slug> archive`:

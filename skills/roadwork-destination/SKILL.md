@@ -24,7 +24,7 @@ and why, in the Operator's words, in the item intent's form (the form
 it, in a fixed form; `/roadwork-nav-to-destination <destination-slug>` later
 turns the pair into a group of items. This skill makes, updates or
 receives the two files; on a proposing call it writes an atlas's suggested
-destinations section (§8). A done destination — built, or never navigated —
+destinations section (§8). A done destination — built, every work item archived —
 has its files moved together to `destinations/archive/` by the archive call,
 `/roadwork-destination <destination-slug> archive`, on the Operator's word (§9).
 A waypoint, an arrival point within a destination, once reached, may be
@@ -163,30 +163,18 @@ when that atlas is suspended.
 Read the register's `destinations/` — `archive/` excluded — and print a count
 line (`open destinations: <n>`) and then one line per
 destination: its slug, the opening of its first paragraph in the session
-agent's words, and its state, one of three — **navigated** when a group
-`<destination-slug>-<date>` has an unstruck block in the register's
-`ordering.md`, **built** when only struck group blocks there cite it, **not
-navigated** when no group block cites it; the inventory page's tests, its
-`built, every item archived` and `not yet navigated`.
+agent's words, and its state, one of three, read from its work items as the
+constitution's Destinations bullet says — **navigated**, **built** or **not yet
+navigated**; the inventory page's tests, its `built, every item archived`.
 
-**The telling.** A destination is done when it is built or not navigated,
-holds no open work item — a folder directly under `todo/<destination-slug>/`
-or `feature/<destination-slug>/`, `archive/` left out, its `disposition`
-empty — and is not pre-mapped. Under each done destination the list prints
-the telling, in place of a lone navigation offer, in this order, each
-sentence before a box opening with its bold id, one sequence across the
-reply (offer form):
+**The telling.** A destination is done when it holds at least one work item,
+none open, and is not pre-mapped (the Destinations bullet). Under each done
+destination the list prints the telling, in this order, each sentence before
+a box opening with its bold id, one sequence across the reply (offer form):
 
-1. The telling's line, one plain line: `<destination-slug> is built: every work item of it is archived.` for a built one; `<destination-slug> has no work items: it was never navigated.` for one not navigated.
+1. The telling's line, one plain line: `<destination-slug>: every work item of it is archived.`
 2. Directly under it, only where a pointer exists (§9's three kinds, read live): `Still pointing at it: <pointers>.`
-3. For one not navigated, the navigation first: "Typing this turns `<destination-slug>` into a group of items with its sanity todo:", its invocation line and its box:
-
-   `/roadwork-nav-to-destination <destination-slug>`
-
-   ```
-   O<n>
-   ```
-4. Then `Typing this archives <destination-slug> (to move its intent, requirements document and source to the archive):`, its invocation line and its box:
+3. Then `Typing this archives <destination-slug> (to move its intent, requirements document and source to the archive):`, its invocation line and its box:
 
    `/roadwork-destination <destination-slug> archive`
 
@@ -194,9 +182,11 @@ reply (offer form):
    O<n>
    ```
 
-A destination not navigated that holds an open work item is not done: it
-keeps the lone navigation offer, the sentence, invocation line and box of step 3, and no
-telling. A navigated destination is offered nothing here. A second bare call
+A destination not yet navigated, not pre-mapped, takes no telling: no telling
+line, no pointer line, no archive offer. Under it the list prints the navigation
+offer alone: "Typing this turns `<destination-slug>` into a group of items with
+its sanity todo:", its invocation line, `/roadwork-nav-to-destination <destination-slug>`,
+and its box. A navigated destination is offered nothing here. A second bare call
 prints the same tellings; the list writes nothing and runs neither offer.
 
 A pre-mapped destination — its requirements file carries the
@@ -216,7 +206,7 @@ The pre-mapped destination <destination-slug> has an unreadable state; it reads 
 
 A job — its requirements file's `job-of` and `job-of-version` both set (§4) — prints as any destination, then:
 - After its navigation state, the line adds ` · job of <pre-mapped-slug>, version <n>`, from those two keys.
-- It is told as any destination: not navigated, with no open work item under its own slug, it takes the telling, the navigation first.
+- It is told as any destination: built under its own slug, it takes the telling; not yet navigated, the navigation offer alone.
 - One key set without the other, one absent or empty, reads as an ordinary destination.
 - Such a destination prints as ordinary, with no job words, and the list says so in one line under it:
 
@@ -763,7 +753,7 @@ Then, where the roadwork folder holds no charter, the charter offer, as §6 prin
 `/roadwork-destination <destination-slug> archive` archives one destination on the Operator's word: the call as typed is the word, and no second word is asked. It is the one call by which this skill moves a destination's files (the constitution's Destinations bullet).
 
 **Done, and the telling.**
-- A destination with nothing left to do is done, in one of two states: built, every work item of it archived, and not navigated, never given a work item (§2's tests).
+- A destination with nothing left to do is done: built, it holds at least one work item and every one is archived (§2's tests).
 - A destination holding an open work item is never told as done, and a pre-mapped destination is never told as done.
 - A job is told and archived as any destination is, its work items under its own slug.
 - The telling comes at three moments only: the archive step's hand-back, the inventory page and §2's bare list; no other hand-back prints the telling, this skill's other calls among them.
