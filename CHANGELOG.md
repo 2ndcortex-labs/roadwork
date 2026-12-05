@@ -92,6 +92,7 @@ All notable changes to Roadwork are recorded here, in the form of [Keep a Change
 - The spec skill's two verification rounds name their reader counts consistently: eight for the spec's, six for the plan's, in the three sentences left at seven and five when a reader was added to each round.
 - Facts 12 and 32: fact 12 has the tool skills, the help skill among them, beside the chain, where it had the help skill alone; fact 32 has the go "starts the build", where it said "starts work".
 - The settings texts agree: the rule, the config skill, its script and the pieces page no longer name a setup skill, and the rule and every skill's Prerequisites say no setting is asked for while every key is optional.
+- A destination's state is read from the work items under it, open and archived, never from the order file: navigated where one is open, built where at least one stands and every one is archived, not yet navigated where none stands, the date the earliest of its work items' groups. A done destination is one holding at least one work item, every one archived; its telling's line reads `<destination-slug>: every work item of it is archived.`; one not yet navigated is offered its navigation alone, with no telling and no archive offer. The inventory page, the bare destination list, the archive's hand-back, the rule and the docs read it so; the page's self-test gains the cases.
 
 ## [1.0.1] - 2026-10-25
 
