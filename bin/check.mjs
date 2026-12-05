@@ -87,7 +87,7 @@ function terms(fail) {
   const rows = L.slice(ti + 1, tableEnd).filter((l) => /^\|/.test(l) && !/^\|[\s:|-]*$/.test(l)).map((l) => l.split('|'));
   const agentWords = rows.slice(1).map((cells) => norm(cells[2] || '')); // rows[0] is the header row
   if (!agentWords.length) { fail('the terms table has no rows'); return; }
-  const next = L.findIndex((l, k) => k > gi && /^#/.test(l));
+  const next = L.findIndex((l, k) => k > gi && /^(#|---\s*$)/.test(l));
   const entries = L.slice(gi + 1, next < 0 ? L.length : next).map((l) => l.match(/^- \*\*(.+?)\*\*\s+—/)).filter(Boolean).map((m) => m[1]);
   if (!entries.length) { fail('the glossary has no "- **Term** —" entries'); return; }
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -253,6 +253,7 @@ function ruleFiles(fail) {
     if (!m || !form || got !== want) fail(`skills/${name}/SKILL.md: its opening is not the short form`);
     for (const f of files) {
       named.add(f);
+      if (!LEVEL_FILES.includes(f)) fail(`skills/${name}/SKILL.md names ${f}, which is not a level file`);
       if (!isFile(at('rules', f))) fail(`skills/${name}/SKILL.md names ${f}, which rules/ does not hold`);
     }
   }
