@@ -229,7 +229,7 @@ function ratings(fail) {
 // and all six exist; every file a skill names after "this skill reads:" exists in rules/; every level file is named by
 // at least one skill; every roadwork- skill's two opening sections hold exactly the short form the core's bullet "Before
 // a skill acts" names; the core holds one pointing line per moved bullet.
-const OPENING_HEAD = 'The constitution\'s core, `roadwork-constitution.md`, is found by walking up from the working directory: at each folder, `.claude/rules/roadwork-constitution.md`; the first found is read whole, once. If no folder holds it, tell the Operator this vital information is missing and refuse to run this skill. Then follow its bullet "Before a skill acts". Beyond the core, this skill reads: ';
+const OPENING_HEAD = 'The constitution\'s core, `roadwork-constitution.md`, is found by walking up from the working directory: at each folder, `.claude/rules/roadwork-constitution.md`; the first found is read whole, once, unless it is already in the working context. If no folder holds it, tell the Operator this vital information is missing and refuse to run this skill. Then follow its bullet "Before a skill acts". Beyond the core, this skill reads: ';
 const OPENING_SUB = 'As the constitution\'s bullet "Sub-agents and their models" states, its part "In every skill".';
 const MOVED = [['Atlases', 'roadwork-atlases.md'], ['Charters', 'roadwork-charters.md'], ['Destinations', 'roadwork-destinations.md'], ['Waypoints', 'roadwork-destinations.md'], ['Maps', 'roadwork-maps.md'], ['Guidebooks', 'roadwork-guidebooks.md'], ['Externalities and their notices', 'roadwork-externalities.md']];
 function ruleFiles(fail) {

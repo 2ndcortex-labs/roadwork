@@ -7,7 +7,7 @@ argument-hint: "[<new-slug> [pre-mapped] <description> | <new-slug> job of <pre-
 
 ## Prerequisites
 
-The constitution's core, `roadwork-constitution.md`, is found by walking up from the working directory: at each folder, `.claude/rules/roadwork-constitution.md`; the first found is read whole, once. If no folder holds it, tell the Operator this vital information is missing and refuse to run this skill. Then follow its bullet "Before a skill acts". Beyond the core, this skill reads: `roadwork-destinations.md`, `roadwork-atlases.md`, `roadwork-charters.md`, `roadwork-maps.md`, `roadwork-guidebooks.md`.
+The constitution's core, `roadwork-constitution.md`, is found by walking up from the working directory: at each folder, `.claude/rules/roadwork-constitution.md`; the first found is read whole, once, unless it is already in the working context. If no folder holds it, tell the Operator this vital information is missing and refuse to run this skill. Then follow its bullet "Before a skill acts". Beyond the core, this skill reads: `roadwork-destinations.md`, `roadwork-atlases.md`, `roadwork-charters.md`, `roadwork-maps.md`, `roadwork-guidebooks.md`.
 
 ## Sub-agents
 
