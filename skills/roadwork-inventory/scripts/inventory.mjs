@@ -768,13 +768,15 @@ function selftest() {
     put4(`${rel}/intent.md`, '_Not yet interviewed — placeholder._\n'); put4(`${rel}/spec.md`, noSpec); put4(`${rel}/plan.md`, 'Not yet scoped.\n');
   };
   put4('ordering.md', '# Ordering\n');
-  for (const s of ['made-up-kept', 'made-up-bare', 'made-up-going', 'made-up-dated']) put4(`destinations/${s}.prd.md`, prd(s));
+  for (const s of ['made-up-kept', 'made-up-bare', 'made-up-going', 'made-up-dated', 'made-up-feature', 'made-up-unmoved']) put4(`destinations/${s}.prd.md`, prd(s));
   item4('todo/made-up-kept/archive/made-up-kept-done', 'shipped');
   item4('todo/made-up-kept/archive/made-up-kept-dropped', 'withdrawn');
   put4('maps/made-up-bare.md', '# Map\n');
   item4('todo/made-up-going/made-up-going-task', '');
   item4('todo/made-up-dated/made-up-dated-task', '', 'made-up-dated-2026-03-04, other-2025-01-01');
   item4('todo/made-up-dated/archive/made-up-dated-done', 'shipped', 'made-up-dated-2026-02-01');
+  item4('feature/made-up-feature/made-up-feature-task', ''); put4('feature/made-up-feature/made-up-feature-task/feature.md', todo(''));
+  item4('todo/made-up-unmoved/made-up-unmoved-done', 'withdrawn'); // a disposition set, its folder not under archive/
   const r4 = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--root', reg4, '--date', '2026-01-01'], { encoding: 'utf8' });
   ok(r4.status === 0, `the state page: exit ${r4.status}: ${(r4.stderr || '').trim()}`);
   const L4 = (r4.stdout || '').split('\n');
@@ -783,6 +785,9 @@ function selftest() {
   ok(sbare[1] === 'not yet navigated · 0 open items · 0 ready' && boxed(sbare, 'Typing this turns `made-up-bare` into a group of items with its sanity todo:', '/roadwork-nav-to-destination made-up-bare') === 3 && !sbare.some((l) => l.includes('every work item of it is archived') || l.startsWith('Still pointing at it:') || l.includes('/roadwork-destination made-up-bare archive')), 'A35: no work item — not yet navigated, the navigation offer alone');
   ok(sg[1] === 'navigated · 1 open item · 1 ready' && sg.some((l) => l.includes('`todo/made-up-going-task`') && l.endsWith(' · not in the ordering')) && !sg.some((l) => l.includes('every work item of it is archived') || l.includes('/roadwork-destination made-up-going archive')), 'A36: an open work item and no block — navigated, the work item under it, ending " · not in the ordering"');
   ok(sdt[1] === 'navigated 2026-02-01 · 1 open item · 1 ready', 'A37: dated groups on its work items — navigated with the earliest date of the destination\'s own form, archived ones included');
+  ok((section(L4, 'made-up-feature')[1] || '').startsWith('navigated · 1 open item · '), 'A38: a work item under feature/ alone — navigated');
+  const su = section(L4, 'made-up-unmoved');
+  ok(su[1] === 'built, every item archived · 0 open items · 0 ready' && su[3] === 'made-up-unmoved: every work item of it is archived.', 'A39: a work item outside archive/ with a disposition set is not open — built, the telling');
   for (const f of failures) process.stdout.write(`FAIL selftest: ${f}\n`);
   if (failures.length) process.exit(1);
   process.stdout.write('OK selftest\n');
