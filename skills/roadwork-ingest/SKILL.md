@@ -165,16 +165,24 @@ next-step offer, offer the way back in a more specific way by: the open lifecycl
 road plans, **read at that moment, never from memory**. Read, in
 the register, the
 `working.md` and, for each open item (empty `disposition`), its four
-files and its `GATES.md` if one exists; classify each item into one of
-five states — the names are verbatim in the printed line:
+files and its `GATES.md` if one exists; classify each item into one of nine states — the names are verbatim in the printed line:
 
 - **"interview open"** — `intent.md` is a placeholder and the item file
   carries a Read-back or Round section but no "Interview closed" line →
   `/roadwork-intentify <ref>`.
 - **"intent accepted"** — `intent.md` accepted, `spec.md` a placeholder
   → `/roadwork-specplan <ref>`.
-- **"awaiting the go"** — `spec.md` accepted, no "go given" line,
-  `in-process` empty → `/roadwork-make <ref>`.
+- **"spec awaiting acceptance"** — `spec.md` neither a placeholder nor accepted,
+  its `## Verification round` section written, `plan.md` no placeholder →
+  `/roadwork-make <ref> given spec accepted`.
+- **"rethink due"** — `spec.md` accepted, `in-process` empty, and the item file's
+  last `**Rethink due` line has no `**Rethink done` line after it →
+  `/roadwork-specplan <ref>`, in place of the make.
+- **"awaiting the go"** — `spec.md` accepted, no "go given" line, `in-process` empty, no rethink due → `/roadwork-make <ref>`.
+- **"review gate awaiting your word"** — `in-process` set, `gated` empty, and every
+  unmet gate in `GATES.md` is one the Operator approves (its `APPROVER:` line
+  naming the Operator) → `/roadwork-verify-and-archive <ref> given G<n> accepted`,
+  several gates as `given G<n> and G<m> accepted`.
 - **"built, to be verified and archived"** — `in-process` set and every gate in
   `GATES.md` checked → `/roadwork-verify-and-archive <ref>`.
 - **"archive interview open"** — the item file carries an "Archive interview"
@@ -183,8 +191,7 @@ five states — the names are verbatim in the printed line:
   → `/roadwork-spark spark/<item-name>` (the answer is folded in; no new
   round). Sparks are read for this state only.
 
-An item in none of these states (no interview begun; on the road with
-gates unmet) is not in flight and you defer to the back offers guidance in roadwork-constitution.md. 
+An item in none of these states (no interview begun; on the road with a gate unmet that is not the Operator's review) is not in flight and you defer to the back offers guidance in roadwork-constitution.md. 
 Exclude the instant item
 (the one just filed) and the item the primary offer names. Sort by the
 most recent dated entry in the item's files (latest first); tie by

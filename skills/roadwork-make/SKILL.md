@@ -203,9 +203,11 @@ set), the build is orchestrated, not solo:
 6. **Partial or failed:** each member whose ledger is not ALL MET
    **reverts to standalone** — clear its `onroad-cohort`, remove it from
    the CM's `blocking` and the CM from its `blocked-by`, release its
-   lease, and append a dated note to its `feature.md`, `spec.md` and
+   lease, and append a dated note to its `spec.md` and
    `plan.md`: "onroaded <date> as part of cohort <cohort> (CM <ref>) and
-   failed at <gate ids>; run `/roadwork-specplan` again (reconsideration)".
+   failed at <gate ids>; run `/roadwork-specplan` again (reconsideration)";
+   to its `feature.md`, in place of the note, append the line
+   `**Rethink due (<date>, by /roadwork-make):** onroaded as part of cohort <cohort> (CM <ref>) and failed at <gate ids>`.
    Met members stay with the CM; the CM stays in process with a handoff.
    A run that failed in part resumes through its existing ledger — the
    scope, its `PLAN.md`, the met members' leaves and their evidence
@@ -223,6 +225,8 @@ set), the build is orchestrated, not solo:
 - **Anything else** (unmet, abandoned, awaiting an owner decision): a
   handoff — the unmet and abandoned ids, what each needs, and who decides. Where the run stopped outside the build (§3), the handoff names the stop in one line in the plain word — "a build stopped from outside: G<n>, <what it waits on>" — and says the `gated` key was written. Where a review gate names a demo, the demo is shown as the constitution's part "The document before the offers" states, before the offer: one saved to a file by the review mode, one saved to no file printed whole and verbatim. Where a review gate asks the Operator to read the build's changed lines, they are shown as that part states. For a documentary item whose product existed before the build (a rewrite), the review gate's hand-back shows the whole document first, the diff after, both as that part states, then "Claims kept unchanged" — the document's lines the diff did not touch, as a list — then "Proposed additions": where the builder found the referent carries something the document does not name, one line each, for the Operator's word, each taken or struck. Every review-gate hand-back repeats the spec's `## Frozen parts` list verbatim under the words "Left unexamined".
   Offer nothing else; the item stays in process. Where the only unmet gates are the Operator's review gates, the one offer is `/roadwork-verify-and-archive <ref> given G<n> accepted` — several gates as `given G<n> and G<m> accepted` — the acceptance recorded in the ledger as the Operator's, dated, before the archive skill runs. Directly above that offer, each gate its word accepts is restated simply.
+
+In a chain of several invocations this hand-back is not printed at the unit's end: a run that ends only at the Operator's review gates is parked, and the chain hands back once (the constitution's part "The deferring chain").
 
 Then the fact suffix, by the clock (the glossary's **Fact suffix** entry). As a checkbox list where the host has a question tool, blocks otherwise (the terms table's **Offer form** row).
 
