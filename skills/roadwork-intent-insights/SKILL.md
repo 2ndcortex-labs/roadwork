@@ -39,7 +39,7 @@ From the records, what they teach about how the Operator decides: a recommendati
 
 ## 4. The confirm
 
-Print the day's section whole — `## <date>` and its bullets — then this skill's three blocks, in this order: `go with recos and confirm` writes it; `go with recos except:` takes the bullets as they stand but the ones amended or struck after the colon, then asks again; `go with recos` settles the bullets and writes nothing.
+Print the day's section whole — `## <date>` and its bullets — then this skill's three offers in the offer form, in this order: `go with recos and confirm` writes it; `go with recos except:`, its text kept in its box, takes the bullets as they stand but the ones amended or struck after the colon, then asks again; `go with recos` settles the bullets and writes nothing.
 
 ## 5. Write and save
 

@@ -57,7 +57,7 @@ do not archive), in the roadwork-intentify round form, closed as `/roadwork-inte
 Ask for the disposition if the Operator has not said it: `shipped`,
 `withdrawn`, `superseded by <ref>`, `decided`, or `abandoned` (work
 started or claimed but not carried through — the shortfall is recorded,
-not hidden). The round closes with two blocks in this order — `archive, <disposition>`, the recommended disposition, every finding's recommendation taken; `archive, <disposition> except:`, the same, the findings that differ listed after the colon, per item in a batch (`<item>.<n>`) — then one block per other disposition the findings allow, the word alone; the word is the archive's, the act follows it. Directly above the first block, each finding the word answers is restated simply. A disposition typed with the invocation (`archive, shipped` and the reference) is the round's answer. Do not archive on silence.
+not hidden). The round closes with two offers in the offer form, in this order — `archive, <disposition>`, the recommended disposition, every finding's recommendation taken; `archive, <disposition> except:`, its text kept in its box, the same, the findings that differ listed after the colon, per item in a batch (`<item>.<n>`) — then one offer per other disposition the findings allow, the word alone; the word is the archive's, the act follows it. Directly above the first offer, each finding the word answers is restated simply. A disposition typed with the invocation (`archive, shipped` and the reference) is the round's answer. Do not archive on silence.
 
 ## 3. Archive — one act, on the Operator's word
 

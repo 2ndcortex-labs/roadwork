@@ -189,30 +189,34 @@ As the constitution's bullet "Sub-agents and their models" states, its part "In 
 
 ### Close the initial read-back with response offers
 
-- Always close with these three blocks, in this order.
-- Precede each block with one sentence explaining it.
+- Always close with these three offers in the offer form, in this order.
+- Precede each offer with one sentence explaining it, its number in bold.
 
-- Nothing to add, the reading stands, and the map’s, referent’s and guidebook’s recommendations are taken:
+**O1** — Typing this says nothing to add, the reading stands, and the map’s, referent’s and guidebook’s recommendations are taken (to fold the answers into the item file before round 1).
 
-```text
-no, no and go with recos
+`no, no and go with recos`
+
+```
+O1
 ```
 
-- The same, with the map, referent and guidebook answered after the colon:
+**O2** — Typing this, completed after its colon, says the same, with the map, referent and guidebook answered after the colon (to fold the answers into the item file before round 1).
 
-```text
+```
 no, no and go with recos except:
 ```
 
-- The notes and interpretation alone are accepted; the map, referent and guidebook are answered by hand:
+**O3** — Typing this accepts the notes and interpretation alone (to answer the map, referent and guidebook by hand).
 
-```text
-no, no
+`no, no`
+
+```
+O3
 ```
 
 - Where the host has a question tool:
   - Present the questions with “nothing” first.
-  - If the tool cannot take one choice, use the blocks above.
+  - If the tool cannot take one choice, use the offers above.
 
 ### Update the item before round 1
 
@@ -348,14 +352,20 @@ no, no
 ### Close ordinary rounds with response offers
 
 - Close each ordinary round with two offers in the offer form:
-  - One sentence, followed by `go with recos` in its own block, taking every recommendation as given.
-  - One sentence, followed by `go with recos except:` in its own block, for the Operator to complete with the questions that differ.
+  - One sentence, followed by `go with recos` as its own offer in the offer form, taking every recommendation as given.
+  - One sentence, followed by `go with recos except:` as its own offer in the offer form, its text kept in its box, for the Operator to complete with the questions that differ.
 
-```text
-go with recos
+**O1** — Typing this takes every recommendation as given (to record the round’s answers as the recommendations taken).
+
+`go with recos`
+
+```
+O1
 ```
 
-```text
+**O2** — Typing this, completed after its colon with the questions that differ, takes every other recommendation as given (to record the round’s answers as typed and as taken).
+
+```
 go with recos except:
 ```
 
@@ -366,7 +376,7 @@ go with recos except:
   - Follow it with the round’s alternatives.
   - Provide the free-text choice for anything else.
   - Present all questions together so one answer submits the round.
-  - If the tool cannot take the whole round, use the blocks above.
+  - If the tool cannot take the whole round, use the offers above.
   - Never split a round across a second submission.
   - Treat a tick on the recommendation as `go with recos` for that item.
 - Record whatever comes back verbatim:
@@ -506,8 +516,8 @@ go with recos except:
   - Allow additions or modifications through free text.
   - Present independent section approvals together where the tool supports them.
 - Otherwise, use the offer form:
-  - A sentence followed by `confirm` (and, before it, `/roadwork-specplan <ref> given confirm`), the acceptance block.
-  - A sentence followed by `sections except:`, the modifications block — the three blocks as Step 6 names them.
+  - A sentence followed by `confirm` (and, before it, `/roadwork-specplan <ref> given confirm`), the acceptance offers in the offer form.
+  - A sentence followed by `sections except:`, its text kept in its box, the modifications offer in the offer form — the three offers as Step 6 names them.
 - Treat only an explicit answer as approval:
   - Never interpret silence as acceptance.
 
@@ -533,14 +543,22 @@ go with recos except:
 - Once the decision frontier is empty and every section has been read back under Step 5:
   - Say so in one line.
   - Ask the user to confirm the complete shared understanding.
-- Offer each of these in its own block:
+- Offer each of these as its own offer in the offer form:
 
-```text
-/roadwork-specplan <ref> given confirm
+**O1** — Typing this confirms the complete shared understanding (to write and accept the intent, then run the spec skill in the same turn).
+
+`/roadwork-specplan <ref> given confirm`
+
+```
+O1
 ```
 
-```text
-confirm
+**O2** — Typing this confirms the complete shared understanding (to write and accept the intent).
+
+`confirm`
+
+```
+O2
 ```
 
 - On `confirm`:
@@ -552,10 +570,10 @@ confirm
 
 ### Never offer confirmation beside an open round
 
-- A round's closing is the two ordinary blocks of Step 3, `go with recos` and `go with recos except:`, and nothing more — even when taking every recommendation would empty the frontier.
+- A round's closing is the two ordinary offers of Step 3, `go with recos` and `go with recos except:`, and nothing more — even when taking every recommendation would empty the frontier.
 - The section read-back of Step 5 is its own message, sent only after the last round's answers are recorded in the item file; it never shares a message with an unanswered question, and its facts are built from recorded answers, never from recommendations not yet taken.
-- The section read-back message closes with three blocks, in this order: `/roadwork-specplan <ref> given confirm`, `confirm`, `sections except:`. `confirm` approves every section as read back and confirms the complete shared understanding in one word; `sections except:` takes the sections as read back but the bullets amended, added or struck after the colon, after which the changed sections are read back again with the same three blocks. These are Step 5's acceptance and modification blocks; no other word approves a section.
-- A message that carries a question carries no `confirm` block. The forms `go with recos and confirm` and `go with recos and confirm and /roadwork-specplan <ref>` are retired: a recommendation taken and a confirmation given are two answers to two messages.
+- The section read-back message closes with three offers in the offer form, in this order: `/roadwork-specplan <ref> given confirm`, `confirm`, `sections except:`, its text kept in its box. `confirm` approves every section as read back and confirms the complete shared understanding in one word; `sections except:` takes the sections as read back but the bullets amended, added or struck after the colon, after which the changed sections are read back again with the same three offers. These are Step 5's acceptance and modification offers; no other word approves a section.
+- A message that carries a question carries no `confirm` offer. The forms `go with recos and confirm` and `go with recos and confirm and /roadwork-specplan <ref>` are retired: a recommendation taken and a confirmation given are two answers to two messages.
 
 ## Step 7 — Write and accept `intent.md`
 

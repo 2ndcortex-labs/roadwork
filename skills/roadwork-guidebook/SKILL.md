@@ -212,8 +212,8 @@ The root nodes after the items:
   read, never written into.
 
 Stop when the frontier is empty; say so and ask the Operator to confirm.
-Offer `confirm` in its own block. Do not write the file until they
-confirm.
+Offer `confirm` as its own offer in the offer form. Do not write the file
+until they confirm.
 
 ## 4. Write the guidebook — the fixed form
 
@@ -287,8 +287,8 @@ confirm:
 
 1. Print the `FAULT` lines and mend the draft.
 2. Run `check` again until it prints `OK check`.
-3. Show the Operator what changed, and ask `confirm` again in its own
-   block.
+3. Show the Operator what changed, and ask `confirm` again as its own
+   offer in the offer form.
 
 A mended draft is never written unseen. On `OK check` and the Operator's
 confirm of that very draft, write it to its place.
@@ -432,14 +432,14 @@ The acts, in this order:
 3. **Show:** print the result whole and verbatim, then the scan's lines as
    printed. For each listed line, ask: take it out, or keep it.
 4. **Confirm:** a line taken out is redrafted; run `check` and `scan`
-   again and show the result again. Offer `confirm` in its own block,
+   again and show the result again. Offer `confirm` as its own offer in the offer form,
    whether the scan listed lines or none; nothing is written without the
    Operator's confirm. The result is written only when the scan lists
    nothing, or the Operator keeps each listed line by word, naming its
    line number.
 5. **Write:** on confirm, write the result to `guidebooks/outgoing/<name>.md`
    and nothing else. Where a draft changes after the Operator's confirm —
-   a fault mended, a line redrafted — show what changed and ask `confirm`
+   a fault mended, a line redrafted — show what changed and ask `confirm` in the offer form
    again before writing; a mended draft is never written unseen.
 
 Where `guidebooks.mjs` refuses during `check` or `scan` — one refusal

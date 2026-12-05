@@ -352,6 +352,7 @@ paths:
 - Every offer carries an id.
 - An id typed alone is the Operator's word for its whole offer.
 - Directly above the list, one line: the model cue (the part "The model cue").
+- Inside a run, every reply a skill invites the Operator to type — a round's closing replies, a read-back's — is an offer in this form: its ids one sequence per message, an id read against the last message's offers; such a message carries no model cue, no back offers, no batch offer and no fact suffix.
 
 #### Form of an invocation
 - Order: skill first, then its input, then the words, if any.

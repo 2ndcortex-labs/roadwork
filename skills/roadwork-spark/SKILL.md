@@ -105,11 +105,11 @@ before the round of §4 is presented, always: saved first, the round's answer sa
 ## 4. At most one round
 
 Two messages. The first: the read-back's two questions — anything to add
-to the notes? any comments on the reading? — closed with `no, no` in its
-own block. The second, after the answer: the prepared questions the
+to the notes? any comments on the reading? — closed with `no, no` as its
+own offer in the offer form. The second, after the answer: the prepared questions the
 notes allow, each with a recommendation, in the roadwork-intentify round
-form — a recommendation says what is wanted, never how it is made or checked: no technology, structure, format or command the notes did not name — closed with three blocks in this order: `go with recos`; `go with
-recos except:`; `/roadwork-ingest spark/<item-name> given go with recos` —
+form — a recommendation says what is wanted, never how it is made or checked: no technology, structure, format or command the notes did not name — closed with three offers in the offer form, in this order: `go with recos`; `go with
+recos except:`, its text kept in its box; `/roadwork-ingest spark/<item-name> given go with recos` —
 for an idea that is work already.
 
 Wait after each. Whatever comes back — all, some, or the closings alone — fold it

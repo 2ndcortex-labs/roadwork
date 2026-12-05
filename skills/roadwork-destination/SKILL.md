@@ -314,7 +314,7 @@ nodes for a destination, in that order:
 
 A requirement or a stack change that departs from a guidebook read is said in one line, with its reason, in the round where it arises. Drawing on a guidebook written for another atlas is no departure: no reason and no line is asked. A guidebook is enforced by nothing: no step blocks, refuses or warns because no guidebook exists or none is drawn on.
 
-Stop when the frontier is empty; say so and ask the Operator to confirm. Where the destination departs from the atlas's charter or the folder's, the confirm message says so in one line per departure, with its reason; nothing is refused for it, and no question is added for it. Offer `/roadwork-nav-to-destination <destination-slug> given confirm` in its own block and `confirm` in another; on the pair, write both files as on `confirm` alone, then run the navigation skill in the same turn. A pre-mapped destination is never navigated: its confirm message offers `confirm` alone, and carries no guidebook line. Any other confirm message also carries one offer — its sentence and its box holding its text, being one the Operator completes, the line saying guidebooks for this destination may be made before it is navigated, once its files are written, and that nothing waits on it — "Guidebooks for this destination may be made before it is navigated; nothing waits on it. Typing this makes one with you:":
+Stop when the frontier is empty; say so and ask the Operator to confirm. Where the destination departs from the atlas's charter or the folder's, the confirm message says so in one line per departure, with its reason; nothing is refused for it, and no question is added for it. Offer `/roadwork-nav-to-destination <destination-slug> given confirm` as its own offer in the offer form and `confirm` as another; on the pair, write both files as on `confirm` alone, then run the navigation skill in the same turn. A pre-mapped destination is never navigated: its confirm message offers `confirm` alone, and carries no guidebook line. Any other confirm message also carries one offer — its sentence and its box holding its text, being one the Operator completes, the line saying guidebooks for this destination may be made before it is navigated, once its files are written, and that nothing waits on it — "Guidebooks for this destination may be made before it is navigated; nothing waits on it. Typing this makes one with you:":
 
 ```
 /roadwork-guidebook <guidebook-slug> <description>
@@ -348,7 +348,7 @@ Two more questions close the round:
 - An answer still changing or adding a requirement at the confirm is left out of both files.
 - The rest is written.
 
-When every question is answered, ask the Operator to confirm. Offer `/roadwork-nav-to-destination <job-slug> given confirm` in its own block and `confirm` in another, as above; the confirm message carries no guidebook line.
+When every question is answered, ask the Operator to confirm. Offer `/roadwork-nav-to-destination <job-slug> given confirm` as its own offer in the offer form and `confirm` as another, as above; the confirm message carries no guidebook line.
 
 ## 4. Write the destination — two files, the fixed forms
 
@@ -635,10 +635,14 @@ is refused as §1 says. A batch is refused, as §1 says.
    - A step of the map's Process that serves no requirement.
 
    A mismatch never blocks the word: the Operator decides, knowing it.
-5. The word asked, in a box, with its sentence: "Typing this approves the three together as the next version:"
+5. The word asked as an offer in the offer form, with its sentence:
+
+   **O1** — Typing this approves the three together as the next version (to write the approval and copy the three into the version's folder).
+
+   `approve`
 
    ```
-   approve
+   O1
    ```
 
    Any other reply writes nothing; the skill says so in one line, `Nothing is approved; the approve call may be made again.`, and the call may be made again.
@@ -673,10 +677,14 @@ A withdrawn one is approved as a new version even where the three are unchanged.
   ```
 - On an approved one, the skill restates what a withdrawal does, then asks the word.
 - The restatement: the state becomes withdrawn, and no job is made from it; its versions stay as they are; it returns only as a new version, approved again.
-- The word, in a box, with its sentence: "Typing this withdraws the pre-mapped destination:"
+- The word, as an offer in the offer form, with its sentence:
+
+  **O1** — Typing this withdraws the pre-mapped destination (to write its state withdrawn and add the withdrawal line to `## Approvals`).
+
+  `withdraw`
 
   ```
-  withdraw
+  O1
   ```
 - On the word: `pre-mapped-state: withdrawn` is written, and `- withdrawn <date>, the Operator: "<their words>"` added at the end of `## Approvals`.
 - `pre-mapped-current` is kept, and no version folder changes.

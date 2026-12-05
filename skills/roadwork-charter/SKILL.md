@@ -100,17 +100,23 @@ The interview runs in `/roadwork-destination`'s pattern: a read-back, then round
    - under `## Scope`, each half answered under its own heading, `### What is in`, then `### What is out`, and nothing else;
    - under every other heading, the Operator's words, exactly as answered;
    - a part or a half left out has no heading.
-7. Print the draft whole and verbatim. Then one sentence and `confirm` in its own block, and one sentence and `charter except:` in its own block:
+7. Print the draft whole and verbatim. Then one sentence and `confirm` as its own offer in the offer form, and one sentence and `charter except:` as its own offer in the offer form, its text kept in its box:
+
+**O1** — Typing this confirms the draft (to write the draft as printed).
+
+`confirm`
 
 ```
-confirm
+O1
 ```
+
+**O2** — Typing this, completed after its colon with the parts amended, added or struck, takes the draft with those changes (to print the changed draft whole again).
 
 ```
 charter except:
 ```
 
-`confirm` writes the draft as printed. `charter except:` takes the draft with the parts amended, added or struck after the colon; the changed draft is printed whole again, with the same two blocks. Nothing is written before `confirm`.
+`confirm` writes the draft as printed. `charter except:` takes the draft with the parts amended, added or struck after the colon; the changed draft is printed whole again, with the same two offers. Nothing is written before `confirm`.
 
 On `confirm`, write `charter.md` at the roadwork folder's root, or `atlases/<atlas-slug>/charter.md`. The file holds the charter's words alone: no title line, no line of the skill's, no date, no changelog.
 
@@ -121,7 +127,7 @@ A document is received as the charter, with no interview. Read it as the atlas s
 It is saved as given: bytes unchanged, or an address's text as fetched.
 
 - No charter there: save it at once, at the path §3 names.
-- A charter there already: write nothing yet. Print the charter now, whole and verbatim, then the document, whole and verbatim, each under one line naming it. Then one sentence and `confirm` in its own block. On `confirm` the document replaces the charter; any other answer leaves the charter as it is.
+- A charter there already: write nothing yet. Print the charter now, whole and verbatim, then the document, whole and verbatim, each under one line naming it. Then one sentence and `confirm` as its own offer in the offer form. On `confirm` the document replaces the charter; any other answer leaves the charter as it is.
 
 ## 5. Change — a charter there, no document
 
@@ -131,7 +137,7 @@ A change runs on the Operator's invocation only. Words that say what should chan
 2. Then ask one question: what changes?
 3. The Operator names the passage in their words. Find it by meaning, whatever the charter's form.
 4. Interview only that passage, as §3 asks a part. Where the Operator's answer already gives the passage's new words, those words are the answer and no round is asked. "nothing" removes the passage.
-5. Print the changed draft whole, every other line as it stood. Close with `confirm` and `charter except:`, as §3 does. Nothing is written before `confirm`.
+5. Print the changed draft whole, every other line as it stood. Close with `confirm` and `charter except:`, its text kept in its box, as offers in the offer form, as §3 does. Nothing is written before `confirm`.
 
 On `confirm`, rewrite the file whole. The reply says what changed; the file keeps no record of it.
 
