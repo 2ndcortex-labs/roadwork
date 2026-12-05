@@ -1,0 +1,118 @@
+---
+paths:
+  - "**/roadwork/destinations/**"
+  - "**/roadwork-destination/**"
+  - "**/roadwork-nav-to-destination/**"
+  - "**/roadwork-navsanity/**"
+---
+
+- **Destinations.**
+  - A programme of work is a destination: two files in the register.
+  - A destination is a discrete and whole arrival point: a necessary element of the final product, arrived at or not. A route of waypoints may lead to it (the bullet "Waypoints").
+  - Its intent, `destinations/<destination-slug>.intent.md`, in the item intent's form, interviewed and written first.
+  - Its product requirements document, `destinations/<destination-slug>.prd.md`, written from the intent.
+  - Both are made by `/roadwork-destination`.
+  - Bare, `/roadwork-destination` lists the destinations with their state, navigated, built or not navigated, and the telling under each done one.
+  - `<atlas-slug> propose`: the proposing — an open atlas's suggested destinations, derived from its vision, intent and architecture and written into its `atlas.md`, on the Operator's call alone.
+  - `<new-slug> <description>`: an interview in `/roadwork-intentify`'s pattern, writing the intent and then the fixed form — a frontmatter block with `bucket-list-priority`, 1–10, 10 the highest, and `atlas`; the destination, a Stack section (the architecture read, the guidebooks read, the guidebooks drawn on, the changes to their stacks), numbered requirements, Out, Success.
+  - `<existing-slug>`: an update of both files — the intent revisited, a destination without one gaining it — with a dated changelog line.
+  - A pasted document or path: saved verbatim as `destinations/<destination-slug>.source.md`, then interviewed.
+  - `/roadwork-nav-to-destination <destination-slug>` (a slug only; anything else refused) turns it into a group.
+  - Every derived item cites the destination by path.
+  - Every derived item carries the line **Destination:** `<destination-slug>`: one destination per item, the group's; no frontmatter key.
+  - Every derived item carries the group `<destination-slug>-<YYYY-MM-DD>`.
+  - Every derived item is `blocked-by` the sanity todo `todo/<destination-slug>-sanity`, which the skill creates last.
+  - The sanity todo is the Operator's check of the decomposition and its completeness, worked by `/roadwork-navsanity`, archived on the Operator's word.
+  - Nothing in the group starts before that.
+  - Done destinations:
+    - A destination with nothing left to do is done, in one of two states: built, every work item of it archived, or not navigated, never given a work item.
+    - Built: only struck group blocks in `ordering.md` cite the destination; not navigated: no group block cites it; both are the inventory page's tests.
+    - An open work item is a folder directly under `todo/<destination-slug>/` or `feature/<destination-slug>/`, `archive/` left out, its `disposition` empty.
+    - A destination holding an open work item is never told as done, and a pre-mapped destination is never told as done.
+    - A job is told and archived as any destination is, its work items under its own slug.
+    - The telling comes at three moments: when the destination's last open work item is archived, on the inventory page, and on the bare destination list; no other hand-back prints the telling.
+    - At each, the same texts, a done destination left open told again the same way each time.
+    - The telling's line names the destination and why it is done: `<destination-slug> is built: every work item of it is archived.` for a built one; `<destination-slug> has no work items: it was never navigated.` for one not navigated.
+    - Where a pointer exists, a thing still pointing at the destination, the line `Still pointing at it: <pointers>.` follows it, in the same message, before the offer.
+    - A pointer is one of three kinds, read live: an open idea whose last Destination line names the destination, as the idea `spark/<item-name>`; the destination's map, as its map `maps/<destination-slug>.md`; a guidebook whose header says it was written for the destination, `archive/` and `outgoing/` left out, as the guidebook `<guidebook-slug>`.
+    - The pointers are joined with `, `: ideas, then the map, then guidebooks, each kind by slug.
+    - Then the offer, each under its own sentence and id: for one not navigated, the navigation first, `/roadwork-nav-to-destination <destination-slug>`, under the destination skill's own sentence; then `Typing this archives <destination-slug> (to move its intent, requirements document and source to the archive):` and its offer, `/roadwork-destination <destination-slug> archive`, alone; in the offer form, the inventory page in its own boxes.
+    - The offer is printed where pointers exist too; no pointer refuses the archive.
+    - Roadwork runs neither offer itself, and no step is refused or blocked because a destination is done and unarchived.
+    - No word keeps a done destination open; none is asked or recorded.
+  - The archive call, `/roadwork-destination <destination-slug> archive`:
+    - It archives one destination on the Operator's word; the call as typed is the word, and no second word is asked.
+    - A batch is refused: one destination per call.
+    - The call is refused where an open work item of the destination exists, each open work item named.
+    - A pre-mapped destination is refused: this call does not archive a pre-mapped destination.
+    - A slug that names no open destination is refused, and so is one already archived, only `destinations/archive/` holding it.
+    - It is refused where `destinations/archive/` already holds a file of the destination's name, so that no file is overwritten.
+    - Every refusal is one line and writes nothing.
+    - Before the move, the requirements document's Changelog gains one dated line holding the Operator's words, the call as typed; a requirements document without a Changelog gains one at its end.
+    - Then the intent, the requirements document and the source move together, as files, to `destinations/archive/` under their own names; a file the destination lacks is not moved, and its absence refuses nothing.
+    - The call changes nothing else: the map stays in `maps/`, retired separately; logbook entries stay in place; the work-item folders stay where they are; no file of an atlas is rewritten; no idea, guidebook or order line is rewritten.
+    - Its hand-back names each moved file by its new path and each pointer again.
+    - An archived destination shows on neither the inventory page nor the bare destination list, and no atlas lists it among its open destinations.
+    - The call offers no way back: an archived destination returns only by the Operator moving its files back by hand.
+  - `/roadwork-tasksplit <source>` is the small sibling: any document or list into a dated group of todos.
+  - One todo per unit the source delineates, the source's words verbatim.
+  - No sanity todo.
+  - Pre-mapped destinations:
+    - A pre-mapped destination is repeating work defined once: an intent, requirements and a map, together its definition.
+    - `/roadwork-destination <new-slug> pre-mapped` makes one; its requirements file's header tells it, and one without those keys is ordinary.
+    - The three are approved together by the Operator's word, recorded with its date; until then it reads not approved.
+    - Its state is not approved, approved or withdrawn; no job is made from one not approved or withdrawn.
+    - Approved, it changes only as a new version, numbered from 1; every approved version is kept and never rewritten.
+    - The Operator withdraws one by word, recorded with its date; withdrawn, it returns only as a new version, approved again.
+    - It is setup of its atlas, strongly preferred under one; never navigated or built, it holds no work items.
+  - Jobs:
+    - A job is a destination that points at one pre-mapped destination and the version it started from.
+    - `/roadwork-destination <new-slug> job of <pre-mapped-slug> <description>` makes one; both keys `job-of` and `job-of-version` tell it; one alone is ordinary.
+    - Its making is refused where that one is not approved or is withdrawn; it takes the version current then.
+    - It holds only what differs, its own facts; it changes no requirement and adds no requirement.
+    - It has no map of its own; its work items' map is read at its version.
+    - Its navigation holds a copy of that version's map, verbatim and marked, then elaborates; nothing changes the copy.
+    - It keeps its version; a new version is a new job; no job writes into its pre-mapped destination.
+
+- **Waypoints.**
+  - What the two are:
+    - A destination and a waypoint are both arrival points, of different scale.
+    - A waypoint is a discrete arrival point within one destination: a named state where part of it is usable or checkable.
+    - A work item is the travel between arrival points; a waypoint is never itself worked.
+    - A waypoint is a measure of progress, among whatever else it is.
+    - A waypoint holds a name, an order and its work items; it has no intent, no requirements document and no interview.
+    - A work item may read the same title as a waypoint and is not the same thing.
+    - A waypoint has no file or folder of its own.
+  - A route or a plain breakdown:
+    - A navigation is a route of waypoints or a plain breakdown; both are whole navigations, and waypoints are optional.
+    - In a route every waypoint has at least one work item, and every work item has exactly one waypoint.
+    - The navigation reads the destination's map first and proposes the waypoints the map lists, else waypoints drawn from its process.
+    - Without a map it proposes a plain breakdown; the Operator may name waypoints in its read-back, with a map or without.
+  - The forms on files:
+    - Each work item of a route carries `**Waypoint:** <name>`, directly under its Destination line.
+    - The group's sanity todo carries the part `- **Waypoints:**` after `- **Group:**`: a numbered list, each line `<n>. <name> — <reference>, <reference>`.
+    - A name is the Operator's words: one line, no backtick and no ` — `; names are compared exact after trimming.
+    - A plain breakdown writes no Waypoint line and no Waypoints part.
+    - The sanity todo and a cohortmeister carry no Waypoint line and count under no waypoint.
+    - The group's block in `ordering.md` opens with the sanity todo, then lists its work items waypoint by waypoint, then by dependencies and levels inside each; cohort members sit under their cohortmeister, last in the block, as the bullet "Cohorts" says; the listing is an order of reading and enforces nothing.
+  - Changes, on the Operator's word only:
+    - `/roadwork-navsanity` adds, renames, reorders or strikes a waypoint, and moves a work item between waypoints, one change at a time.
+    - Each change writes one line in the sanity todo, wherever it sits, archived or not: `**Waypoint change (<YYYY-MM-DD>, the Operator):** "<their words>" — <what changed>`.
+    - A reached waypoint is never renamed or struck, and gains or loses no work item.
+    - A work item filed after the navigation is outside the route until a change names its waypoint.
+    - An existing navigation gains waypoints only by such a change or a new navigation; no skill rewrites one for them.
+  - Reached and accepted:
+    - A waypoint's work items: every work item under the destination's two folders, `archive/` included, whose Waypoint line names it.
+    - A waypoint is reached when every work item naming it is archived, whatever the disposition.
+    - A waypoint no work item names is not reached.
+    - `/roadwork-verify-and-archive` tells a waypoint reached once, in the hand-back of the archive that reaches it, and offers the acceptance.
+    - The acceptance is the call `/roadwork-destination <destination-slug> waypoint <name> accepted: <words>`, a record only.
+    - It writes one line in the sanity todo, wherever it sits: `**Waypoint accepted (<YYYY-MM-DD>, the Operator):** "<their words>" — <name>`.
+    - A client's words, relayed by the Operator, are recorded in the same line, `, the client's as relayed` after the quoted words.
+    - A waypoint not reached is not accepted; a waypoint may be reached and never accepted.
+  - What a waypoint never does:
+    - No skill refuses, delays or blocks any step of a work item because of a waypoint.
+    - No `blocked-by`, `blocking` or `external` is written from a waypoint; dependencies and levels order the work as before.
+    - What built means for a destination, and the done-destination telling, are untouched by waypoints.
+    - Destinations keep needing no build order between them, though one may be preferred; waypoints add none.
+  - The inventory page ends a route destination's line with ` · <r> of <m> waypoints reached`; a plain breakdown's line is unchanged.
