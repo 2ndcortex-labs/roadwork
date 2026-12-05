@@ -101,7 +101,7 @@ paths:
   - A single reference is the one-element case.
   - Every skill splits its arguments on the separator.
   - A line of several invocations is a chain, not a batch of references (the section "Offers", its part "The deferring chain").
-  - A part after the separator that opens with a reference belongs to the invocation before it; any other part is a unit of its own.
+  - A part after the separator that opens with `/` is a unit of its own; any other part belongs to the invocation before it.
   - The session agent splits a chain into its units before any skill reads its arguments.
   - A skill that refuses a batch takes its place in a chain: it is handed one reference and refuses nothing for the chain.
   - Accepted by `/roadwork-verify-and-archive` and `/roadwork-make`, the two that can hold to one round for a whole batch.
@@ -778,10 +778,10 @@ paths:
 - **What defers:**
   - Two approvals only: a spec's acceptance, and a build's review gate that the Operator approves.
   - Each is asked at its unit's end and is one yes or no.
-  - A unit that ends at one is parked: its work is saved, and its question waits.
+  - A unit that ends at one, with nothing else unmet, is parked: its work is saved, and its question waits.
   - No other question defers: a round, a read-back and an interview do not.
 - **What depends:**
-  - A unit depends on another when it names the same item, or its item is blocked by the other's item.
+  - A unit depends on an earlier unit of the chain when it names the same item, or its item is blocked by that unit's item.
   - These two cases and no other.
 - **Running:**
   - No answer of the Operator's is assumed: a unit that needs one not yet given does not run.
@@ -805,7 +805,7 @@ paths:
   - Its documents are shown as the part "The document before the offers" states.
 - **The list:**
   - After those, one list of the parked questions, each with its item, in the chain's order.
-  - Approvals first; any interview last.
+  - Approvals first; a held unit's question last.
   - Nothing is skipped silently.
 - **Answering:**
   - The list is answered as a hand-back waiting on more than one word is (the part "Form of an invocation").
@@ -860,7 +860,7 @@ paths:
   - A spec written and not accepted, its fresh-eyes review recorded and its plan written.
   - Offered as `/roadwork-make <ref> given spec accepted`.
 - **A review gate awaiting the Operator's word:**
-  - An item in process, `gated` empty, whose every unmet gate is one the Operator approves.
+  - An item in process, `gated` empty, with a gate unmet, whose every unmet gate is one the Operator approves.
   - Offered as `/roadwork-verify-and-archive <ref> given G<n> accepted`, several gates as `given G<n> and G<m> accepted`.
 - **A rethink due:**
   - An accepted spec, not in process, whose item file says a rethink is due.
@@ -870,7 +870,7 @@ paths:
   - Written by `/roadwork-make` where a cohort member reverts, and by the session agent on the Operator's word; by nothing else.
   - A rethink is due while the item file's last such line has no `**Rethink done` line after it.
   - The reconsideration writes `**Rethink done (<YYYY-MM-DD>, by /roadwork-specplan):** reconsidered`.
-- **Excluded:** the instant item; the item O1 names.
+- **Excluded:** the instant item, and after a chain every unit's item; the item O1 names.
 - **Order — navigation first, `ordering.md` second:**
   - The Operator works one navigation at a time.
   - First: items of the instant item's destination (the destination named on its item file; `unnavigated` counts as one).

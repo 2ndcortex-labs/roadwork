@@ -179,7 +179,7 @@ files and its `GATES.md` if one exists; classify each item into one of nine stat
   last `**Rethink due` line has no `**Rethink done` line after it →
   `/roadwork-specplan <ref>`, in place of the make.
 - **"awaiting the go"** — `spec.md` accepted, no "go given" line, `in-process` empty, no rethink due → `/roadwork-make <ref>`.
-- **"review gate awaiting your word"** — `in-process` set, `gated` empty, and every
+- **"review gate awaiting your word"** — `in-process` set, `gated` empty, at least one gate unmet, and every
   unmet gate in `GATES.md` is one the Operator approves (its `APPROVER:` line
   naming the Operator) → `/roadwork-verify-and-archive <ref> given G<n> accepted`,
   several gates as `given G<n> and G<m> accepted`.
