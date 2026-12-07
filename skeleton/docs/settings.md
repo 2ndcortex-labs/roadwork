@@ -215,6 +215,7 @@ These settings tie each rating level to a model, so a hand-back can say which mo
 - The cue is one line above the first offer; it never switches anything, and only you switch models.
 - It says switch now for a higher level, step down for a run of lower steps, stay for one.
 - Each offer that runs a skill names its judgement level; the inventory page shows it and counts them.
+- One model tied to two levels removes every switch between them.
 
 ### `model-heavy`
 

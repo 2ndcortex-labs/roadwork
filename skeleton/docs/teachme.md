@@ -130,7 +130,16 @@ Anything the session agent suggests you type is printed on a line of its own, an
 
 Above the first offer, one line says which model the next step suits [the model cue]. Each task is rated by the judgement it asks — heavy, some or routine — and you tie each level to a model in the settings; where you tied none, the line gives the rating alone. Where that model already runs, the line says stay. Where the next step asks more than the running model's level, it says switch now. Where the next step and one more offer ask less, it says step down, to the model for the highest of them; for one lower step alone, it says stay. A project may hold its heavy model scarce, so it is used whenever needed and never spent on lower steps. Only you switch models; nothing waits on the line.
 
+A switch has a cost: the new model reads the whole conversation again, so a switch costs more the longer the conversation is. After the conversation is summarised, less is read again, so a switch is cheap then.
+
 To make the most of it, group the steps of one level and take them on one model. Switch up as soon as the line says so; one lower step earns no switch. A new session's start is a free moment to switch: a switch there costs nothing.
+
+To plan by level:
+
+1. Read the inventory page's line that counts the next steps by level.
+2. Pick a level.
+3. Work that level's steps on one model; each offer names its level.
+4. Then switch.
 
 Several commands may be joined on one line with ` && ` [a deferring chain]. Only you start one. Each command runs as far as it can without you; one that ends at a spec's acceptance or at your review of a build is parked, and one that needs a parked one's answer is skipped and named. At the end you get one list of every parked question, answered by one box for all, its "except:" twin, or one box per question. An interview in the line opens last, one at a time. A parked question is kept in the roadwork folder and offered again until you answer.
 
