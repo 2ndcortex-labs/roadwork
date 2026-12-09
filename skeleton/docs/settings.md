@@ -76,6 +76,7 @@ Roadwork also reads one environment key, `ROADWORK_CONFIG`, beside the settings 
   - Add `json` after it for the line a JSON settings file takes.
   - Run it in the folder that holds the roadwork folder, as the terminal lines above.
   - Neither line carries a token.
+  - Take out what belongs to one project, such as `project-root` and `standards-folders`.
   - The config skill never writes the key; you set it yourself.
 - **Example:** in a shell, `export ROADWORK_CONFIG='{"review-mode":"chat"}'`
   - Or in the `env` block of Claude Code's `settings.json`: `"env": { "ROADWORK_CONFIG": "{\"review-mode\":\"chat\"}" }`

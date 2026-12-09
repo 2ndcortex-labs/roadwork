@@ -11,7 +11,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import process from 'node:process';
-import { resolveSettings } from './settings.mjs';
+import { keyHoldsText, resolveSettings } from './settings.mjs';
 
 const USAGE = 'usage: node externality.mjs [--config-file <path>] [--item <ref>] [--wait-ms <n>] notify --state open|cleared --entry <file> | status';
 const FIELDS = ['what', 'who-acts', 'how-observed', 'atlas', 'set-date', 'cleared-date', 'cleared-words'];
@@ -71,7 +71,8 @@ async function main() {
   const file = opt.configFile ? resolve(opt.configFile) : findConfig();
   if (!file) return fail(`settings file missing: no register found above ${process.cwd()}`);
   const s = readJson(file);
-  if (s.missing) return fail(`settings file missing: ${file}`);
+  if (s.missing && keyHoldsText()) s.value = {}; // no file, the key holding text: the file read as holding nothing, never written
+  else if (s.missing) return fail(`settings file missing: ${file}`);
   if (s.value === undefined) return fail(`settings file not JSON: ${file}`);
   if (s.value === null || typeof s.value !== 'object' || Array.isArray(s.value)) return fail(`settings file not a JSON object: ${file}`);
   const got = resolveSettings(file, s.value).values;

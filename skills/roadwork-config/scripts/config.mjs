@@ -6,9 +6,9 @@
 // the file's value holding, and write nothing; set, unset, set-from-env and set-from-file read and write the file alone; env-line
 // prints the file's set values, tokens left out, as one line setting the key: for a shell, or with `json` for a JSON settings file.
 import { existsSync, readFileSync, writeFileSync, chmodSync } from 'node:fs';
-import { join, dirname, resolve, relative, isAbsolute, sep } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import process from 'node:process';
-import { KEY, SCHEMA, fail, isDirUnder, isEmpty, readSettingsFile, resolveSettings } from './settings.mjs';
+import { KEY, SCHEMA, fail, folderEntries, isEmpty, readSettingsFile, resolveSettings } from './settings.mjs';
 
 const byKey = new Map();
 
@@ -32,17 +32,9 @@ function projectRoot(file) {
 // A list key's entries: each resolved against the root, normalised root-relative, refused when it escapes the root, is not a folder, or repeats;
 // the root itself is `.` where the key admits it (allowRoot), refused elsewhere.
 function listEntries(key, paths, root, allowRoot) {
-  const out = [];
-  for (const p of paths) {
-    const abs = resolve(root, p);
-    const rel = relative(root, abs);
-    if ((rel === '' && !allowRoot) || rel.startsWith('..') || isAbsolute(rel)) fail(`${key} refused: ${p} escapes the project's root ${root}`);
-    if (!isDirUnder(abs)) fail(`${key} refused: ${p} is not an existing folder under the project's root ${root}`);
-    const norm = rel === '' ? '.' : rel.split(sep).join('/');
-    if (out.includes(norm)) fail(`${key} refused: ${norm} repeated`);
-    out.push(norm);
-  }
-  return out;
+  const r = folderEntries(key, paths, root, allowRoot);
+  if (r.fault) fail(r.fault);
+  return r.entries;
 }
 
 // The writing calls' read: a missing file is written first, as {}.

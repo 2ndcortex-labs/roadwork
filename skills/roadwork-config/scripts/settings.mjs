@@ -5,19 +5,37 @@
 // The key is read once per run, here alone, and never printed; its fault lines name a key, never a value. Absent or empty, the
 // file alone is read, as before the key. Usage: node settings.mjs --selftest (prints "OK selftest", exit 0; or "FAIL selftest: <what>", exit 1).
 import { existsSync, readFileSync, statSync, realpathSync, mkdtempSync, mkdirSync } from 'node:fs';
-import { join, dirname, resolve } from 'node:path';
+import { join, dirname, resolve, relative, isAbsolute, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import process from 'node:process';
 
 export const KEY = 'ROADWORK_CONFIG';
 const RAW = process.env[KEY];
+// Whether the key holds text this run; its text stays here.
+export const keyHoldsText = () => Boolean(RAW);
 export function fail(msg) { process.stderr.write(msg + '\n'); process.exit(1); }
 
 const isHttps = (v) => { try { return new URL(v).protocol === 'https:'; } catch { return false; } };
 const nonEmpty = (v) => v.length > 0;
 export const isDirUnder = (p) => existsSync(p) && statSync(p).isDirectory();
 export const isEmpty = (v) => v == null || v === '' || (Array.isArray(v) && v.length === 0);
+// A list key's folder entries, pure, shared by set and the key: each resolved against the root, normalised root-relative; the first
+// fault — an entry escaping the root, the root itself (`.`) where the key does not admit it (allowRoot), no folder, a repeat — as
+// { fault }, set's own message; else { entries }.
+export function folderEntries(key, paths, root, allowRoot) {
+  const out = [];
+  for (const p of paths) {
+    const abs = resolve(root, p);
+    const rel = relative(root, abs);
+    if ((rel === '' && !allowRoot) || rel.startsWith('..') || isAbsolute(rel)) return { fault: `${key} refused: ${p} escapes the project's root ${root}` };
+    if (!isDirUnder(abs)) return { fault: `${key} refused: ${p} is not an existing folder under the project's root ${root}` };
+    const norm = rel === '' ? '.' : rel.split(sep).join('/');
+    if (out.includes(norm)) return { fault: `${key} refused: ${norm} repeated` };
+    out.push(norm);
+  }
+  return { entries: out };
+}
 
 // Every key is optional and each meaning is one sentence saying what reads the key and why it exists.
 export const SCHEMA = [];
@@ -33,7 +51,7 @@ SCHEMA.push({ key: 'notify-token', meaning: "the credential `notify-url` wants, 
 SCHEMA.push({ key: 'status-token', meaning: "the credential `status-url` wants, sent as `Authorization: Bearer <token>` on the status read when set and omitted when empty, read by `scripts/externality.mjs` alone so that the address need carry no credential, optional (never asked for by the empty-keys prompt), a secret masked in every reply and set by a route of §2", shape: 'a non-empty string', secret: true, optional: true, valid: nonEmpty });
 SCHEMA.push({ key: '3rdparty-notice-url', meaning: "the third party's address, carried in the notice as its field `3rdparty-notice-url` so that the receiving service may pass each notice, opened and cleared, on to it, read by `scripts/externality.mjs`, which posts nothing to it, and by the guidebook skill's `scripts/guidebooks.mjs` for its scan, which sends nothing, optional (empty means the field is left out, never asked for by the empty-keys prompt), a public address with no credential in it, printed in the clear and set by `/roadwork-config 3rdparty-notice-url <value>` or by a route of §2", shape: 'one https:// URL, no comma or whitespace', secret: false, optional: true, valid: isOneHttps });
 // A list key, optional: the project's standards folders, relative to the project's root, each an existing folder under it.
-SCHEMA.push({ key: 'standards-folders', meaning: "the project's standards folders in its own structure (coding standards, brand, styling and the like, in the order given), read by the specplan and intentify skills so that a spec and an intent are written to the project's own standards, set with `/roadwork-config`, or by hand, optional and empty where a project keeps none", shape: "a list of folder paths relative to the project's root, each an existing folder under it", secret: false, list: true, optional: true, valid: (entries, root) => entries.every((e) => isDirUnder(join(root, e))) });
+SCHEMA.push({ key: 'standards-folders', meaning: "the project's standards folders in its own structure (coding standards, brand, styling and the like, in the order given), read by the specplan and intentify skills so that a spec and an intent are written to the project's own standards, set with `/roadwork-config`, or by hand, optional and empty where a project keeps none", shape: "a list of folder paths relative to the project's root, each an existing folder under it", secret: false, list: true, optional: true, valid: (entries, root) => !folderEntries('standards-folders', entries, root, false).fault });
 // The store of guidebook templates, optional: one folder's absolute path or one repository's address. Shape only — no folder
 // is looked for, no host asked; refused: a relative path, a list (a comma or a newline), a leading `-`, a credential before the host.
 const isTemplateStore = (v) => {
@@ -61,14 +79,16 @@ for (const [type, dflt, what] of [
 for (const level of ['heavy', 'some', 'routine']) SCHEMA.push({ key: `model-${level}`, meaning: `the model family the Operator ties to the rating level ${level}, read by the session agent for the model cue of the rule's section "Offers", so that a hand-back may say which model suits a next step rated ${level} and whether the running model is of that level, optional, empty tying no model to the level, never asked for by the empty-keys prompt`, shape: 'a model family name; one token, no spaces, no dashed or dotted version number', secret: false, valid: isFamily, optional: true });
 // A list key whose entries are not folders: each `<name>=<level>`; the name is never checked against the skills.
 const isRating = (e) => /^[a-z0-9-]+=(heavy|some|routine)$/.test(e);
-const ratingEntries = (key, entries) => {
-  for (const e of entries) if (!isRating(e)) fail(`${key} refused: ${e} is not <name>=<level>, the name lower-case letters, digits and hyphens, the level heavy, some or routine`);
+// The ratings' first fault, pure, shared by set and the key: an entry not <name>=<level>, or a name rated twice; null where none.
+const ratingFault = (key, entries) => {
+  const bad = entries.find((e) => !isRating(e));
+  if (bad !== undefined) return `${key} refused: ${bad} is not <name>=<level>, the name lower-case letters, digits and hyphens, the level heavy, some or routine`;
   const names = entries.map((e) => e.split('=')[0]);
   const twice = names.find((n, i) => names.indexOf(n) !== i);
-  if (twice) fail(`${key} refused: ${twice} rated twice`);
-  return entries;
+  return twice ? `${key} refused: ${twice} rated twice` : null;
 };
-SCHEMA.push({ key: 'task-ratings', meaning: "the project's re-ratings of tasks, each entry `<skill>=<level>`, read by the session agent for the model cue and each offer's judgement level of the rule's section \"Offers\", and by the inventory skill's script for the levels on the inventory page, so that a task's rating for this project may differ from its starting rating, set with `/roadwork-config`, optional, empty re-rating nothing, never asked for by the empty-keys prompt", shape: 'a list of `<name>=<level>` entries, the name lower-case letters, digits and hyphens, the level `heavy`, `some` or `routine`', secret: false, list: true, optional: true, valid: (entries) => Array.isArray(entries) && entries.every(isRating), entries: ratingEntries });
+const ratingEntries = (key, entries) => { const f = ratingFault(key, entries); if (f) fail(f); return entries; };
+SCHEMA.push({ key: 'task-ratings', meaning: "the project's re-ratings of tasks, each entry `<skill>=<level>`, read by the session agent for the model cue and each offer's judgement level of the rule's section \"Offers\", and by the inventory skill's script for the levels on the inventory page, so that a task's rating for this project may differ from its starting rating, set with `/roadwork-config`, optional, empty re-rating nothing, never asked for by the empty-keys prompt", shape: 'a list of `<name>=<level>` entries, the name lower-case letters, digits and hyphens, the level `heavy`, `some` or `routine`', secret: false, list: true, optional: true, valid: (entries) => Array.isArray(entries) && !ratingFault('task-ratings', entries), entries: ratingEntries });
 SCHEMA.push({ key: 'review-mode', meaning: "how a hand-back shows a document a skill has already written, `file` naming it by its path and `chat` showing it in the reply, read by the session agent for the part \"The document before the offers\" of the rule's section \"Offers\", set with `/roadwork-config`, optional, unset reading as `file`, never asked for by the empty-keys prompt", shape: '`file` or `chat`', secret: false, optional: true, valid: (v) => v === 'file' || v === 'chat' });
 // A renamed key's old name, read through while the new key is empty and the old holds a value; never written, never deleted.
 export const OLD_KEYS = { 'subagent-researcher': 'subagent-research' };
@@ -120,7 +140,7 @@ export function resolveSettings(file, obj, raw = RAW) {
   const root = resolve(dirname(file), typeof prv.value === 'string' && prv.value ? prv.value : '..');
   for (const s of SCHEMA) values.set(s.key, s === pr ? prv : pick(s, root));
   for (const k of Object.keys(key)) {
-    if (!values.has(k)) faults.push(`${KEY}: ${k} is no setting; ignored`);
+    if (!values.has(k)) faults.push(`${KEY}: ${k.replace(/[\x00-\x1f\x7f]/g, ' ').slice(0, 60)} is no setting; ignored`); // always one line, capped
     else if (refused.has(k)) faults.push(`${KEY}: ${k} refused; shape: ${SCHEMA.find((s) => s.key === k).shape}; skipped`);
   }
   return { values, faults };
@@ -154,6 +174,8 @@ function selftest() {
   ok(faulty.faults.join('|') === [`${KEY}: review-mode refused; shape: \`file\` or \`chat\`; skipped`, `${KEY}: task-ratings refused; shape: ${SCHEMA.find((s) => s.key === 'task-ratings').shape}; skipped`, `${KEY}: standards-folders refused; shape: ${SCHEMA.find((s) => s.key === 'standards-folders').shape}; skipped`, `${KEY}: bogus-name is no setting; ignored`, `${KEY}: subagent-research is no setting; ignored`].join('|'), `the fault lines: ${faulty.faults.join(' | ')}`);
   ok(!faulty.faults.join('\n').includes('loud') && !faulty.faults.join('\n').includes('made-up-secret'), 'no fault line holds a value of the key');
   ok(at(faulty, 'subagent-researcher').value === 'haiku' && at(faulty, 'subagent-researcher').source === 'file' && at(faulty, 'notify-token').source === 'key', 'the old key name read through from the file alone; a token from the key');
+  for (const [k, v] of [['standards-folders', ['..']], ['standards-folders', ['.']], ['standards-folders', ['']], ['standards-folders', ['std', 'std']], ['task-ratings', ['roadwork-help=heavy', 'roadwork-help=some']]]) { const r = read({}, JSON.stringify({ 'project-root': '../..', [k]: v })); ok(r.faults.join('|') === `${KEY}: ${k} refused; shape: ${SCHEMA.find((s) => s.key === k).shape}; skipped` && at(r, k).source === 'none', `the key's ${k} ${JSON.stringify(v)} refused as set refuses it`); }
+  { const r = read({}, JSON.stringify({ ['made\nup\x7f' + 'x'.repeat(80)]: 'v' })); ok(r.faults.length === 1 && !/[\x00-\x1f\x7f]/.test(r.faults[0]) && r.faults[0] === `${KEY}: made up ${'x'.repeat(52)} is no setting; ignored`, `a name with control characters on one line, capped at 60: ${JSON.stringify(r.faults)}`); }
   for (const f of failures) process.stdout.write(`FAIL selftest: ${f}\n`);
   if (failures.length) process.exit(1);
   process.stdout.write('OK selftest\n');

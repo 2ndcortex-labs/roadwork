@@ -105,7 +105,7 @@ A line whose clause is **in process at G<n>** at a gate the Operator does not ap
 - The count line: directly under the page's first counts line, before its blank line, on every page, `<n> next steps offered · <a> heavy judgement · <b> some judgement · <c> routine judgement`.
 - It counts every box the page prints, work items' and destinations' alike; `1 next step offered` when n is 1, `0 next steps offered` and three zeros when none.
 - On a filtered page the count line reads as the bare page's.
-- The levels are read by the script: the ratings table of the rule's part "The model cue", in the rule's file three folders above the script, and the setting `task-ratings`, through one run of the config skill's script, a missing settings file read as no re-rating.
+- The levels are read by the script: the ratings table of the rule's part "The model cue", in the rule's file three folders above the script, and the setting `task-ratings`, through one run of the config skill's script, a missing settings file read as holding nothing, the environment key's re-ratings still applying.
 - A skill with no row reads heavy; an entry naming no skill re-rates nothing.
 - Where the rule's file or its table cannot be read, the page prints no level line and no level in a sentence, and the count line reads `judgement levels unreadable: the rule's ratings table`.
 - Where the config skill's script cannot read `task-ratings`, the same, the count line reading `judgement levels unreadable: the setting task-ratings`.

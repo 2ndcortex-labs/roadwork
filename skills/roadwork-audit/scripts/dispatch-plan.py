@@ -30,7 +30,6 @@ def find_register():
 
 def setting(reg, key):
     cfg=os.path.join(reg,'config.json')
-    if not os.path.isfile(cfg): return ''
     try: r=subprocess.run(['node',CONFIG_MJS,'--config-file',cfg,'get',key],capture_output=True,text=True)
     except OSError: return ''
     v=r.stdout.strip() if r.returncode==0 else ''
