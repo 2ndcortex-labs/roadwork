@@ -5,11 +5,13 @@
 // `notify-token` or `status-token`, where set; and `3rdparty-notice-url`, carried in the notice as a field when set, never
 // posted to. No skill or gate requires this script; it is the one place in the Roadwork scripts the five keys are read.
 // Usage: node externality.mjs [--config-file <path>] [--item <ref>] [--wait-ms <n>] notify --state open|cleared --entry <file> | status
-// Reads the settings file in-process at the call and prints neither URL, nor any part of one. No dependencies.
+// Reads the settings file in-process at the call, and through settings.mjs the environment key ROADWORK_CONFIG, the file's value
+// first; prints neither URL, nor any part of one, nor any fault of the key. No dependencies.
 // Exit 0 on every notice and status outcome; 1 on a fault (one line naming it); 2 on usage.
 import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import process from 'node:process';
+import { keyHoldsText, resolveSettings } from './settings.mjs';
 
 const USAGE = 'usage: node externality.mjs [--config-file <path>] [--item <ref>] [--wait-ms <n>] notify --state open|cleared --entry <file> | status';
 const FIELDS = ['what', 'who-acts', 'how-observed', 'atlas', 'set-date', 'cleared-date', 'cleared-words'];
@@ -69,10 +71,12 @@ async function main() {
   const file = opt.configFile ? resolve(opt.configFile) : findConfig();
   if (!file) return fail(`settings file missing: no register found above ${process.cwd()}`);
   const s = readJson(file);
-  if (s.missing) return fail(`settings file missing: ${file}`);
+  if (s.missing && keyHoldsText()) s.value = {}; // no file, the key holding text: the file read as holding nothing, never written
+  else if (s.missing) return fail(`settings file missing: ${file}`);
   if (s.value === undefined) return fail(`settings file not JSON: ${file}`);
   if (s.value === null || typeof s.value !== 'object' || Array.isArray(s.value)) return fail(`settings file not a JSON object: ${file}`);
-  const key = (k) => (typeof s.value[k] === 'string' ? s.value[k].trim() : '');
+  const got = resolveSettings(file, s.value).values;
+  const key = (k) => { const v = got.get(k)?.value; return typeof v === 'string' ? v.trim() : ''; };
 
   if (opt.cmd === 'notify') {
     const url = key('notify-url');

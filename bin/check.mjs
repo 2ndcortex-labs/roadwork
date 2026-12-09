@@ -29,6 +29,9 @@ function walk(dir, out = []) {
   return out;
 }
 const lastLine = (s) => String(s || '').trim().split('\n').pop() || '';
+// Every script run here starts without the environment key ROADWORK_CONFIG, so the checks read the same whatever it holds.
+const ENV = { ...process.env };
+delete ENV.ROADWORK_CONFIG;
 const CONSTITUTION = at('rules', 'roadwork-constitution.md');
 // The constitution is its core and six level files beside it; the modes that read the rule read them joined, the core
 // first. A missing level file reads as empty here and is the mode rule-files' failure.
@@ -107,12 +110,12 @@ function selftests(fail) {
   if (!withSelftest.length) fail('no shipped script carries a --selftest');
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'roadwork-check-')); // kept; the bytecode goes here, not beside the source
   for (const p of withSelftest) {
-    const r = spawnSync(process.execPath, [p, '--selftest'], { cwd: work, encoding: 'utf8', timeout: 600000 });
+    const r = spawnSync(process.execPath, [p, '--selftest'], { cwd: work, env: ENV, encoding: 'utf8', timeout: 600000 });
     const error = String(r.stderr || '').match(/^\w*Error\b.*$/m);
     if (r.status !== 0) fail(`${rel(p)} --selftest exited ${r.status ?? r.signal ?? r.error?.code}: ${error ? error[0] : lastLine(r.stdout) || lastLine(r.stderr)}`);
   }
   for (const p of python) {
-    const r = spawnSync('python3', ['-I', '-X', `pycache_prefix=${work}`, '-m', 'py_compile', p], { cwd: work, encoding: 'utf8', timeout: 120000 });
+    const r = spawnSync('python3', ['-I', '-X', `pycache_prefix=${work}`, '-m', 'py_compile', p], { cwd: work, env: ENV, encoding: 'utf8', timeout: 120000 });
     if (r.error && r.error.code === 'ENOENT') { fail(`python3 not found, so ${rel(p)} was not compiled`); continue; }
     if (r.status !== 0) fail(`${rel(p)} does not compile: ${lastLine(r.stderr) || lastLine(r.stdout)}`);
   }
@@ -171,7 +174,7 @@ function settings(fail) {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'roadwork-check-'));
   const file = path.join(work, 'config.json');
   fs.writeFileSync(file, '{}\n');
-  const r = spawnSync(process.execPath, [at('skills', 'roadwork-config', 'scripts', 'config.mjs'), '--config-file', file], { cwd: work, encoding: 'utf8', timeout: 120000 });
+  const r = spawnSync(process.execPath, [at('skills', 'roadwork-config', 'scripts', 'config.mjs'), '--config-file', file], { cwd: work, env: ENV, encoding: 'utf8', timeout: 120000 });
   const keys = String(r.stdout || '').split('\n').map((l) => l.match(/^(\S+): empty$/)).filter(Boolean).map((m) => m[1]);
   if (r.status !== 0 || !keys.length) { fail(`the config script's bare call on {} printed no "<key>: empty" lines (exit ${r.status}): ${lastLine(r.stderr)}`); return; }
   const doc = read(at('skeleton', 'docs', 'settings.md'));

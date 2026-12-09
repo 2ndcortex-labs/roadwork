@@ -17,7 +17,7 @@ As the constitution's bullet "Sub-agents and their models" states, its part "In 
 
 This skill is a tool beside the lifecycle: it runs on the Operator's invocation or as a step of a work item's plan, its script is also run by other skills as their own text says, and an agent never picks it as the way to do work it was asked for.
 
-Roadwork conventions: `roadwork-constitution.md`, its terms table and its glossary. This skill keeps one file, `roadwork/config.json` at the register's root: the instance's values the other skills read by key. The file is written mode 600; the skeleton ships it with every key of the schema present and empty, so a fresh register carries it from the copy on. The session agent invokes the script, `node <skill>/scripts/config.mjs`, for every read and write and never opens the file itself. The script finds the register by walking up from the working directory to the first folder holding `roadwork/ordering.md` (or, inside the register, its `ordering.md`); it creates the file `{}` when it is missing.
+Roadwork conventions: `roadwork-constitution.md`, its terms table and its glossary. This skill keeps one file, `roadwork/config.json` at the register's root: the instance's values the other skills read by key. The file is written mode 600; the skeleton ships it with every key of the schema present and empty, so a fresh register carries it from the copy on. The session agent invokes the script, `node <skill>/scripts/config.mjs`, for every read and write and never opens the file itself. The script finds the register by walking up from the working directory to the first folder holding `roadwork/ordering.md` (or, inside the register, its `ordering.md`); it creates the file `{}` when a set finds it missing; a read writes nothing.
 
 ## 0. The schema
 
@@ -45,7 +45,7 @@ The schema lives here; a key outside it is refused on set and reported on the ba
 | review-mode | how a hand-back shows a document a skill has already written, `file` naming it by its path and `chat` showing it in the reply, read by the session agent for the part "The document before the offers" of the rule's section "Offers", set with `/roadwork-config`, optional, unset reading as `file`, never asked for by the empty-keys prompt | `file` or `chat` |
 | project-root | the project's root as a relative path from the register (`..` where the register sits at the root's `roadwork/`, one `..` more per folder deeper), read by the config script, the audit's dispatch and writing-check scripts and the make, intentify and audit skills' texts so that every path a skill resolves against the project's root starts from it, set with `/roadwork-config`, or by hand, optional, unset reading as `..`, never asked for by the empty-keys prompt | a relative path of `..` steps: `..`, `../..` and so on |
 
-The shape is checked, nothing else: nothing is called to validate a value, and the script makes no network call. A bad shape is refused with the key's meaning and shape printed. The five externality keys are the settings of the contract the rule's section "Externalities and their notices" states as two generic calls any receiver may implement — a notice of an entry opened or cleared, posted to `notify-url`, and a read of entries' state from `status-url` — and are read from the settings file by whatever makes a call; the skill ships `scripts/externality.mjs` (`notify`, `status`) as one implementation, required by no skill or gate; the skills that call print none of them.
+The shape is checked, nothing else: nothing is called to validate a value, and the script makes no network call. A bad shape is refused with the key's meaning and shape printed. The five externality keys are the settings of the contract the rule's section "Externalities and their notices" states as two generic calls any receiver may implement — a notice of an entry opened or cleared, posted to `notify-url`, and a read of entries' state from `status-url` — and are read from the settings, the file and the environment key `ROADWORK_CONFIG`, by whatever makes a call; the skill ships `scripts/externality.mjs` (`notify`, `status`) as one implementation, required by no skill or gate; the skills that call print none of them.
 
 **Secrets.** A secret key — the schema's `notify-token` and `status-token` — is masked in every reply — "set, <n> characters" or "empty", never the value — refused on the `set` line, and set by a route of §2.
 
@@ -80,6 +80,21 @@ The settings are explained in `docs/settings.md` of the roadwork folder.
 
 Never say it after an `unset`, after a refusal, or twice in one reply: once at most.
 
+## 4. The environment key
+
+The settings are also read from one environment key, `ROADWORK_CONFIG`, as the constitution's bullet "The settings file" states: one JSON object under the schema's key names, each value in the shape the schema gives that key, a secret included. The shared reading, `scripts/settings.mjs`, reads it once per run, for the bare call, `get` and `empty` and for `scripts/externality.mjs`; no other code reads it.
+
+- **The order** — the file first: a key the file sets takes the file's value; a key the file leaves empty takes the environment key's value where it passes the key's shape, else it reads empty. An empty value in the environment key sets nothing. With the environment key absent or empty, every call reads the file alone. The old key name `subagent-research` is read through from the file alone.
+- **The mark** — the bare call prints a value from the environment key as `<key>: <value> (from ROADWORK_CONFIG)`, a secret as `<key>: set, <n> characters (from ROADWORK_CONFIG)`; a value from the file carries no mark. `get` prints the value alone, with no mark and no fault line; `empty` counts a key the environment key sets as set.
+- **The fault lines** — printed by the bare call alone, on the standard error, before its lines; none stops a run, changes an exit code or holds a value. Print them as they came, with the lines:
+  - `ROADWORK_CONFIG is not a JSON object; the settings file alone is read`
+  - `ROADWORK_CONFIG: <key> refused; shape: <the key's shape>; skipped`
+  - `ROADWORK_CONFIG: <name> is no setting; ignored`
+- **The line to set it** — `node <skill>/scripts/config.mjs env-line` prints one line for a shell, `export ROADWORK_CONFIG='<object>'`; `node <skill>/scripts/config.mjs env-line json` prints one line for a JSON settings file's environment block, `"ROADWORK_CONFIG": "<object, its quotes escaped>"`. The object holds the file's set values, the secret keys left out, `{}` where none is set; any other word after `env-line` is refused with the usage. The Operator sets the environment key; this skill never does.
+- **A read writes nothing** — the bare call, `get`, `empty` and `env-line` read a missing file as holding nothing and write no file.
+- **Every write goes to the file** — `set`, `unset`, `set-from-env` and `set-from-file` read and write the file alone; a missing file is still written by a set.
+- **A caution on tokens** — the environment key may carry `notify-token` and `status-token`; set from a file, the key is plain text in that file, and the choice is the Operator's.
+
 ## Never
 
-Never open, read, parse or print `roadwork/config.json` but through the script; never ask for a secret's value in the chat; never print a secret; never delete a key but by `unset`, on the Operator's command.
+Never open, read, parse or print `roadwork/config.json` but through the script; never read the environment key `ROADWORK_CONFIG` raw, print the environment whole while Roadwork is in use, or write the environment key: the script reads it, and every write goes to the file; never ask for a secret's value in the chat; never print a secret; never delete a key but by `unset`, on the Operator's command.
