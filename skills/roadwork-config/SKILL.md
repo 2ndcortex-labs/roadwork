@@ -80,6 +80,21 @@ The settings are explained in `docs/settings.md` of the roadwork folder.
 
 Never say it after an `unset`, after a refusal, or twice in one reply: once at most.
 
+## 4. The environment key
+
+The settings are also read from one environment key, `ROADWORK_CONFIG`, as the constitution's bullet "The settings file" states: one JSON object under the schema's key names, each value in the shape the schema gives that key, a secret included. The shared reading, `scripts/settings.mjs`, reads it once per run, for the bare call, `get` and `empty` and for `scripts/externality.mjs`; no other code reads it.
+
+- **The order** — the file first: a key the file sets takes the file's value; a key the file leaves empty takes the environment key's value where it passes the key's shape, else it reads empty. An empty value in the environment key sets nothing. With the environment key absent or empty, every call reads the file alone. The old key name `subagent-research` is read through from the file alone.
+- **The mark** — the bare call prints a value from the environment key as `<key>: <value> (from ROADWORK_CONFIG)`, a secret as `<key>: set, <n> characters (from ROADWORK_CONFIG)`; a value from the file carries no mark. `get` prints the value alone, with no mark and no fault line; `empty` counts a key the environment key sets as set.
+- **The fault lines** — printed by the bare call alone, on the standard error, before its lines; none stops a run, changes an exit code or holds a value. Print them as they came, with the lines:
+  - `ROADWORK_CONFIG is not a JSON object; the settings file alone is read`
+  - `ROADWORK_CONFIG: <key> refused; shape: <the key's shape>; skipped`
+  - `ROADWORK_CONFIG: <name> is no setting; ignored`
+- **The line to set it** — `node <skill>/scripts/config.mjs env-line` prints one line for a shell, `export ROADWORK_CONFIG='<object>'`; `node <skill>/scripts/config.mjs env-line json` prints one line for a JSON settings file's environment block, `"ROADWORK_CONFIG": "<object, its quotes escaped>"`. The object holds the file's set values, the secret keys left out, `{}` where none is set; any other word after `env-line` is refused with the usage. The Operator sets the environment key; this skill never does.
+- **A read writes nothing** — the bare call, `get`, `empty` and `env-line` read a missing file as holding nothing and write no file.
+- **Every write goes to the file** — `set`, `unset`, `set-from-env` and `set-from-file` read and write the file alone; a missing file is still written by a set.
+- **A caution on tokens** — the environment key may carry `notify-token` and `status-token`; set from a file, the key is plain text in that file, and the choice is the Operator's.
+
 ## Never
 
-Never open, read, parse or print `roadwork/config.json` but through the script; never ask for a secret's value in the chat; never print a secret; never delete a key but by `unset`, on the Operator's command.
+Never open, read, parse or print `roadwork/config.json` but through the script; never read the environment key `ROADWORK_CONFIG` raw, print the environment whole while Roadwork is in use, or write the environment key: the script reads it, and every write goes to the file; never ask for a secret's value in the chat; never print a secret; never delete a key but by `unset`, on the Operator's command.

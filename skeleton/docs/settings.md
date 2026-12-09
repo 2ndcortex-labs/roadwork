@@ -1,7 +1,7 @@
 # Roadwork's settings
 
 The settings file, `config.json`, sits at the root of your roadwork folder and holds your project's settings, one value per key.
-This document covers that file alone: not a host's own settings, such as Claude Code's, not your project's law in its `CLAUDE.md`, not per-machine files.
+This document covers that file and the one environment key Roadwork reads beside it: not a host's own settings, such as Claude Code's, not your project's law in its `CLAUDE.md`, not per-machine files.
 To list your project's own values, type `/roadwork-config`; this document shows none of them.
 
 ## Where to start
@@ -60,6 +60,28 @@ In both lines:
 
 A secret setting (`notify-token`, `status-token`) takes only these last two ways: the config skill refuses it in the conversation.
 
+## Settings from the environment
+
+Roadwork also reads one environment key, `ROADWORK_CONFIG`, beside the settings file.
+
+- **What it is for:** settings you want in every project, kept in one place.
+- **When set:** a setting your file leaves empty takes the key's value.
+  - The listing, `/roadwork-config`, marks such a value `(from ROADWORK_CONFIG)`.
+  - Where both set one setting, your file has the last word.
+  - A broken key stops nothing: the fault is named in one line, and the file alone is read.
+  - A value of the wrong shape is skipped; a name that is no setting is ignored.
+- **When empty:** absent or empty, the key sets nothing; every setting reads from your file alone.
+- **How to set it:** one JSON object, under the file's own names, each value in the file's shape.
+  - For a shell's line built from your file's set values: `node .claude/skills/roadwork-config/scripts/config.mjs env-line`
+  - Add `json` after it for the line a JSON settings file takes.
+  - Run it in the folder that holds the roadwork folder, as the terminal lines above.
+  - Neither line carries a token.
+  - The config skill never writes the key; you set it yourself.
+- **Example:** in a shell, `export ROADWORK_CONFIG='{"review-mode":"chat"}'`
+  - Or in the `env` block of Claude Code's `settings.json`: `"env": { "ROADWORK_CONFIG": "{\"review-mode\":\"chat\"}" }`
+- **A caution on tokens:** the key may carry `notify-token` and `status-token`.
+  - Set from a file, the key is plain text in that file; the choice is yours.
+
 ## Notices about outside waits
 
 These settings name a service told of each outside wait — something out-of-band we wait on, such as a key a third party issues.
@@ -97,6 +119,7 @@ These settings name a service told of each outside wait — something out-of-ban
 - **How to set it:** never type it in the conversation; the config skill refuses it there.
   - Use the terminal route, `set-from-env`, or the file route, `set-from-file`, of "How a setting is set".
   - When set, and whenever the settings are listed, only `notify-token: set, <n> characters` is printed.
+  - The environment key may carry it too: see "Settings from the environment".
 - **Example:** `not-a-real-token`
 
 ### `status-token`
@@ -107,6 +130,7 @@ These settings name a service told of each outside wait — something out-of-ban
 - **How to set it:** never type it in the conversation; the config skill refuses it there.
   - Use the terminal route, `set-from-env`, or the file route, `set-from-file`, of "How a setting is set".
   - When set, and whenever the settings are listed, only `status-token: set, <n> characters` is printed.
+  - The environment key may carry it too: see "Settings from the environment".
 - **Example:** `not-a-real-token`
 
 ### `3rdparty-notice-url`
