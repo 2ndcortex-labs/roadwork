@@ -136,9 +136,9 @@ function selftest() {
   const file = join(base, 'deep', 'roadwork', 'config.json');
   const read = (obj, raw) => resolveSettings(file, obj, raw);
   const at = (r, k) => r.values.get(k);
-  for (const raw of [undefined, '']) {
+  for (const raw of [null, '']) { // null stands for the key absent; undefined would read this run's own key
     const r = read({ 'review-mode': 'chat' }, raw);
-    ok(r.faults.length === 0 && at(r, 'review-mode').source === 'file' && at(r, 'model-heavy').source === 'none', `the key ${raw === undefined ? 'absent' : 'empty'}: the file alone`);
+    ok(r.faults.length === 0 && at(r, 'review-mode').source === 'file' && at(r, 'model-heavy').source === 'none', `the key ${raw === null ? 'absent' : 'empty'}: the file alone`);
   }
   const both = read({ 'review-mode': 'file', 'model-heavy': '' }, JSON.stringify({ 'review-mode': 'chat', 'model-heavy': 'opus', 'model-some': '' }));
   ok(at(both, 'review-mode').value === 'file' && at(both, 'review-mode').source === 'file', "the file's value holds over the key's");
