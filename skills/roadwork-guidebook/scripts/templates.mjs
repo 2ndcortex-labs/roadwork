@@ -163,6 +163,7 @@ function copy(name, slug) {
 
 // --- selftest: the cases of A3, and the setting's shapes, under one folder from mkdtemp, never removed ---------
 function selftest() {
+  delete process.env.ROADWORK_CONFIG; // every script run below, and those it runs, starts without the key, whatever it holds here
   const ok = (cond, what) => { if (!cond) say(`FAIL selftest: ${what}`, 1); };
   const base = mkdtempSync(join(tmpdir(), 'roadwork-templates-selftest-'));
   const reg = join(base, 'reg');

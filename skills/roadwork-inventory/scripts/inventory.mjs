@@ -503,13 +503,11 @@ function readLevels() {
   if (!existsSync(configScript)) return unreadableSetting;
   const rerated = new Map();
   const settings = join(root, 'config.json');
-  // A missing settings file reads as no re-rating, as the config script answers "empty"; the script is not run on it,
-  // since it would write the file into the register.
-  if (existsSync(settings)) {
-    const r = spawnSync(process.execPath, [configScript, '--config-file', settings, 'get', 'task-ratings'], { encoding: 'utf8' });
-    if (r.status !== 0) return unreadableSetting;
-    for (const l of (r.stdout || '').split('\n')) { const m = l.trim().match(/^([a-z0-9-]+)=(heavy|some|routine)$/); if (m) rerated.set(m[1], m[2]); }
-  }
+  // The script is run whether or not the settings file exists: its read writes no file, and a missing one reads as holding
+  // nothing, so the re-ratings come from the environment key ROADWORK_CONFIG alone or are none.
+  const r = spawnSync(process.execPath, [configScript, '--config-file', settings, 'get', 'task-ratings'], { encoding: 'utf8' });
+  if (r.status !== 0) return unreadableSetting;
+  for (const l of (r.stdout || '').split('\n')) { const m = l.trim().match(/^([a-z0-9-]+)=(heavy|some|routine)$/); if (m) rerated.set(m[1], m[2]); }
   return { levelOf: (skill) => rerated.get(skill) ?? starting.get(skill) ?? 'heavy' };
 }
 const levels = readLevels();
@@ -641,6 +639,7 @@ process.stdout.write(out.join('\n') + '\n');
 
 // --- selftest: a made-up register, one work item per check, its page printed by this script and read back ---------
 function selftest() {
+  delete process.env.ROADWORK_CONFIG; // every script run below, and those it runs, starts without the key, whatever it holds here
   const base = mkdtempSync(join(tmpdir(), 'roadwork-inventory-selftest-'));
   const reg = join(base, 'roadwork');
   const headerForm = '---\ntitle: "made up"\nstatus: accepted\naccepted: "2026-01-01"\n---\n\nWanted.\n';
@@ -859,7 +858,7 @@ function selftest() {
     if (rule !== null) { mkdirSync(join(tree, 'rules'), { recursive: true }); writeFileSync(join(tree, 'rules', 'roadwork-constitution.md'), rule); }
     if (withConfig) {
       mkdirSync(join(tree, 'skills', 'roadwork-config', 'scripts'), { recursive: true });
-      writeFileSync(join(tree, 'skills', 'roadwork-config', 'scripts', 'config.mjs'), readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'roadwork-config', 'scripts', 'config.mjs')));
+      for (const f of ['config.mjs', 'settings.mjs']) writeFileSync(join(tree, 'skills', 'roadwork-config', 'scripts', f), readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'roadwork-config', 'scripts', f)));
     }
     return script;
   };

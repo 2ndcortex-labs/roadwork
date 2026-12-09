@@ -295,6 +295,7 @@ function scan(file) {
 
 // --- selftest: every mode, under one folder from mkdtemp, never removed; the roadwork folder byte-equal after ---------
 function selftest() {
+  delete process.env.ROADWORK_CONFIG; // every script run below, and those it runs, starts without the key, whatever it holds here
   const ok = (cond, what) => { if (!cond) say(`FAIL selftest: ${what}`, 1); };
   const base = mkdtempSync(join(tmpdir(), 'roadwork-guidebooks-selftest-'));
   const proj = join(base, 'proj');
